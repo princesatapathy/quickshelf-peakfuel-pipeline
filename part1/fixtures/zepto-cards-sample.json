@@ -1,0 +1,75 @@
+[
+  {
+    "cardData": {
+      "adsResponseId": "",
+      "allocatedQuantity": 0,
+      "availableQuantity": 8,
+      "brandId": "",
+      "cached": false,
+      "discountAmount": 1100,
+      "discountPercent": 4,
+      "discountedSellingPrice": 22800,
+      "greyStripEnabled": false,
+      "id": "5ce8435a-c0fd-43d3-a080-80112002c096",
+      "isActive": true,
+      "isNewProduct": false,
+      "l3CategoryIds": null,
+      "mrp": 23900,
+      "objectId": "5ce8435a-c0fd-43d3-a080-80112002c096",
+      "outOfStock": false,
+      "product": {
+        "brand": "Nutella 2024",
+        "name": "Nutella Hazelnut Spread with Cocoa"
+      }
+    },
+    "position": 0,
+    "type": "PRODUCT"
+  },
+  {
+    "cardData": {
+      "adsResponseId": "",
+      "allocatedQuantity": 0,
+      "availableQuantity": 1,
+      "brandId": "",
+      "cached": false,
+      "discountAmount": 9800,
+      "discountPercent": 22,
+      "discountedSellingPrice": 33100,
+      "greyStripEnabled": false,
+      "id": "dc2152b1-490d-4f71-ba27-7e323ba5c246",
+      "isActive": true,
+      "isNewProduct": false,
+      "maxAllowedQuantity": 5,
+      "outOfStock": false,
+      "product": {
+        "brand": "Example Brand",
+        "name": "Example Second Product"
+      }
+    },
+    "position": 1,
+    "type": "PRODUCT"
+  },
+  {
+    "cardData": {
+      "adsResponseId": "",
+      "allocatedQuantity": 0,
+      "availableQuantity": 0,
+      "brandId": "",
+      "cached": false,
+      "discountAmount": 7900,
+      "discountPercent": 8,
+      "discountedSellingPrice": 80000,
+      "greyStripEnabled": false,
+      "id": "1154f92f-000e-4550-a078-76cbf520e050",
+      "isActive": true,
+      "isNewProduct": false,
+      "outOfStock": true,
+      "product": {
+        "brand": "Example Brand",
+        "name": "Example Out Of Stock Product"
+      }
+    },
+    "position": 2,
+    "type": "PRODUCT"
+  }
+]
