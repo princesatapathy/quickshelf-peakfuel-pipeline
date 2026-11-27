@@ -1,0 +1,7 @@
+node_modules/
+out/
+.chrome-profile/
+*.db
+*.db-journal
+*.log
+GITHUB_GUIDELINES.md
