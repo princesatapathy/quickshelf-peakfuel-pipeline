@@ -4,7 +4,8 @@
   "scripts": {
     "test": "node --import tsx --test \"**/*.test.ts\"",
     "test:redis": "node --import tsx --test \"**/*.redis-test.ts\"",
-    "crawl": "node --import tsx src/crawler-main.ts"
+    "crawl": "node --import tsx src/crawler-main.ts",
+    "promote": "node --import tsx src/run-promotion.ts"
   },
   "devDependencies": {
     "@types/node": "^22.20.0",

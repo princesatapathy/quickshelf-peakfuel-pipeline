@@ -20,3 +20,7 @@ export function isPriceAnomalous(history: number[], newPrice: number): boolean {
   const zScore = Math.abs(newPrice - avg) / sd;
   return zScore > Z_SCORE_CUTOFF;
 }
+
+export function isPriceOutOfMrpBounds(price: number, mrp: number): boolean {
+  return !(price > 0 && mrp > 0 && price <= mrp);
+}
