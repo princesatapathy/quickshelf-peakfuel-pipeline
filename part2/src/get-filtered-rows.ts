@@ -20,7 +20,12 @@ export function getFilteredRows(dbPath: string, params: GetFilteredRowsParams, r
   // Resolve an alias to its canonical id so the result is labeled with the physical
   // store's real id, never the alias, and so no-store queries never list the same
   // physical location twice under two different ids.
-  const resolvedStore = params.store ? openReportData(dbPath).resolveStore(params.store).canonicalStore : undefined;
+  let resolvedStore: string | undefined;
+  if (params.store) {
+    const reportData = openReportData(dbPath);
+    resolvedStore = reportData.resolveStore(params.store).canonicalStore;
+    reportData.close();
+  }
 
   const tierBStore = openTierBStore(dbPath);
   const pages = tierBStore.getAllPromotedPages().filter(
