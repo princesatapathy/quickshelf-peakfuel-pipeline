@@ -32,6 +32,18 @@ Everything below has a decision behind it (see `decision.md` for the reasoning) 
 ## Still open, unresolved as of this doc's creation
 
 - Kafka for the admin alert bridge, proposed earlier this session for piece 3 — same category of pushback, also not yet resolved.
+- **BACKGROUND.md:15 conflict ("check stock before blaming competition") vs. the approved cause-attribution priority (competitor_push beats stockout).** Found on real data: P001's real stockout and the real Brawn push both start 2026-11-11, same city/keywords, so `attributeGroundLostCause` currently always says "competitor," never mentions the independently-true stockout. User's call, deliberately deferred: "leave it for now" — current competitor-first priority stays as-is, not a bug, a known/documented tradeoff.
+- **Two branches (`claude/part2-askbox-1b3251`, `claude/part2-page-a268bb`) carry a "claude/" prefix** from the app's default `branch_prefix` setting. User's call, deliberately deferred: "leave it for now" — not renamed, setting not changed. Revisit before final submission if it matters for the brief's no-AI-attribution spirit.
+- **Confidence-meter/LKG machinery (decision.md §10/§14, built and tested in piece 3 — `confidence-meter.ts`/`page-display-reader.ts`) isn't actually wired into the real dashboard module.** `report-data.ts`/`visibility-metrics.ts` instead excludes an unmeasured day entirely and weights the rest (`measuredWeightFraction`) — communicates a similar "say what wasn't measured" idea, but at the aggregate level, not the brief's originally-specified per-cell Last-Known-Good-with-decaying-confidence-label. Found by the UI session (piece 4 track 2), flagged rather than decided — is `measuredWeightFraction` an accepted simplification, or should the real module wire in the existing confidence-meter functions? Not urgent, user's call whenever.
+
+## Codex review findings (user-posted on PRs #1/#3), real bugs, being fixed
+
+5 real findings from an external code review (Codex, posted by the user on their own PRs), relayed to the owning sessions with fixes requested:
+- `promote-capture.ts`: a page can promote while a sibling hasn't been crawled yet (assembled count null -> check skipped), and never gets revalidated if that sibling later reveals a real mismatch.
+- `computeGroundLost`: still ranks by absolute impact (a gain can outrank a real loss) — need to confirm the headline path actually uses a drops-only-filtered wrapper, not this raw function.
+- Dominance/stockout streak detectors conflate "not measured" with "measured zero," letting a real streak survive across a day that should have broken it.
+- `tsconfig.json` missing `allowImportingTsExtensions` — `tsc --noEmit` fails clean without it.
+- Dashboard coverage denominator only counts cells that have ever promoted, so untracked/never-promoted cells are silently excluded, inflating the reported coverage.
 
 ## Resolved since this doc's creation
 

@@ -219,3 +219,27 @@ Not asking you to build anything, just need the frozen contract text so piece 5 
 2. Real open question, not mine to decide: describeDataset() pre-collapsing S07→S03 means my entity checks need no alias table (simpler, good) — but what should getFilteredRows/etc. do if a tool is called with store: "S07" directly? Resolve internally to S03's data, or come back out_of_scope since S07 isn't in the vocabulary it advertises? This matters for the S07/S03 eval case ("compare S07 and S03" should surface they're the same store) — if the tool just refuses S07 outright, Gemini never gets the chance to notice they're the same store, it just hits a wall. Surfacing to you + the user, your call.
 
 Test lists for check-a.ts/check-b.ts/verification-label.ts/eval-fixtures.ts are with the orchestrating session now for approval before I write test code. Not wiring real tool calls yet per the task's instruction either way."
+
+---
+
+**Main project's log, resumed (entries continue the numbering from #95 above the architect session's separate-numbered section):**
+
+(entries 96-98 logged late, by the part2-crawler build session, for its own user-role turns that were missed in real time — the user messaged this session directly, not through the orchestrator)
+96. (after being shown the linked-sessions list) "name the each session with the work they are doing so its less confusion"
+97. (after the duplication question was raised about piece 4) "ok just make a prompt for it so i can feed it to maIN BODY"
+98. "Is work completed for this part?"
+99. "leave it for now" (deferring both the stockout-vs-competitor priority flip and the branch-rename decision)
+100. "hey im posting some issues in the github by my own pr github bot aka by me check them and look into it"
+101. "what was you asking?"
+102. "yes approve the test list" (the 21-case piece-5 tool-implementation test list)
+103. "keep eye on github and complete the rest of task relay that to ur childrens"
+104. "yes i approve" (PR #3's auto-fix monitor)
+105. (pasted content, the original brief email from Jai) "Start with the brief, \"Founding Engineer take-home — brief\"... Please send your work by Monday 30 Nov, 11:59 pm... Best, Jai" — confirms the deadline precisely: 2026-11-30 23:59 IST.
+106. "AND FOR THE AI USE COLD Caching when the user asks for same ans again and again to save the tokens"
+107. "Try again" (after both the crawler/storage and piece-4 UI sessions hit the 5-hour usage cap again)
+108. "I don't my self in loop complete the project" (asking for less check-in, more autonomous push to completion)
+109. "write and log things and stop it for now i need to have some convo"
+
+(entries 110-111 logged late, by the part2-crawler build session, for its own user-role turns that were missed in real time — the user messaged this session directly)
+110. (after seeing the architect-piece-5 session listed as idle) "why are we idle?"
+111. (approving the piece-5 real-tool-implementation 21-case test list) "yes, go ahead"

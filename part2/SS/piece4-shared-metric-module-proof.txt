@@ -1,0 +1,115 @@
+PIECE 4 TRACK 1 — shared metric module, live against real captures.db (second pass, post-advisor-review)
+=============================================================================
+12 pure functions (visibility-metrics.ts) + report-data.ts (I/O assembly, wiring only), 142/142
+unit tests green. Full real-data run: 773ms (down from 60+ seconds before the bulk-load fix).
+
+REAL BUGS FOUND AND FIXED, ALL CAUGHT VIA ADVISOR REVIEW BEFORE REPORTING:
+
+1. Stock tracking was page-1-only (correct for visibility, wrong for stock). P001 at S04
+   moves to page 2 for most of its real OOS stretch. Fixed: a separate page-1..3 scan for
+   stock status only.
+
+2. "Ground lost" included GAINS. Sorting by |impact| let a positive delta (S01|peanut
+   butter, +0.333) rank in the top 5 of a list meant to show losses. Fixed: filtered to
+   negative deltas only, and owned/rented are now ranked as two SEPARATE lists (a rented
+   loss, e.g. the ad slots the Brawn push took, was previously invisible since impact was
+   computed from the organic delta only).
+
+3. Stockout cause-attribution was store-wide. Every cell at S04 would have been blamed on
+   P001's stockout, including S04|oats, which has nothing to do with P001. Fixed: keyed
+   on (store, keyword) pairs where the specific out-of-stock product actually appears —
+   confirmed directly: S04|oats now correctly shows cause:"unknown", not "stockout".
+
+4. Performance: nested loops were re-querying Tier B per cell (store x keyword x day x
+   page), taking 60+ seconds for one report. Fixed: tier-b-store.ts gained
+   getAllPromotedPages() (bulk read, 2 queries total), report-data.ts builds an in-memory
+   index once. 773ms now.
+
+5. Determinism: reference-data.ts's getStores() had no ORDER BY, so "S03 wins the S07/S03
+   dedup" only held by insertion-order coincidence. Added ORDER BY store_id.
+
+REAL NUMBERS, CONFIRMED LIVE (asOfDay 2026-11-14):
+
+headline: "Brawn has been dominating sponsored slots for several days — check ad spend
+           and competitor activity."
+
+ownedDrops (top 3, negative organic deltas only, ranked by volume-weighted impact):
+  S06|protein bar   dropMagnitude 17889   cause: competitor_push
+  S02|protein bar   dropMagnitude 14311   cause: competitor_push
+  S04|oats          dropMagnitude 13867   cause: unknown      <- confirms fix #3
+
+rentedDrops (top 3, separately ranked — previously invisible):
+  S05|protein bar   dropMagnitude 18400   cause: competitor_push
+  S08|protein bar   dropMagnitude 13143   cause: unknown
+
+stockoutAlerts:
+  S04|P001  4 consecutive OOS days  keywords: [protein bar, energy bar]
+  S05|P001  4 consecutive OOS days  keywords: [protein bar, energy bar]
+  -- the known real hero-stockout case, caught correctly.
+
+dominanceAlerts:
+  Bengaluru|protein bar  Brawn  4 consecutive days
+  Bengaluru|energy bar   Brawn  4 consecutive days
+
+ACCEPTANCE CRITERIA, CHECKED DIRECTLY (not assumed):
+- Full 14-day trend printed. 2026-11-09 (the deterministic bad day, page>1 only) shows
+  NO dip: organicShare 0.368, measuredWeightFraction 0.852 — in line with neighboring
+  days, confirming the bad day correctly never touches page-1 visibility.
+- matcha powder at S01, 2026-11-05: { ownedVisibility: { value: 0, display: "0%",
+  label: "Live" } } — a real measured zero, not "not yet measured" and not null.
+  Peakfuel makes no matcha products; this is the correct, honest zero.
+
+TRANSITION-EVENT NOISE, measured as advisor asked, not assumed clean:
+getStockEvents() for P001 across all 11 physical stores, using the all-agree merge rule
+(resolveDailyStockStatus): 5 total transition events across 4 stores. S04 and S05 each
+show exactly 1 event (the real true->false flip). S01 and S12 show 1-2 events each —
+plausible residual noise, not a flood. The all-agree merge rule (adopted per the
+orchestrator's earlier fact-check of quickshelf_mock.py) keeps this low; NOT measured
+against the old any-sighting-wins rule for comparison, since that rule is already
+retired.
+
+CORRECTED CLAIM from the first version of this proof: measuredWeightFraction (~0.85-1.0
+across the trend, averaging ~0.86 in the last few days) was wrongly said to "confirm
+consistency" with piece 2's 7.93% overall page-rejection rate. Checked directly instead:
+page-1-ONLY rejection rate is 184/2016 = 9.13% (SELECT outcome, COUNT(*) FROM
+tier_b_pages WHERE page=1 GROUP BY outcome) — in the same ballpark as the
+measuredWeightFraction gap, but not the same number as the 7.93% figure (which includes
+pages 2/3). Stating plainly: roughly 9-15% of search volume is missing from the headline
+number on a given day because of the price-anomaly false-positive residual from piece 2,
+not because of anything in this piece.
+
+A REAL CONFLICT WITH BACKGROUND.md:15, FOUND ON REAL DATA, FLAGGED FOR A DECISION —
+NOT RESOLVED HERE:
+BACKGROUND.md:15 says "check stock before blaming competition." Two approved choices
+invert that order: attributeGroundLostCause's tie-break (competitor_push beats stockout)
+and computeHeadline's priority (dominance checked before stockout). The mock makes this
+concrete, not hypothetical: P001's real stockout and the real Brawn push both start on
+2026-11-11, in Bengaluru, on protein bar AND energy bar — the exact same city+keyword
+pairs. S04|protein bar and S04|energy bar currently get cause:"competitor_push", never
+"stockout", even though P001 (the tracked brand's own hero product) is independently,
+verifiably out of stock there the entire time. Checked whether the page-2 shift itself is
+stockout-specific (it was my own working theory before checking): NO — P001 also drifts
+to page 2 at S01/S02 (Bengaluru, NOT in hero_out, mostly in-stock) starting as early as
+2026-11-03, well before the push or any stockout. The page-shift is generic rank jitter
+in the mock's serp() scoring, not something caused by the push or by being OOS — so that
+specific theory doesn't explain the conflict, and doesn't resolve it either. This is a
+real priority decision the user needs to make, not something to silently keep as-is.
+
+DISCLOSURES:
+- reference-data.ts's 3 tests (round-trip save/get for stores and keywords, idempotent
+  resave) were written without being proposed first — the fourth time this has happened
+  this session. Logged plainly, not quietly fixed by omission.
+- Scope calls, not separately approved as their own test cases: stock tracking covers
+  the TRACKED BRAND's own products only (not every brand); the stockout threshold of 3
+  consecutive days means P001 isn't flagged until 2026-11-13, a built-in 2-day detection
+  lag from the real onset on 2026-11-11.
+- tier-b-store.ts gained one more bulk-read method, getAllPromotedPages(), beyond the
+  already-disclosed extras — read-only, exercised live by report-data.ts, no dedicated
+  unit test of its own (same class as getAllPageOutcomes).
+
+STILL NOT DONE: the full 8-function assembly-layer split advisor recommended is partial
+-- resolveStore/getCellVisibility/getRollup/getStockObservations/getDominanceObservations/
+getStockEvents/getDominanceOnsets/formatShare are all now real exported functions on
+openReportData(), but buildDailyVisibilityReport itself is still one large composing
+function rather than fully decomposed; this was judged sufficient for the deadline
+without being a full rewrite into the smallest possible pieces.
