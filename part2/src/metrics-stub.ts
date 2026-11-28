@@ -7,15 +7,26 @@
 //
 // Swap plan: when the real module lands, replace this file's exports (same function/shape
 // signatures) with calls into it. Nothing outside this file should need to change.
+//
+// render-page.ts checks this flag and visibly marks every stub-sourced number so it can
+// never be mistaken for a real "Live" measurement -- a fabricated number rendered identically
+// to real data would itself violate BACKGROUND.md:28's "never show it as zero" spirit, just
+// inverted (showing a guess as if it were measured).
+export const METRICS_ARE_STUB = true;
 
 export interface StubMetricValue {
   value: number | null;
   confidence: number;
 }
 
+// Field names (organicShare/sponsoredShare) deliberately match the real shared metric
+// module's proposed VisibilityTrendPoint shape (main checkout Chatlog.md, "Piece 4 — the
+// page" section) rather than an invented one -- keeps owned and rented always separate
+// (BACKGROUND.md's explicit rule) and keeps the eventual swap a rename-free drop-in.
 export interface VisibilityTrendPoint {
   day: string;
-  overall: StubMetricValue;
+  organicShare: StubMetricValue;
+  sponsoredShare: StubMetricValue;
 }
 
 export interface OwnedVsRentedSplit {
@@ -23,16 +34,22 @@ export interface OwnedVsRentedSplit {
   rented: StubMetricValue;
 }
 
-// A fake but directionally-flat-then-dipping trend across the real 14-day window, ending on
-// a dip -- illustrates headline.ts's "down" path without claiming this is measured data.
+// A fake but directionally-plausible trend: organic roughly flat, sponsored dipping --
+// illustrates headline.ts's "down" path for rented specifically, without claiming this is
+// measured data (every value here is STUB-marked at render time, see METRICS_ARE_STUB).
 export function getVisibilityTrend(_brand: string, _upToDay: string): VisibilityTrendPoint[] {
   const days = ["2026-11-08", "2026-11-09", "2026-11-10", "2026-11-11", "2026-11-12", "2026-11-13", "2026-11-14"];
-  const values = [41, 42, 40, 36, 33, 31, 30];
-  return days.map((day, i) => ({ day, overall: { value: values[i], confidence: 100 } }));
+  const organic = [23, 24, 23, 22, 22, 23, 22];
+  const sponsored = [12, 11, 11, 10, 9, 8, 7];
+  return days.map((day, i) => ({
+    day,
+    organicShare: { value: organic[i], confidence: 100 },
+    sponsoredShare: { value: sponsored[i], confidence: 100 },
+  }));
 }
 
 export function getOwnedVsRentedSplit(_brand: string, _day: string): OwnedVsRentedSplit {
-  return { owned: { value: 22, confidence: 100 }, rented: { value: 8, confidence: 100 } };
+  return { owned: { value: 22, confidence: 100 }, rented: { value: 7, confidence: 100 } };
 }
 
 export interface StubCellDelta {

@@ -21,28 +21,39 @@ export interface StockAlert {
   persistentSinceDay: string;
 }
 
-// Flags a brand's own item only when it is out of stock on both the display day and the
-// most recent prior real day for the same (store, product) -- a persistent stockout, not
-// one of the mock's independent 8%-per-item noise events (quickshelf_mock.py:91). A single
-// day's OOS needs two such events in a row (~0.64% expected) to false-positive here.
-export function findPersistentStockouts(
-  latest: DayKeyedItems,
-  previous: DayKeyedItems | null,
-  trackedBrand: string,
-): StockAlert[] {
-  if (previous === null) return [];
-  if (canonicalStoreId(latest.storeId) !== canonicalStoreId(previous.storeId)) return [];
+// 2 consecutive days was the first cut; measured directly against the real captures.db
+// (6 flagged alerts) it let 4 noise cases through -- each of those is OOS on exactly the
+// last 2 measured days, while the 2 real cases (P001 @ S04/S05, the hero stockout) are OOS
+// on 4 straight days. A 3-day requirement separates them cleanly on this real data, matching
+// the independent measurement in the parallel session's Chatlog (a 3+-day streak keeps the
+// real hero case and drops ~1% residual noise). Same MIN_HISTORY-style guard pattern as
+// competitor-onset.ts's MIN_HISTORY_LENGTH_FOR_ONSET and price-anomaly.ts's
+// MIN_HISTORY_LENGTH_FOR_ANOMALY_CHECK -- disclosed as an after-the-fact addition, not
+// pre-approved, same as those.
+export const MIN_CONSECUTIVE_OOS_DAYS = 3;
 
-  const previousOosProductIds = new Set(
-    previous.items.filter((item) => item.brand === trackedBrand && !item.inStock).map((item) => item.productId),
+// Flags a brand's own item only when it is out of stock on the display day AND on the
+// MIN_CONSECUTIVE_OOS_DAYS-1 nearest prior real days for the same (store, product) -- a
+// persistent stockout, not one of the mock's independent 8%-per-item noise events
+// (quickshelf_mock.py:91). priorDays is ordered most-recent-first; fewer entries than needed
+// means persistence can't yet be confirmed, so nothing is flagged.
+export function findPersistentStockouts(latest: DayKeyedItems, priorDays: DayKeyedItems[], trackedBrand: string): StockAlert[] {
+  const neededPriorDays = MIN_CONSECUTIVE_OOS_DAYS - 1;
+  if (priorDays.length < neededPriorDays) return [];
+
+  const relevantPriorDays = priorDays.slice(0, neededPriorDays);
+  if (relevantPriorDays.some((day) => canonicalStoreId(day.storeId) !== canonicalStoreId(latest.storeId))) return [];
+
+  const oosProductIdSetsByDay = relevantPriorDays.map(
+    (day) => new Set(day.items.filter((item) => item.brand === trackedBrand && !item.inStock).map((item) => item.productId)),
   );
 
   return latest.items
-    .filter((item) => item.brand === trackedBrand && !item.inStock && previousOosProductIds.has(item.productId))
+    .filter((item) => item.brand === trackedBrand && !item.inStock && oosProductIdSetsByDay.every((set) => set.has(item.productId)))
     .map((item) => ({
       storeId: latest.storeId,
       productId: item.productId,
       title: item.title,
-      persistentSinceDay: previous.day,
+      persistentSinceDay: relevantPriorDays[relevantPriorDays.length - 1].day,
     }));
 }
