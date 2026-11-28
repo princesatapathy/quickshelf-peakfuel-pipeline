@@ -5,12 +5,9 @@
 import { DatabaseSync } from "node:sqlite";
 import { buildDailyVisibilityReport, type DailyVisibilityReport } from "./report-data.ts";
 import { openReferenceDataStore } from "./reference-data.ts";
+import { dedupeStoresByLocation } from "./visibility-metrics.ts";
 
 const TRACKED_BRAND = "Peakfuel";
-const STORE_ALIASES: Record<string, string> = { S07: "S03" };
-function canonicalStoreId(storeId: string): string {
-  return STORE_ALIASES[storeId] ?? storeId;
-}
 
 export interface CoverageSummary {
   measuredCells: number;
@@ -27,24 +24,9 @@ export interface PageViewModel {
   coverage: CoverageSummary;
 }
 
-function readPromotedDaysAndCoverage(db: InstanceType<typeof DatabaseSync>) {
-  const rows = db.prepare(`SELECT store_id, keyword, day, page, outcome FROM tier_b_pages ORDER BY day ASC`).all() as {
-    store_id: string;
-    keyword: string;
-    day: string;
-    page: number;
-    outcome: string;
-  }[];
-
-  const days = [...new Set(rows.filter((r) => r.outcome === "promoted").map((r) => r.day))].sort();
-  const displayDay = days[days.length - 1];
-
-  const totalCells = new Set(rows.filter((r) => r.outcome === "promoted").map((r) => `${canonicalStoreId(r.store_id)}|${r.keyword}`)).size;
-  const measuredCells = new Set(
-    rows.filter((r) => r.outcome === "promoted" && r.page === 1 && r.day === displayDay).map((r) => `${canonicalStoreId(r.store_id)}|${r.keyword}`),
-  ).size;
-
-  return { days, displayDay, coverage: { measuredCells, totalCells } };
+function readPromotedDays(db: InstanceType<typeof DatabaseSync>): string[] {
+  const rows = db.prepare(`SELECT DISTINCT day FROM tier_b_pages WHERE outcome = 'promoted' ORDER BY day ASC`).all() as { day: string }[];
+  return rows.map((r) => r.day);
 }
 
 function titleForProduct(db: InstanceType<typeof DatabaseSync>, productId: string): string {
@@ -54,22 +36,36 @@ function titleForProduct(db: InstanceType<typeof DatabaseSync>, productId: strin
 
 export function buildPageViewModel(dbPath: string): PageViewModel {
   const db = new DatabaseSync(dbPath);
-  const { days, displayDay, coverage } = readPromotedDaysAndCoverage(db);
+  const days = readPromotedDays(db);
+  const displayDay = days[days.length - 1];
   if (!displayDay) {
     db.close();
     throw new Error("No promoted Tier B data exists yet -- run the crawler and promotion pipeline first.");
   }
 
+  const referenceStore = openReferenceDataStore(dbPath);
+  const stores = referenceStore.getStores();
+  const keywords = referenceStore.getKeywords();
+  const canonicalByStoreId = dedupeStoresByLocation(stores);
+  const cityByCanonicalId = new Map(stores.map((s) => [canonicalByStoreId.get(s.storeId) ?? s.storeId, s.city]));
+  referenceStore.close();
+
+  const physicalStoreIds = new Set(canonicalByStoreId.values());
+  const totalCells = physicalStoreIds.size * keywords.length;
+
+  const promotedPage1Today = db
+    .prepare(`SELECT store_id, keyword FROM tier_b_pages WHERE outcome = 'promoted' AND page = 1 AND day = ?`)
+    .all(displayDay) as { store_id: string; keyword: string }[];
+  const measuredCells = new Set(promotedPage1Today.map((r) => `${canonicalByStoreId.get(r.store_id) ?? r.store_id}|${r.keyword}`)).size;
+
   const report = buildDailyVisibilityReport(dbPath, TRACKED_BRAND, days);
   const stockoutAlerts = report.stockoutAlerts.map((alert) => ({ ...alert, title: titleForProduct(db, alert.productId) }));
 
-  const referenceStore = openReferenceDataStore(dbPath);
-  const cityByStoreId = new Map(referenceStore.getStores().map((s) => [canonicalStoreId(s.storeId), s.city]));
-  referenceStore.close();
   const groundLost = report.groundLost.map((entry) => {
     const [storeId, ...rest] = entry.cellKey.split("|");
     const keyword = rest.join("|");
-    return { ...entry, storeId, keyword, city: cityByStoreId.get(canonicalStoreId(storeId)) ?? "" };
+    const canonicalId = canonicalByStoreId.get(storeId) ?? storeId;
+    return { ...entry, storeId, keyword, city: cityByCanonicalId.get(canonicalId) ?? "" };
   });
 
   db.close();
@@ -81,6 +77,6 @@ export function buildPageViewModel(dbPath: string): PageViewModel {
     groundLost,
     stockoutAlerts,
     dominanceAlerts: report.dominanceAlerts,
-    coverage,
+    coverage: { measuredCells, totalCells },
   };
 }

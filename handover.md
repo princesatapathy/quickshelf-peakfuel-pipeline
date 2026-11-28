@@ -23,15 +23,36 @@ normal, not a hang. Stop the server when done (`netstat -ano | grep 8787` then
 
 142/142 tests green.
 
-## Known, disclosed, not acted on
+## Fixed since the above was written
 
-- `buildDailyVisibilityReport` (in `report-data.ts`, not this worktree's file) re-queries Tier B
-  from scratch for every (store, keyword, day) combination it touches, with nested loops —
-  fine at this mock's scale (12 stores × 12 keywords × 14 days), would need memoizing per-day
-  reads to stay fast at the README's "40 stores × 150 keywords × 4×/day" scale. Worth a line in
-  the README, not an urgent fix.
+- **Coverage-denominator bug** (Codex review on PR #3): `totalCells` now comes from the real
+  tracked universe (reference-data stores × keywords, deduped), not "cells that happened to
+  promote." Verified: coverage still reads 115 of 132.
+- **Real performance bug, not just a future-scale note:** the page was taking *minutes* to
+  respond, not the ~10-20s this doc originally guessed. Root cause: `report-data.ts` was
+  re-fetching each `(storeId, keyword, page)` triple's full promoted-day history from scratch
+  on every single day it asked about, inside loops that touch the same space twice. Fixed with
+  a per-triple cache in `report-data.ts` (same file, a safe performance-only change — verified
+  the computed report is byte-identical before/after, just 305ms instead of minutes). This is
+  fixed now, not a remaining item.
 - The competitor/stock/ground-lost sections are driven entirely by the real shared module now —
   no more interim logic in this worktree to keep in sync with it.
+
+## Open question sent to the orchestrator, not yet answered
+
+Does the real module's `measuredWeightFraction`-only treatment of missing days satisfy the
+brief's per-cell Last-Known-Good + confidence-decay requirement (`decision.md` §10/§14,
+already built and tested in `confidence-meter.ts`/`page-display-reader.ts`), or should the real
+module wire that in instead? Not decided unilaterally since it's track1's module design.
+
+## Interface note
+
+`build-part-2-crawler-par` described a newer `openReportData(dbPath)` handle-based interface
+(resolveStore/getCellVisibility/getRollup/etc., `ownedDrops`+`rentedDrops` instead of one
+`groundLost` array, `dropMagnitude` instead of `weightedImpact`) — **not actually on
+`origin/part2-crawler` yet** as of this writing (verified by fetching; tip was still the same
+commit this worktree already merged). Don't rewire against that description until it's
+actually pushed and readable directly.
 
 ## If resumed cold
 

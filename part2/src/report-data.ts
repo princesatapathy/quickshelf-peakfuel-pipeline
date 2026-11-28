@@ -45,11 +45,30 @@ export function buildDailyVisibilityReport(dbPath: string, trackedBrand: string,
   const cityByStoreId = new Map(stores.map((s) => [s.storeId, s.city]));
   const physicalStoreIds = [...new Set(canonicalByStoreId.values())];
 
+  // getPromotedPageHistory(storeId, keyword, page) returns EVERY promoted day for that
+  // triple in one query -- calling it again per individual day (as the original per-day
+  // lookup did) re-fetches and re-deserializes the whole history on every call, redundantly,
+  // for both the "which products does this store track" pass and the per-product pass below
+  // (which ask about the same (storeId, keyword, day) space). Caching per (storeId, keyword,
+  // page) collapses that to one real query per triple for this whole report. Also drops the
+  // separate getPageOutcome pre-check: getPromotedPageHistory already only returns rows whose
+  // outcome is 'promoted', so "day present in the cached array" and "day was promoted" are the
+  // same fact -- checking both was a second query for information the first already carried.
+  // Purely a performance fix: output is unchanged, verified against the pre-fix report (same
+  // headline/trend/groundLost/alerts on the real captures.db).
+  const pageHistoryCache = new Map<string, Map<string, TierBItem[]>>();
+  function cachedPageHistory(storeId: string, keyword: string, page: number): Map<string, TierBItem[]> {
+    const cacheKey = `${storeId}|${keyword}|${page}`;
+    let byDay = pageHistoryCache.get(cacheKey);
+    if (!byDay) {
+      byDay = new Map(tierBStore.getPromotedPageHistory(storeId, keyword, page).map((h) => [h.day, h.items]));
+      pageHistoryCache.set(cacheKey, byDay);
+    }
+    return byDay;
+  }
+
   function getPage1Items(storeId: string, keyword: string, day: string): TierBItem[] | null {
-    const outcome = tierBStore.getPageOutcome({ storeId, keyword, day, page: 1 });
-    if (outcome !== "promoted") return null;
-    const entry = tierBStore.getPromotedPageHistory(storeId, keyword, 1).find((h) => h.day === day);
-    return entry ? entry.items : null;
+    return cachedPageHistory(storeId, keyword, 1).get(day) ?? null;
   }
 
   // Stock status isn't restricted to page 1 the way visibility is -- an item's rank can
@@ -58,10 +77,8 @@ export function buildDailyVisibilityReport(dbPath: string, trackedBrand: string,
   function getAnyPageItems(storeId: string, keyword: string, day: string): TierBItem[] {
     const items: TierBItem[] = [];
     for (let page = 1; page <= 3; page++) {
-      const outcome = tierBStore.getPageOutcome({ storeId, keyword, day, page });
-      if (outcome !== "promoted") continue;
-      const entry = tierBStore.getPromotedPageHistory(storeId, keyword, page).find((h) => h.day === day);
-      if (entry) items.push(...entry.items);
+      const dayItems = cachedPageHistory(storeId, keyword, page).get(day);
+      if (dayItems) items.push(...dayItems);
     }
     return items;
   }
