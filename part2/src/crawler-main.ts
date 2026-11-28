@@ -6,6 +6,7 @@ import { classifyOutcome } from "./failure-classifier.ts";
 import { parseQuickshelfSearchResponse } from "./quickshelf-parser.ts";
 import { fetchSearchPage } from "./quickshelf-client.ts";
 import { createTokenBucket } from "./rate-limiter.ts";
+import { openReferenceDataStore } from "./reference-data.ts";
 import { shouldRetry } from "./retry-policy.ts";
 import { buildWorkQueue, derivePageCountFromTotal, workCellKey, type WorkCell } from "./work-queue.ts";
 
@@ -39,16 +40,16 @@ async function assertRedisReachable(): Promise<void> {
   }
 }
 
-async function fetchStoreIds(): Promise<string[]> {
+async function fetchStores(): Promise<{ storeId: string; name: string; city: string; lat: number; lng: number }[]> {
   const response = await fetch(`${BASE_URL}/v1/stores`);
-  const body = (await response.json()) as { stores: { store_id: string }[] };
-  return body.stores.map((s) => s.store_id);
+  const body = (await response.json()) as { stores: { store_id: string; name: string; city: string; lat: number; lng: number }[] };
+  return body.stores.map((s) => ({ storeId: s.store_id, name: s.name, city: s.city, lat: s.lat, lng: s.lng }));
 }
 
-async function fetchKeywords(): Promise<string[]> {
+async function fetchKeywordsWithVolume(): Promise<{ keyword: string; monthlySearches: number }[]> {
   const response = await fetch(`${BASE_URL}/v1/keywords`);
-  const body = (await response.json()) as { keywords: { keyword: string }[] };
-  return body.keywords.map((k) => k.keyword);
+  const body = (await response.json()) as { keywords: { keyword: string; monthly_searches: number }[] };
+  return body.keywords.map((k) => ({ keyword: k.keyword, monthlySearches: k.monthly_searches }));
 }
 
 async function main(): Promise<void> {
@@ -60,9 +61,17 @@ async function main(): Promise<void> {
   await assertRedisReachable();
   log("redis reachable");
 
-  const storeIds = await fetchStoreIds();
-  const keywords = await fetchKeywords();
+  const storeRefs = await fetchStores();
+  const keywordRefs = await fetchKeywordsWithVolume();
+  const storeIds = storeRefs.map((s) => s.storeId);
+  const keywords = keywordRefs.map((k) => k.keyword);
   log(`grid dimensions: ${storeIds.length} stores x ${keywords.length} keywords x ${DAYS.length} days`);
+
+  const referenceStore = openReferenceDataStore(DB_PATH);
+  referenceStore.saveStores(storeRefs);
+  referenceStore.saveKeywords(keywordRefs);
+  referenceStore.close();
+  log("reference data (store city/lat/lng, keyword monthly_searches) saved");
 
   const store = openCaptureStore(DB_PATH);
   const skipSet = store.getSkipSet();

@@ -78,6 +78,67 @@ Out of scope for this task (don't start it): `BACKLOG.md` flags an unresolved qu
 52. (approving the two resumability-gap fixes found via advisor for work-queue.ts/capture-store.ts — follow-up-page loss on kill, failed-row-locks-forever bug) "Yes, both fixes"
 53. (approving the BullMQ/Redis dispatch-tier test list and implementation plan) "Yes, write it"
 54. (approving the rate-limiter.ts/quickshelf-client.ts test lists and the crawler-main.ts wiring plan, and confirming quickshelf_mock.py should be started) "Yes, proceed"
+55. (choosing what the build session does next, after piece 1's completion report) "Yes, piece 2"
+56. (task delegated to the part2-crawler build session, after piece 1's completion report and approvals) "Next assignment: Piece 2, Storage (architecture.md §2, BACKLOG.md). Still on part2-crawler branch — stay there, don't branch off, consistent with how piece 3/4 landed.
+
+What already exists, reuse don't rebuild: Tier A is already capture-store.ts's `captures` table — raw_response blob, one row per (store, keyword, day, page). It already IS the "every raw fetch, as-is, staging layer" architecture.md calls Tier A. No new Tier A table needed. price-anomaly.ts, batch-anomaly.ts — already built and tested. Call them as blocking checks during promotion, don't rebuild. confidence-meter.ts's resolvePageDisplay/summarizeCellConfidence — already built and tested on hand fixtures. Needs wiring to real Tier B rows instead.
+
+What's new this piece: 1. Tier B — verified table. Item-level rows (store_id, product_id/name, keyword, day, page, position, price, sponsored, in_stock + whatever else the item shape needs), written ONLY by a promotion pipeline that reads a Tier A success row, parses its raw_response (quickshelf-parser.ts, already built), and runs it through: (a) Page-level quality gate — NEW, no test list exists yet. Per architecture.md line 83: missing `total`; `has_next` disagreeing with `page*8 < total`; non-contiguous `position` values; a page's declared `total` disagreeing with the actual count assembled across pages for that cell. Draft the test list and show it for approval before writing any test code — standard TDD gate, genuinely new, not pre-approved. (b) price-anomaly.ts / batch-anomaly.ts as blockers on top of the quality gate. A page/batch that fails any check doesn't get promoted; record why using the existing `category:detail` rejection-reason pattern (architecture.md §93), e.g. `rejected:quality_gate`, `rejected:price_anomaly`, `rejected:batch_anomaly`. 2. Coverage table — separate from Tier B. Per-cell running count of consecutive failures since last success (architecture.md §77) — feeds alerting, NOT the confidence meter's staleness math. Describe the schema in chat/Chatlog.md before writing it. 3. Wire confidence-meter.ts to read real Tier B rows instead of hand fixtures.
+
+Explicitly OUT of scope, don't start: stock-flip tracking, drift detector, integrity/re-fetch check, composition-anomaly wiring (all piece 3 remainder — separate approval needed), piece 4 (the actual page), piece 5 (ask-box).
+
+Standing rules still apply: describe implementation approach to Chatlog.md before writing each module; the page-level quality gate test list specifically needs an actual yes before test code; log every prompt sent to PROMPT_LOG.md; no AI attribution in commits; call advisor before committing to a non-obvious approach and before declaring this piece done."
+
+57. (mid-turn, after the build session's blocking quality-gate approval request) "opus does this look right?"
+58. (AskUserQuestion on the amended 8/6/4 test lists + coverage-keying + rejection-counting — all three answered as free text instead of button clicks) "[User did not answer this question — they sent a message instead.]" ×3
+59. (mid-turn, after a session-notification that the build session was holding) "explain it me what are you trying to do and teach me"
+60. (reply to the first Socratic walkthrough of the page-1-vs-every-page and rejection-vs-fetch-failure questions) "it should fetch the ans and tell us about the failure after completion and then show the data of other and keep the confidence system medium-low if number too shred then keep the low ssay we missed multiple pages then the confidence will be low and admin get notified\nis this make sense?"
+61. (reply to the second Socratic walkthrough, actually deciding page-1-vs-every-page and rejection-vs-fetch-failure) "It doesn't matter. From what I know, if it broker at page 1, it should get alert, but it shouldn't stop the crawler or anything else, or the whole process. It shouldn't stop. It should keep working around towards it. And let's say suppose 3, 4, 5, 6, 7, 8 pages broke. It should still work on that. the pages are broken. It should still get notified. If one pages get broken, it should notify us, and if multiple pages broken, it should notify us. It doesn't matter. The notification part doesn't matter. Like, if something is broken, let us know."
+62. (final approval for the amended quality-gate/tier-b-store/coverage-table test lists + the computeAssembledItemCount helper, 21 cases total) "Yes,"
+63. "if the pages failes then it retries again from that page and tries to fetch and retries again so if it failes then we can notified to the admin"
+64. "whats the design meter and code behind the confidence system and what mechanism is behind it"
+65. (after the piece 2 build report flagging the 43.2% price-anomaly rejection rate) "does this happens with stock anomaly also?"
+66. "how can we improve opus any idea?"
+67. (AskUserQuestion clarifying what "improve opus" meant) "i meant as advisor what would be your choice in this anomaly thats what i meant and what would be different approach in this"
+
+(entries 68-70 logged late, by the part2-crawler build session, for its own user-role turns that were missed in real time — the user messaged this session directly, not through the orchestrator)
+68. (direct reaction to the 6-variant price-anomaly measurement report) "it 12.some thing right it was getting stuck at 54% max right now i can see this improvement lol"
+69. (direct message, ambiguous enough to need an AskUserQuestion before acting) "yes it good now documnet the finding also and complete the rest of parts make no mistake"
+70. (AskUserQuestion answers for prompt #69's two ambiguous asks) "Which price-anomaly fix should I actually implement?" -> "Both, layered (recommended)" (MRP-bounds sanity check as an always-on gate, plus the tuned z-score history check behind it); "How far should I go on 'complete the rest of parts' right now?" -> "Just finish piece 2 (recommended)" (apply the fix, rerun promotion, update docs, stop there)
+71. (four replies to the piece-5 ask-box open items, one per quoted question) re: Anthropic-only vs. adapter: "dont have budget for it using groq" / re: shared metric module: "yes and if ai thinks calculation is wrong it would correct it and ai will make tool calls in this code and revise the calculation and make changes in the dashboard and there will be lllm as judge model we can get it from github i think" / re: the 6-tool list: "no i dont think so" / re: verification-failure behavior: "dont show anything that might cause issue show only facts and if they try access and comply with and generation of data and set hard rules so they dont use other that getting data set or knowing about codebase or anything and they dont jailbreak it"
+72. (four follow-up replies resolving the write-back conflict, the tool-list ambiguity, and the verification-threshold question, plus a shared source) re: verification importance: "well we can make it for them and do the designing for it" / re: dropping the write-back idea: "ai doesnt do that i agree" / re: the flag-for-human-review alternative: "agree" / re: the 6-tool list, cleaner ask: "yes" / re: the verification-failure threshold: "only if the descrepency is more than 5-10% we can show them as they data as it is and give them answer what they ask no more than that so we can get out of giving wrong ans and if data is wrong so yeah we do that but i got no idea from that lack knowledge" + shared link: https://www.getdbt.com/blog/how-ai-changes-data-pipelines
+73. (confirming the judge layer is affordable, not just "later") "Well we have build cheap code check for it and I can another model API keys that hase free model so yeah we can use that"
+74. (naming the two providers' roles) "Gemini will be generated the ans and groq will be llm as judge"
+75. (task delegated to the part2-crawler build session) "New assignment: Piece 4 — the actual page. Deadline is real: 2026-11-30 11:59PM, so roughly 60 hours from now. Full TDD/describe-first rigor stays — user explicitly confirmed keeping it despite the deadline, don't cut corners there.
+
+What it has to answer, directly (BACKGROUND.md, read it fresh if you haven't): "how visible were we yesterday, is it going up or down," "where did we lose ground — which keywords, stores," "is that competitor/ads/stock," "is anything out of stock that shouldn't be." One clear message beats ten charts — they have 30 seconds. Owned (organic) vs rented (sponsored) visibility always shown separately, never combined into one number. Big-volume keywords weighted more than small ones in any summary (QUICKSHELF_API.md's /v1/keywords has monthly_searches — use it for the weighting, confirmed real field, not an assumption). A number that wasn't measured must never show as zero — this is exactly what the confidence-meter (already built, decision.md §18) and coverage table (§21/§24) exist to prevent; wire them in, don't bypass them.
+
+Read Tier B through tier-b-store.ts (already built). Read confidence/staleness through page-display-reader.ts (already built, wired). The anomaly/business-change events (composition-anomaly.ts, batch-anomaly.ts) feed the "is it competitor" question directly.
+
+IMPORTANT cross-piece responsibility: design a SHARED METRIC MODULE (decision.md §23) — the actual math (visibility trend, volume-weighted rollups, owned-vs-rented split) needs to live in its own reusable module with clean exported functions, not inlined into page-rendering code. Piece 5 (ask-box, architecture approved, implementation starting in parallel on a separate worktree) will import this same module so its answers and the page's numbers can never disagree. You're building this module first since the page is the priority — keep its functions' names/shapes clean and documented in Chatlog.md, since another session will depend on them without the context you have.
+
+Standing rules unchanged: test lists shown and approved before test code, describe implementation approach to Chatlog.md before writing, log every prompt to PROMPT_LOG.md, no AI attribution, call advisor before non-obvious commitments and before declaring done. Report your proposed test list(s) and the shared metric module's function signatures back to me before writing much code — I'll relay to the user for approval same as every other piece."
+
+76. "i want it to be completed till 12am by today"
+77. (AskUserQuestion on whether "it" meant just the dashboard or everything) "[User did not answer this question — they sent a message instead.]"
+78. "but we will move slow"
+79. (AskUserQuestion on whether a new session should split the dashboard into 2 tracks, replace the existing one, or something else) "Split dashboard into 2 parallel tracks"
+80. (replying to the "whole dashboard build" quote, after the 2-track split was already in motion) "it will be build side by side on new session"
+81. (after being told the ask-box architecture session was paused/idle) "start a new session for it"
+82. (after two sessions hit a 5-hour usage cap) "Try again"
+83. (approving the UI-track/track-1 split framing) "do we build more than the scope if yes drop if it its litlle part like a file with accuracy why not"
+84. (asking for the consolidated decision set to be explained) "make me understand it"
+85. (cutting the zero-citation verification-badge special-case from scope) "we aren't buidling for that scope that out and doc it"
+86. (deadline question, pragmatic answer) "we will see for now we build we will try"
+87. "and how fast we are burning token? calculate that"
+88. "can you rename the session by their work"
+89. (asking what a plain yes to the pending 4-item bundle would mean) "explain what i need to relay it you"
+90. (asking why the ask-box architecture session's title says "idle, advisory") "why it is paused?"
+91. (approving item 1 of the 4-item bundle — the crawler reference-data fix) "fix it"
+92. (asking for the composition-anomaly replacement to be explained further) "means?"
+93. (approving item 3, the trend-vs-LKG rule) "yes"
+94. (approving item 4, the test lists) "yes ok good"
+95. (approving item 2, the composition-anomaly replacement, after the wolf-cry explanation) "yes"
 
 ---
 

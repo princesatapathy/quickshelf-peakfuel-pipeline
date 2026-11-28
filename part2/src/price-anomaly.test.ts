@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { isPriceAnomalous } from "./price-anomaly.ts";
+import { isPriceAnomalous, isPriceOutOfMrpBounds } from "./price-anomaly.ts";
 
 test("new price within normal variance of history is not anomalous", () => {
   const history = [500, 500, 450, 475, 500, 425];
@@ -37,4 +37,22 @@ test("a routine MRP-discount day is not anomalous", () => {
   const mrp = 500;
   const history = [mrp, mrp, mrp, mrp];
   assert.equal(isPriceAnomalous(history, mrp * 0.85), false);
+});
+
+test("price of 0 is out of MRP bounds", () => {
+  assert.equal(isPriceOutOfMrpBounds(0, 500), true);
+});
+
+test("price above mrp is out of MRP bounds", () => {
+  assert.equal(isPriceOutOfMrpBounds(501, 500), true);
+});
+
+test("price between 0 (exclusive) and mrp (inclusive) is within bounds", () => {
+  assert.equal(isPriceOutOfMrpBounds(500, 500), false);
+  assert.equal(isPriceOutOfMrpBounds(425, 500), false);
+});
+
+test("an mrp that is itself <= 0 means bounds can never be satisfied", () => {
+  assert.equal(isPriceOutOfMrpBounds(100, 0), true);
+  assert.equal(isPriceOutOfMrpBounds(100, -5), true);
 });
