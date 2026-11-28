@@ -1,0 +1,895 @@
+locality,keyword,position,product,brand,sponsored,price,in_stock,units_available,store_id,crawled_at
+"Koramangala 5th Block, 560095",protein bar,0,RiteBite Max Protein 10g Protein Bar Choco Almond,Max Protein,no,78,yes,18,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:13.147Z
+"Koramangala 5th Block, 560095",protein bar,1,"Yoga Bar 20g Protein Power Up Bar, Choco Peanut Butter, No Added Sugar",Yoga Bar,yes,110,yes,4,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:13.147Z
+"Koramangala 5th Block, 560095",protein bar,2,SuperYou 10g Protein Wafer Bar - Chocolate (Made with Atta & Jowar. No Added Sugar. No Trans Fat.),Superyou,no,63,yes,25,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:13.147Z
+"Koramangala 5th Block, 560095",protein bar,3,Avvatar Protein Wafer Bar | Coffee Flavour,Avvatar,yes,78,yes,6,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:13.147Z
+"Koramangala 5th Block, 560095",protein bar,4,RiteBite Max Protein 10g Protein Bar Choco Berry,Max Protein,no,78,yes,8,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:13.147Z
+"Koramangala 5th Block, 560095",protein bar,5,RiteBite Max Protein 10g Protein Bar Choco Almond Combo,Max Protein,yes,154,yes,9,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:13.147Z
+"Koramangala 5th Block, 560095",protein bar,6,RiteBite Max Protein 10g Protein Bar Choco Classic,Max Protein,yes,78,yes,8,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:13.147Z
+"Koramangala 5th Block, 560095",protein bar,7,"Yoga Bar Chocolate Chunk Multigrain Energy Bar, With Millets, Chocolate, Almonds, High Dietary Fibre",Yoga Bar,no,52,yes,37,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:13.147Z
+"Koramangala 5th Block, 560095",protein bar,8,"Yoga Bar Power Up 20g Protein Bar, Coffee Crush, No Added Sugar",Yoga Bar,yes,110,yes,1,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:13.147Z
+"Koramangala 5th Block, 560095",protein bar,9,SuperYou 10g Protein Wafer Bar - Strawberry Creme (Made with Atta & Jowar. No Added Sugar.),Superyou,no,58,yes,14,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:13.147Z
+"Koramangala 5th Block, 560095",protein bar,10,RiteBite Max Protein 10g Protein Bar Daily Assorted (Pack Of 6),Max Protein,yes,442,yes,1,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:13.147Z
+"Koramangala 5th Block, 560095",protein bar,11,"Yoga Bar Breakfast Protein Bar Dark Chocolate, 4g Protein, 17g Whole Grain, Fibre Rich, Millets,Oats",Yoga Bar,no,44,yes,20,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:13.147Z
+"Koramangala 5th Block, 560095",protein bar,12,Stroom Chocolate Protein Wafer Bar,Stroom,yes,49,yes,2,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:13.147Z
+"Koramangala 5th Block, 560095",protein bar,13,RiteBite Max Protein 10g Protein Bar Choco Classic,Max Protein,no,78,yes,8,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:13.147Z
+"Koramangala 5th Block, 560095",protein bar,14,RiteBite Max Protein 30g Protein Bar Choco Almond,Max Protein,yes,195,yes,5,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:13.147Z
+"Koramangala 5th Block, 560095",protein bar,15,"Yoga Bar 5g Protein Bar, Dark Chocolate & Cranberry, Dates, Protein Blend, Cashew, Dark Chocolate",Yoga Bar,no,29,yes,13,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:13.147Z
+"Koramangala 5th Block, 560095",protein bar,16,RiteBite Max Protein 30g Protein Bar Choco Berry,Max Protein,yes,195,yes,1,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:13.147Z
+"Koramangala 5th Block, 560095",protein bar,17,Yoga Bar Protein Wafer with 10g Protein | Cookies and Cream | 0% Maida,Yoga Bar,no,39,yes,12,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:13.147Z
+"Koramangala 5th Block, 560095",protein bar,18,Stroom Peanut Butter Protein Wafer Bar,Stroom,yes,54,yes,6,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:13.147Z
+"Koramangala 5th Block, 560095",protein bar,19,"Yoga Bar Breakfast Protein Bar Apricot Fig, 6g Protein, Fiber Rich , Omega - 3, Millets, Almonds",Yoga Bar,no,46,yes,60,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:13.147Z
+"Koramangala 5th Block, 560095",protein bar,20,RiteBite Max Protein 10g Protein Bar Choco Berry Combo,Max Protein,yes,154,yes,4,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:13.147Z
+"Koramangala 5th Block, 560095",protein bar,21,SuperYou 20g Protein Mega Wafer Bar | Nutty Chocolate,Superyou,no,112,yes,5,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:13.147Z
+"Koramangala 5th Block, 560095",protein bar,22,RiteBite Max Protein 20g Protein Bar Peanut Butter,Max Protein,yes,146,yes,1,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:13.147Z
+"Koramangala 5th Block, 560095",protein bar,23,Yoga Bar Protein Wafer with 10g Protein | Strawberry Pop | 0% Maida,Yoga Bar,no,39,yes,17,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:13.147Z
+"Koramangala 5th Block, 560095",protein bar,24,Avvatar Protein Wafer Bar | 10G Protein | Chocolate Flavour,Avvatar,yes,78,yes,3,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:13.147Z
+"Koramangala 5th Block, 560095",protein bar,25,"Yoga Bar 10g Protein Bar, Blueberry Blast, Date Sweetened, Raw Cold Pressed",Yoga Bar,no,54,yes,2,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:13.147Z
+"Koramangala 5th Block, 560095",protein bar,26,"Yoga Bar 28g Protein Minis, Choco Peanut Butter, High Protein, High Fibre",Yoga Bar,yes,148,yes,1,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:13.147Z
+"Koramangala 5th Block, 560095",protein bar,27,Yoga Bar Protein Wafer with 10g Protein | Dark Chocolate | 0% Maida,Yoga Bar,no,39,yes,10,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:13.147Z
+"Koramangala 5th Block, 560095",protein bar,28,Avvatar CHEESE PROTEIN WAFER BAR | Cheese Flavour,Avvatar,yes,78,yes,3,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:13.147Z
+"Koramangala 5th Block, 560095",protein bar,29,"Yoga Bar 20g Protein Power Up Bar, Choco Peanut Butter, No Added Sugar",Yoga Bar,no,110,yes,4,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:13.147Z
+"Koramangala 5th Block, 560095",peanut butter,0,Pintola All Natural Peanut Butter Creamy,Pintola,yes,389,yes,3,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:17.794Z
+"Koramangala 5th Block, 560095",peanut butter,1,Pintola All Natural Peanut Butter Crunchy,Pintola,yes,389,yes,1,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:17.794Z
+"Koramangala 5th Block, 560095",peanut butter,2,Amul Peanut Butter Spread Crunchy,Amul,yes,270,yes,4,843e630a-7896-462d-b7cf-712140483ed3,2026-11-26T14:29:17.794Z
+"Koramangala 5th Block, 560095",peanut butter,3,Pintola All Natural Peanut Butter - Crunchy,Pintola,no,155,yes,6,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:17.794Z
+"Koramangala 5th Block, 560095",peanut butter,4,Amul Peanut Butter Spread Creamy,Amul,yes,270,yes,2,843e630a-7896-462d-b7cf-712140483ed3,2026-11-26T14:29:17.794Z
+"Koramangala 5th Block, 560095",peanut butter,5,Sundrop Honey Crunchy Peanut Butter | 23% Protein |Premium Roasted Peanuts|No Preservatives,Sundrop,no,95,yes,7,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:17.794Z
+"Koramangala 5th Block, 560095",peanut butter,6,Pintola High Protein Dark Chocolate Peanut Butter - Crunchy,Pintola,yes,339,yes,4,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:17.794Z
+"Koramangala 5th Block, 560095",peanut butter,7,Pintola All Natural Peanut Butter Crunchy,Pintola,no,389,yes,1,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:17.794Z
+"Koramangala 5th Block, 560095",peanut butter,8,Pintola All Natural Peanut Butter Creamy | Unsweetened,Pintola,yes,155,yes,3,843e630a-7896-462d-b7cf-712140483ed3,2026-11-26T14:29:17.794Z
+"Koramangala 5th Block, 560095",peanut butter,9,MyFitness Chocolate Peanut Butter Crunchy Spread | High Protein,MyFitness,no,142,yes,1,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:17.794Z
+"Koramangala 5th Block, 560095",peanut butter,10,MyFitness Chocolate Peanut Butter Smooth Spread | High Protein Combo,MyFitness,yes,284,yes,2,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:17.794Z
+"Koramangala 5th Block, 560095",peanut butter,11,Disano Chocolate Peanut Butter Crunchy,Disano,no,100,yes,9,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:17.794Z
+"Koramangala 5th Block, 560095",peanut butter,12,"MyFitness All Natural Peanut Butter Crunchy Spread | No Sugar, High Protein Combo",MyFitness,yes,562,yes,2,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:17.794Z
+"Koramangala 5th Block, 560095",peanut butter,13,Pintola Dark Chocolate Creamy Peanut Butter,Pintola,no,165,yes,2,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:17.794Z
+"Koramangala 5th Block, 560095",peanut butter,14,"MyFitness All Natural Peanut Butter Smooth Spread | No Sugar, High Protein Combo",MyFitness,yes,524,yes,1,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:17.794Z
+"Koramangala 5th Block, 560095",peanut butter,15,Sundrop Crunchy Peanut Butter Regular | Premium Peanuts,Sundrop,no,41,yes,12,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:17.794Z
+"Koramangala 5th Block, 560095",peanut butter,16,Alpino Natural Peanut Butter Crunch (Unsweetened),Alpino,yes,398,yes,2,83aac9aa-1afa-4758-a0a4-948e3720d4fc,2026-11-26T14:29:17.794Z
+"Koramangala 5th Block, 560095",peanut butter,17,Pintola Dark Chocolate Crunchy Peanut Butter,Pintola,no,165,yes,4,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:17.794Z
+"Koramangala 5th Block, 560095",peanut butter,18,Dr. Oetker Fun Foods Crunchy Peanut Butter,Dr. Oetker Fun Foods,yes,164,yes,3,83aac9aa-1afa-4758-a0a4-948e3720d4fc,2026-11-26T14:29:17.794Z
+"Koramangala 5th Block, 560095",peanut butter,19,MyFitness 28g High Protein Chocolate Peanut Butter Spread - Smooth,MyFitness,no,281,yes,3,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:17.794Z
+"Koramangala 5th Block, 560095",peanut butter,20,Disano Chocolate Peanut Butter Crunchy,Disano,yes,275,yes,2,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:17.794Z
+"Koramangala 5th Block, 560095",peanut butter,21,Sundrop Peanut Butter | Crunchy | With 26% Protein |Premium Roasted Peanuts | No Preservatives,Sundrop,no,138,yes,1,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:17.794Z
+"Koramangala 5th Block, 560095",peanut butter,22,MyFitness 26g High Protein Chocolate Peanut Butter Spread - Crunchy,MyFitness,yes,520,yes,3,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:17.794Z
+"Koramangala 5th Block, 560095",peanut butter,23,Disano Chocolate Peanut Butter Creamy,Disano,no,100,yes,2,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:17.794Z
+"Koramangala 5th Block, 560095",peanut butter,24,"Disano Peanut Butter - Crunchy, 26% Protein, No Trans Fat & Preservatives",Disano,yes,200,yes,4,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:17.794Z
+"Koramangala 5th Block, 560095",peanut butter,25,MyFitness Chocolate Peanut Butter Smooth Spread | High Protein,MyFitness,no,142,yes,4,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:17.794Z
+"Koramangala 5th Block, 560095",peanut butter,26,MyFitness 28g High Protein Chocolate Peanut Butter Spread - Smooth,MyFitness,yes,564,yes,2,843e630a-7896-462d-b7cf-712140483ed3,2026-11-26T14:29:17.794Z
+"Koramangala 5th Block, 560095",peanut butter,27,"Disano Peanut Butter - Crunchy, 26% Protein, No Trans Fat & Preservatives",Disano,no,200,yes,4,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:17.794Z
+"Koramangala 5th Block, 560095",peanut butter,28,MyFitness Original Peanut Butter Crunchy Spread | High Protein,MyFitness,yes,565,yes,4,843e630a-7896-462d-b7cf-712140483ed3,2026-11-26T14:29:17.794Z
+"Koramangala 5th Block, 560095",peanut butter,29,Sundrop Crunchy Peanut Butter | Family Pack | Premium Roasted Peanuts | No Preservatives,Sundrop,no,199,yes,3,592ccd16-8648-49d7-b9cc-550635594751,2026-11-26T14:29:17.794Z
+"Koramangala 5th Block, 560095",greek yogurt,0,Epigamia Greek Yogurt- Natural,Epigamia,yes,60,yes,6,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:21.981Z
+"Koramangala 5th Block, 560095",greek yogurt,1,Milky Mist Greek Yogurt,Milky Mist,no,45,yes,116,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:21.981Z
+"Koramangala 5th Block, 560095",greek yogurt,2,Epigamia Greek Yogurt Blueberry,Epigamia,yes,56,yes,12,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:21.981Z
+"Koramangala 5th Block, 560095",greek yogurt,3,Milky Mist Greek Yogurt,Milky Mist,no,115,yes,16,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:21.981Z
+"Koramangala 5th Block, 560095",greek yogurt,4,Epigamia Greek Yogurt- Strawberry,Epigamia,yes,57,yes,1,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:21.981Z
+"Koramangala 5th Block, 560095",greek yogurt,5,Milky Mist Greek Yogurt,Milky Mist,no,310,yes,9,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:21.981Z
+"Koramangala 5th Block, 560095",greek yogurt,6,Epigamia Greek Yogurt- Natural | Combo,Epigamia,yes,120,yes,3,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:21.981Z
+"Koramangala 5th Block, 560095",greek yogurt,7,Epigamia Greek Yogurt- Natural,Epigamia,no,60,yes,6,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:21.981Z
+"Koramangala 5th Block, 560095",greek yogurt,8,Epigamia Greek Yogurt- Alphonso Mango,Epigamia,yes,60,yes,4,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:21.981Z
+"Koramangala 5th Block, 560095",greek yogurt,9,Milky Mist Fruit Yogurt Blueberry,Milky Mist,no,40,yes,84,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:21.981Z
+"Koramangala 5th Block, 560095",greek yogurt,10,Epigamia Greek Yogurt Blueberry Combo,Epigamia,yes,168,yes,4,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:21.981Z
+"Koramangala 5th Block, 560095",greek yogurt,11,Country Delight 10g Protein Natural Greek Yogurt,Country Delight,no,49,yes,3,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:21.981Z
+"Koramangala 5th Block, 560095",greek yogurt,12,Epigamia Greek Yogurt- Natural | Combo,Epigamia,yes,171,yes,2,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:21.981Z
+"Koramangala 5th Block, 560095",greek yogurt,13,Epigamia Greek Yogurt Blueberry,Epigamia,no,56,yes,12,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:21.981Z
+"Koramangala 5th Block, 560095",greek yogurt,14,Epigamia Greek Yogurt- Alphonso Mango Combo,Epigamia,yes,180,yes,1,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:21.981Z
+"Koramangala 5th Block, 560095",greek yogurt,15,Epigamia Greek Yogurt- Alphonso Mango,Epigamia,no,60,yes,4,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:21.981Z
+"Koramangala 5th Block, 560095",greek yogurt,16,"Epigamia 50 G Protein Turbo Yogurt, Natural",Epigamia,yes,309,yes,1,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:21.981Z
+"Koramangala 5th Block, 560095",greek yogurt,17,Country Delight 10g Protein Greek Yoghurt | Blueberry,Country Delight,no,54,yes,1,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:21.981Z
+"Koramangala 5th Block, 560095",greek yogurt,18,Epigamia 17g Protein Turbo Yogurt Natural,Epigamia,yes,125,yes,3,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:21.981Z
+"Koramangala 5th Block, 560095",greek yogurt,19,Milky Mist Greek Yogurt Blueberry,Milky Mist,no,57,yes,4,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:21.981Z
+"Koramangala 5th Block, 560095",greek yogurt,20,Epigamia 17g Protein Turbo Yogurt Natural Combo ,Epigamia,yes,250,yes,1,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:21.981Z
+"Koramangala 5th Block, 560095",greek yogurt,21,Milky Mist Skyr,Milky Mist,no,70,yes,15,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:21.981Z
+"Koramangala 5th Block, 560095",greek yogurt,22,Country Delight 10g Protein Natural Greek Yogurt,Country Delight,yes,49,yes,3,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:21.981Z
+"Koramangala 5th Block, 560095",greek yogurt,23,Amul Greek Yogurt | Plain,Amul,no,35,yes,6,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:21.981Z
+"Koramangala 5th Block, 560095",greek yogurt,24,Country Delight 10g Protein Greek Yoghurt | Blueberry,Country Delight,yes,54,yes,1,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:21.981Z
+"Koramangala 5th Block, 560095",greek yogurt,25,Epigamia Greek Yogurt- Strawberry,Epigamia,no,57,yes,1,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:21.981Z
+"Koramangala 5th Block, 560095",greek yogurt,26,Country Delight 10g Protein Natural Greek Yogurt Combo,Country Delight,yes,96,yes,1,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:21.981Z
+"Koramangala 5th Block, 560095",greek yogurt,27,Milky Mist Skyr,Milky Mist,no,330,yes,3,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:21.981Z
+"Koramangala 5th Block, 560095",greek yogurt,28,Country Delight 10g Protein Natural Greek Yogurt Combo ,Country Delight,yes,141,yes,1,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:21.981Z
+"Koramangala 5th Block, 560095",greek yogurt,29,Epigamia Mango Flavoured Yogurt,Epigamia,no,25,yes,3,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:21.981Z
+"Koramangala 5th Block, 560095",cold coffee,0,"Nescafe Ready to Drink Cold Coffee Can, Iced Latte",Nescafe,no,48,yes,29,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:26.429Z
+"Koramangala 5th Block, 560095",cold coffee,1,Amul Kool Cafe Milk 'N' Coffee Tin,Amul,yes,35,yes,22,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:26.429Z
+"Koramangala 5th Block, 560095",cold coffee,2,Sleepy Owl Hazelnut Cold Coffee Can | Ready to Drink Coffee Beverage,Sleepy Owl,no,99,yes,6,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:26.429Z
+"Koramangala 5th Block, 560095",cold coffee,3,Bru Cold Coffee Hazelnut,Bru,yes,84,yes,8,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:26.429Z
+"Koramangala 5th Block, 560095",cold coffee,4,BRU Classic Cold Coffee Tetra Pack,Bru,no,39,yes,15,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:26.429Z
+"Koramangala 5th Block, 560095",cold coffee,5,Bru Cold Coffee Classic,Bru,yes,84,yes,17,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:26.429Z
+"Koramangala 5th Block, 560095",cold coffee,6,Amul Kool Cafe Milk Bottle,Amul,yes,30,yes,6,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:26.429Z
+"Koramangala 5th Block, 560095",cold coffee,7,Amul Kool Cafe Milk 'N' Coffee Tin,Amul,no,35,yes,22,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:26.429Z
+"Koramangala 5th Block, 560095",cold coffee,8,"Tata Coffee Grand Ready To Drink Cold Coffee, Belgian Chocolate, Flavoured Milk | Coffee Can",Tata Coffee Grand,yes,54,yes,5,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:26.429Z
+"Koramangala 5th Block, 560095",cold coffee,9,Bru Cold Coffee Classic,Bru,no,84,yes,17,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:26.429Z
+"Koramangala 5th Block, 560095",cold coffee,10,"Tata Cold Coffee Swiss Caramel Iced Coffee, Rich & Creamy, Flavoured Milk, Can Combo",Tata Coffee Grand,yes,108,yes,1,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:26.429Z
+"Koramangala 5th Block, 560095",cold coffee,11,"Nescafe Ready to Drink Cold Coffee, Chilled Latte, Tetra Pack",Nescafe,no,36,yes,15,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:26.429Z
+"Koramangala 5th Block, 560095",cold coffee,12,"Tata Cold Coffee French Vanilla Iced Coffee, Rich & Creamy, Flavoured Milk, Can Combo",Tata Coffee Grand,yes,108,yes,1,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:26.429Z
+"Koramangala 5th Block, 560095",cold coffee,13,Vietnamese Cold Coffee,Zepto Cafe,no,189,yes,6,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:26.429Z
+"Koramangala 5th Block, 560095",cold coffee,14,"Tata Coffee Grand Ready To Drink Cold Coffee, French Vanilla, Flavoured Milk | Coffee Can",Tata Coffee Grand,yes,54,yes,3,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:26.429Z
+"Koramangala 5th Block, 560095",cold coffee,15,250 ml Cold Coffee,Zepto Cafe,no,129,yes,6,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:26.429Z
+"Koramangala 5th Block, 560095",cold coffee,16,Bru Cold Coffee Caramel,Bru,yes,84,yes,2,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:26.429Z
+"Koramangala 5th Block, 560095",cold coffee,17,"Cavin's Creamy Latte Cold Coffee | Cafe Style, Ready to Drink",Cavin's,no,48,yes,10,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:26.429Z
+"Koramangala 5th Block, 560095",cold coffee,18,Tata Coffee Grand Irish Cream Flavoured Cold Coffee,Tata Coffee Grand,yes,55,yes,4,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:26.429Z
+"Koramangala 5th Block, 560095",cold coffee,19,Cavin's Cold Coffee|Chilled Latte | Rich & Creamy,Cavin's,no,38,yes,4,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:26.429Z
+"Koramangala 5th Block, 560095",cold coffee,20,"Tata Coffee Grand Ready To Drink Cold Coffee, Swiss Caramel, Rich & Creamy, Flavoured Milk | Can",Tata Coffee Grand,yes,54,yes,3,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:26.429Z
+"Koramangala 5th Block, 560095",cold coffee,21,Classic Cold Coffee,Zepto Cafe,no,159,yes,6,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:26.429Z
+"Koramangala 5th Block, 560095",cold coffee,22,Tata Coffee Grand Vietnamese Flavoured Cold Coffee,Tata Coffee Grand,yes,55,yes,2,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:26.429Z
+"Koramangala 5th Block, 560095",cold coffee,23,Bru Cold Coffee Hazelnut,Bru,no,84,yes,8,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:26.429Z
+"Koramangala 5th Block, 560095",cold coffee,24,"Tata Cold Coffee Belgian Chocolate Iced Coffee, Rich & Creamy, Flavoured Milk, Can Combo ",Tata Coffee Grand,yes,162,yes,1,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:26.429Z
+"Koramangala 5th Block, 560095",cold coffee,25,"Nescafe Ready to Drink Cold Coffee, Intense Cafe, Tetra Pack",Nescafe,no,36,yes,14,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:26.429Z
+"Koramangala 5th Block, 560095",cold coffee,26,Avvatar Classic 15g Protein Cold Coffee,Avvatar,yes,99,yes,1,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:26.429Z
+"Koramangala 5th Block, 560095",cold coffee,27,"Nescafe Ready to Drink Cold Coffee Can, Iced Frappe",Nescafe,no,48,yes,3,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:26.429Z
+"Koramangala 5th Block, 560095",cold coffee,28,Avvatar Vanilla 15g protein Cold Coffee,Avvatar,yes,99,yes,3,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:26.429Z
+"Koramangala 5th Block, 560095",cold coffee,29,Hazelnut Cold Coffee,Zepto Cafe,no,169,yes,6,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:26.429Z
+"Koramangala 5th Block, 560095",energy drink,0,HELL Energy Drink | Classic | Canned Beverage,HELL Energy Drink,no,60,yes,24,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:30.193Z
+"Koramangala 5th Block, 560095",energy drink,1,Red Bull Energy Drink | The Green Edition,Red Bull,yes,125,yes,13,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:30.193Z
+"Koramangala 5th Block, 560095",energy drink,2,Monster High Caffeinated Drink | Ready To Drink Beverage,Monster,no,115,yes,37,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:30.193Z
+"Koramangala 5th Block, 560095",energy drink,3,NON Stop Classic Energy Drink,NON STOP,yes,51,yes,2,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:30.193Z
+"Koramangala 5th Block, 560095",energy drink,4,Campa Gold Boost Energy Drink,Campa,no,30,yes,34,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:30.193Z
+"Koramangala 5th Block, 560095",energy drink,5,Red Bull Energy Drink | Ready To Drink Beverage,Red Bull,yes,165,yes,8,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:30.193Z
+"Koramangala 5th Block, 560095",energy drink,6,Red Bull Watermelon Energy Drink | Energizing & Refreshing,Red Bull,yes,125,yes,2,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:30.193Z
+"Koramangala 5th Block, 560095",energy drink,7,Gatorade Blue Bolt Zero Sugar Energy Drink,Gatorade,no,20,yes,42,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:30.193Z
+"Koramangala 5th Block, 560095",energy drink,8,RIO Boom Energy Drink Can | Refreshing Energy Drink,RIO,yes,52,yes,3,83aac9aa-1afa-4758-a0a4-948e3720d4fc,2026-11-26T14:29:30.193Z
+"Koramangala 5th Block, 560095",energy drink,9,Hell Energy Zero White Peach Energy Drink,HELL Energy Drink,no,65,yes,12,83aac9aa-1afa-4758-a0a4-948e3720d4fc,2026-11-26T14:29:30.193Z
+"Koramangala 5th Block, 560095",energy drink,10,NON Stop Classic Energy Drink | Refreshing Energy Boost | Combo,NON STOP,yes,102,yes,1,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:30.193Z
+"Koramangala 5th Block, 560095",energy drink,11,HELL Energy Drink Black Cherry | Instant Energy Boost,HELL Energy Drink,no,60,yes,2,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:30.193Z
+"Koramangala 5th Block, 560095",energy drink,12,Red Bull Energy Drink | Ready To Drink Beverage,Red Bull,yes,429,yes,5,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:30.193Z
+"Koramangala 5th Block, 560095",energy drink,13,Hell Energy Drink Lemon Pink Grapefruit,HELL Energy Drink,no,65,yes,8,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:30.193Z
+"Koramangala 5th Block, 560095",energy drink,14,"Glucon-D Recharge Orange, Hydration & Energy Drink",Glucon D,yes,51,yes,4,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:30.193Z
+"Koramangala 5th Block, 560095",energy drink,15,Sting Ready to Drink Beverage,Sting,no,20,yes,165,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:30.193Z
+"Koramangala 5th Block, 560095",energy drink,16,Red Bull Energy Drink | Ready To Drink Beverage  1 pack (6 x 250 ml),Red Bull,yes,630,yes,8,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:30.193Z
+"Koramangala 5th Block, 560095",energy drink,17,NON Stop Classic Zero Sugar Energy Drink,NON STOP,no,47,yes,1,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:30.193Z
+"Koramangala 5th Block, 560095",energy drink,18,No Secrets Perfect Hydration Duo Electrolytes & Antioxidants Trial Bundle,No Secrets,yes,99,yes,2,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:30.193Z
+"Koramangala 5th Block, 560095",energy drink,19,NON Stop Classic Energy Drink,NON STOP,no,51,yes,2,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:30.193Z
+"Koramangala 5th Block, 560095",energy drink,20,"Glucon-D Recharge Powder Sachet | No Added Sugar, Lime, Hydration & Energy Drink",Glucon D,yes,140,yes,3,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:30.193Z
+"Koramangala 5th Block, 560095",energy drink,21,HELL Energy Drink Apple Flavoured Drink | Bold & Enjoyable,HELL Energy Drink,no,60,yes,7,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:30.193Z
+"Koramangala 5th Block, 560095",energy drink,22,"Glucon-D Recharge Powder Sachet Orange, Hydration & Energy Drink",Glucon D,yes,140,yes,2,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:30.193Z
+"Koramangala 5th Block, 560095",energy drink,23,Gatorade Orange Zero Sugar Energy Drink | Refreshing & Convenient,Gatorade,no,20,yes,11,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:30.193Z
+"Koramangala 5th Block, 560095",energy drink,24,No Secrets Perfect Hydration Duo Electrolytes & Antioxidants Pulse Pomegranate Combo,BUNDLE,yes,1258,yes,1,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:30.193Z
+"Koramangala 5th Block, 560095",energy drink,25,HELL Energy Drink Watermelon | Fruity Energy Boost,HELL Energy Drink,no,60,yes,9,83aac9aa-1afa-4758-a0a4-948e3720d4fc,2026-11-26T14:29:30.193Z
+"Koramangala 5th Block, 560095",energy drink,26,No Secrets Perfect Hydration Duo Electrolytes & Antioxidants Assorted Box,No Secrets,yes,299,yes,3,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:30.193Z
+"Koramangala 5th Block, 560095",energy drink,27,NON Stop Boost Energy Drink | Canned Beverage,NON STOP,no,47,yes,5,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:30.193Z
+"Koramangala 5th Block, 560095",energy drink,28,No Secrets Perfect Hydration Duo Electrolytes & Antioxidants Orange Fresh,No Secrets,yes,549,yes,2,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:30.193Z
+"Koramangala 5th Block, 560095",energy drink,29,Red Bull Energy Drink | Sugar Free | Energizing & Fizzy,Red Bull,no,125,yes,24,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:30.193Z
+"Koramangala 5th Block, 560095",dark chocolate,0,Amul 55% Cocoa Dark Chocolate Bar,Amul,no,45,yes,134,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:34.194Z
+"Koramangala 5th Block, 560095",dark chocolate,1,Amul 99% Cacao | Ultimate Dark Chocolate,Amul,yes,180,yes,10,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:34.194Z
+"Koramangala 5th Block, 560095",dark chocolate,2,Amul Sugarfree Dark Chocolate,Amul,no,45,yes,56,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:34.194Z
+"Koramangala 5th Block, 560095",dark chocolate,3,Amul Bitter 90% Intense Dark Chocolate bar,Amul,yes,180,yes,4,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:34.194Z
+"Koramangala 5th Block, 560095",dark chocolate,4,Cadbury Bournville Rich Cocoa 70% Dark Chocolate Bar,Bournville,no,140,yes,13,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:34.194Z
+"Koramangala 5th Block, 560095",dark chocolate,5,Amul Dark Chocolate Bar | Rich in Cocoa,Amul,yes,180,yes,13,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:34.194Z
+"Koramangala 5th Block, 560095",dark chocolate,6,Amul Fruit 'N' Nut Dark Chocolate | Chocolate Indulgence,Amul,yes,180,yes,16,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:34.194Z
+"Koramangala 5th Block, 560095",dark chocolate,7,Cadbury Bournville Rich Cocoa 50% Dark Chocolate Bar,Bournville,no,55,yes,27,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:34.194Z
+"Koramangala 5th Block, 560095",dark chocolate,8,COTE D'OR 86% Dark Premium Belgian Chocolate Bar,COTE D'OR,yes,199,yes,2,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:34.194Z
+"Koramangala 5th Block, 560095",dark chocolate,9,Amul Dark Chocolate Bar | Rich in Cocoa,Amul,no,180,yes,13,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:34.194Z
+"Koramangala 5th Block, 560095",dark chocolate,10,Amul Dark Compound Chocolate Slab,Amul,yes,225,yes,5,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:34.194Z
+"Koramangala 5th Block, 560095",dark chocolate,11,Didier & Frank 85% Dark Chocolate Bar | Premium & Indulgent,Didier & Frank,no,125,yes,3,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:34.194Z
+"Koramangala 5th Block, 560095",dark chocolate,12,Amul India Twilight Tryst 55% Dark Chocolate Bar,Amul,yes,180,yes,6,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:34.194Z
+"Koramangala 5th Block, 560095",dark chocolate,13,Darkins Indian Artisanal 70% Dark Blueberry Chocolate,Darkins Chocolates,no,201,yes,26,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:34.194Z
+"Koramangala 5th Block, 560095",dark chocolate,15,Galaxy Fusions Dark Chocolate Bar With 70% Cocoa,Galaxy,yes,231,yes,6,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:34.194Z
+"Koramangala 5th Block, 560095",dark chocolate,16,Amul Fruit 'N' Nut Dark Chocolate | Chocolate Indulgence,Amul,no,180,yes,16,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:34.194Z
+"Koramangala 5th Block, 560095",dark chocolate,17,Galaxy Fusions Dark Chocolate Bar With 70% Cocoa,Galaxy,yes,124,yes,9,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:34.194Z
+"Koramangala 5th Block, 560095",dark chocolate,18,Amul 99% Cacao | Ultimate Dark Chocolate,Amul,no,180,yes,10,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:34.194Z
+"Koramangala 5th Block, 560095",dark chocolate,19,Galaxy Fusions Minis Dark Chocolate Pack,Galaxy,yes,166,yes,9,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:34.194Z
+"Koramangala 5th Block, 560095",dark chocolate,20,Amul Sugar Free Dark Chocolate | Guilt-Free Indulgence,Amul,no,180,yes,7,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:34.194Z
+"Koramangala 5th Block, 560095",dark chocolate,21,"Luvit Dark Compound Bars | Perfect for Baking, Frosting, Choco- Cake Making",Luvit,yes,276,yes,4,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:34.194Z
+"Koramangala 5th Block, 560095",dark chocolate,22,Cadbury Bournville Fruit & Nut Dark Chocolate Bar,Bournville,no,55,yes,10,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:34.194Z
+"Koramangala 5th Block, 560095",dark chocolate,23,Fabelle Orange Eclipse Dark Chocolate | 64% Intense Rich Cocoa | Hint of Orange,Fabelle,yes,249,yes,2,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:34.194Z
+"Koramangala 5th Block, 560095",dark chocolate,24,Cadbury Bournville Fruit & Nut 50% Dark Chocolate Bar,Bournville,no,126,yes,10,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:34.194Z
+"Koramangala 5th Block, 560095",dark chocolate,25,Sugar Free D'lite Rich Cocoa Dark Chocolate Bar,Sugar Free,yes,91,yes,2,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:34.194Z
+"Koramangala 5th Block, 560095",dark chocolate,26,Amul Bitter 90% Intense Dark Chocolate bar,Amul,no,180,yes,4,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:34.194Z
+"Koramangala 5th Block, 560095",dark chocolate,27,Fabelle Kunafa Dark Chocolate Crispy Kunafa and Rich Pistachio Creme,Fabelle,yes,744,yes,3,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:34.194Z
+"Koramangala 5th Block, 560095",dark chocolate,28,Cadbury Bournville Cranberry 50% Dark Chocolate Bar,Bournville,no,126,yes,11,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:34.194Z
+"Koramangala 5th Block, 560095",dark chocolate,29,Fabelle Open Secret Dark Chocolate Handcrafted Bar With Exotic Nuts & Berries Handcrafted Bar,Fabelle,yes,500,yes,3,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:34.194Z
+"Koramangala 5th Block, 560095",muesli,0,Kellogg's Muesli Fruit Nut & Seeds,Kellogg's,no,38,yes,9,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:38.126Z
+"Koramangala 5th Block, 560095",muesli,1,"Yoga Bar 23g High Protein Muesli Choco Almond & Cranberry, Added Probiotics, Fibre Rich, Omega - 3",Yoga Bar,yes,489,yes,1,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:38.126Z
+"Koramangala 5th Block, 560095",muesli,2,Yoga Bar Wholegrain Breakfast Muesli - Dark Chocolate and Cranberry,Yoga Bar,no,26,yes,3,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:38.126Z
+"Koramangala 5th Block, 560095",muesli,3,Yoga Bar Breakfast Cereal & Muesli Whole-Grains+Dried Fruits Nuts+Seeds,Yoga Bar,yes,296,yes,2,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:38.126Z
+"Koramangala 5th Block, 560095",muesli,4,Kellogg's Muesli Fruit Nut & Seeds | 12 In 1 Power Breakfast | No Maida | No Palm Oil | India's No 1 Muesli,Kellogg's,no,160,yes,6,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:38.126Z
+"Koramangala 5th Block, 560095",muesli,5,"Yoga Bar Muesli Dark Chocolate + Cranberry, Omega - 3, Nuts & Seeds, Fibre Rich",Yoga Bar,yes,299,yes,1,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:38.126Z
+"Koramangala 5th Block, 560095",muesli,6,"Yoga Bar Muesli Nuts and Seeds Crunch, Protein and Fibre Rich, Omega - 3, No Refined Sugar",Yoga Bar,yes,279,yes,2,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:38.126Z
+"Koramangala 5th Block, 560095",muesli,7,"Kellogg's Millet Muesli with 84% Fruit, Seed & Multigrain | High in Fibre",Kellogg's,no,185,yes,3,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:38.126Z
+"Koramangala 5th Block, 560095",muesli,8,Pintola 25g High Protein Muesli - Fruit - Nut - Naturally Sweetened,Pintola,yes,291,yes,8,843e630a-7896-462d-b7cf-712140483ed3,2026-11-26T14:29:38.126Z
+"Koramangala 5th Block, 560095",muesli,9,"Kellogg's Choco Millet Muesli 78% Fruit, Seeds & Multigrain | Power Breakfast | No Maida | No Palm Oil",Kellogg's,no,184,yes,3,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:38.126Z
+"Koramangala 5th Block, 560095",muesli,10,"Yoga Bar 23g High Protein Muesli, Fruits, Nuts & Seeds, Added Probiotics, Fibre Rich, Omega - 3",Yoga Bar,yes,319,yes,2,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:38.126Z
+"Koramangala 5th Block, 560095",muesli,11,Kellogg's Muesli Fruit Nut & Seeds | 12 In 1 Power Breakfast | No Maida | No Palm Oil | India's No 1 Muesli,Kellogg's,no,361,yes,6,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:38.126Z
+"Koramangala 5th Block, 560095",muesli,12,"Yoga Bar Muesli Fruits, Nuts & Seeds, Protein Rich, Millets, Strawberry & Raisins",Yoga Bar,yes,394,yes,4,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:38.126Z
+"Koramangala 5th Block, 560095",muesli,13,"Yoga Bar 23g High Protein Muesli Choco Almond & Cranberry, Added Probiotics, Fibre Rich, Omega - 3",Yoga Bar,no,489,yes,1,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:38.126Z
+"Koramangala 5th Block, 560095",muesli,14,"Yoga Bar 23g High Protein Muesli Choco Almond & Cranberry, Added Probiotics, Fibre Rich, Omega - 3",Yoga Bar,yes,396,yes,2,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:38.126Z
+"Koramangala 5th Block, 560095",muesli,15,"Kellogg's Millet Muesli with 84% Fruit, Seeds & Multigrain | Power Breakfast | No Maida | No Palm Oil",Kellogg's,no,345,yes,1,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:38.126Z
+"Koramangala 5th Block, 560095",muesli,16,"Tata Soulfull Millet Muesli, 0% Added Sugar Whole Grains Fruit, Nut & Seeds Breakfast Cereal",Tata Soulfull,yes,122,yes,3,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:38.126Z
+"Koramangala 5th Block, 560095",muesli,17,Yoga Bar Dark Chocolate + Cranberry & Fruit + Nuts & Seeds Muesli,Yoga Bar,no,99,yes,4,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:38.126Z
+"Koramangala 5th Block, 560095",muesli,18,Tata Soulfull-Millet Muesli 90% Fruit | Nut | Wholegrain | 8g Fibre | 9g Protein Breakfast Cereal,Tata Soulfull,yes,312,yes,2,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:38.126Z
+"Koramangala 5th Block, 560095",muesli,19,"Yoga Bar Muesli Dark Chocolate + Cranberry, Omega - 3, Nuts & Seeds, Fibre Rich",Yoga Bar,no,200,yes,4,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:38.126Z
+"Koramangala 5th Block, 560095",muesli,20,"Tata Soulfull Millet Muesli, 0% Added Sugar 97% Whole Grains Fruit, Nut & Seeds Breakfast Cereal",Tata Soulfull,yes,341,yes,2,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:38.126Z
+"Koramangala 5th Block, 560095",muesli,21,"Yoga Bar Muesli Dark Chocolate + Cranberry, Omega - 3, Nuts & Seeds, Fibre Rich",Yoga Bar,no,299,yes,1,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:38.126Z
+"Koramangala 5th Block, 560095",muesli,22,Yoga Bar Muesli No Added Sugar Multigrain Seeds Nuts and Dry Fruits High Fibre Probiotics,Yoga Bar,yes,328,yes,1,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:38.126Z
+"Koramangala 5th Block, 560095",muesli,23,Kwality Muesli Fruit N Nut Multigrain,Kwality,no,337,yes,3,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:38.126Z
+"Koramangala 5th Block, 560095",muesli,24,Yoga Bar Wholegrain Breakfast Muesli - Dark Chocolate and Cranberry,Yoga Bar,yes,26,yes,3,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:38.126Z
+"Koramangala 5th Block, 560095",muesli,25,Kellogg's Muesli 0% Added Sugar | 12 in 1 Power Breakfast | High Protein | No Maida | No Palm Oil,Kellogg's,no,248,yes,5,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:38.126Z
+"Koramangala 5th Block, 560095",muesli,26,"Yoga Bar 23g High Protein Muesli Choco Almond & Cranberry, Added Probiotics, Fibre Rich, Omega - 3",Yoga Bar,yes,203,yes,1,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:38.126Z
+"Koramangala 5th Block, 560095",muesli,27,"Yoga Bar Muesli Fruits, Nuts & Seeds, Protein Rich, Millets, Strawberry & Raisins",Yoga Bar,no,394,yes,4,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:38.126Z
+"Koramangala 5th Block, 560095",muesli,28,Yoga Bar Breakfast Cereal & Muesli | 91% Whole-Grains+ Dried Fruits + Fruit and Nut + Seeds,Yoga Bar,yes,199,yes,1,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:38.126Z
+"Koramangala 5th Block, 560095",muesli,29,"Saffola Muesli Choco Crunch With Flavour Pops, Fruits, Nuts, Seeds, Millets (15 In 1)",Saffola Foods,no,198,yes,2,843e630a-7896-462d-b7cf-712140483ed3,2026-11-26T14:29:38.126Z
+"Koramangala 5th Block, 560095",ice cream,0,Dairy Day Triple Bar Chocolate Ice Cream Stick,Dairy Day,yes,39,yes,112,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:42.618Z
+"Koramangala 5th Block, 560095",ice cream,1,Dairy Day Brownie Choco Fudge Ice cream Tub,Dairy Day,yes,188,yes,3,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:42.618Z
+"Koramangala 5th Block, 560095",ice cream,2,Dairy Day Belgian Chocochip Ice Cream Tub,Dairy Day,yes,188,yes,3,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:42.618Z
+"Koramangala 5th Block, 560095",ice cream,3,Amul Kulfi Raj Bhog Ice Cream Stick,Amul,no,30,yes,22,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:42.618Z
+"Koramangala 5th Block, 560095",ice cream,4,Go Zero French Vanilla Guilt Free Ice Cream Tub,Go Zero,yes,278,yes,4,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:42.618Z
+"Koramangala 5th Block, 560095",ice cream,5,Amul Cookie Crunch Delight Ice Cream Cone,Amul,no,35,yes,100,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:42.618Z
+"Koramangala 5th Block, 560095",ice cream,6,Dairy Day Butterscotch Ice Cream Tub,Dairy Day,yes,156,yes,2,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:42.618Z
+"Koramangala 5th Block, 560095",ice cream,7,Dairy Day Triple Bar Chocolate Ice Cream Stick,Dairy Day,no,39,yes,112,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:42.618Z
+"Koramangala 5th Block, 560095",ice cream,8,Havmor Dark Chocolate Ice Cream Cone Combo,Havmor,yes,150,yes,8,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:42.618Z
+"Koramangala 5th Block, 560095",ice cream,9,Kwality Wall's Cornetto Double Chocolate Cone,Kwality Wall's Cornetto,no,40,yes,102,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:42.618Z
+"Koramangala 5th Block, 560095",ice cream,10,Havmor Dark Chocolate Ice Cream Cone Combo,Havmor,yes,94,yes,12,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:42.618Z
+"Koramangala 5th Block, 560095",ice cream,11,Amul Aamras Kulfi Ice Cream Stick,Amul,no,20,yes,64,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:42.618Z
+"Koramangala 5th Block, 560095",ice cream,12,Hangyo Chocolate Treat Ice cream Tub,Hangyo,yes,109,yes,33,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:42.618Z
+"Koramangala 5th Block, 560095",ice cream,13,Amul Gold Mango Duetz Ice Cream Stick,Amul,no,20,yes,95,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:42.618Z
+"Koramangala 5th Block, 560095",ice cream,14,Hangyo Pista Kesar Kulfi Ice Cream,Hangyo,yes,33,yes,14,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:42.618Z
+"Koramangala 5th Block, 560095",ice cream,15,Dairy Day Nutty Bar Ice Cream Stick,Dairy Day,no,24,yes,85,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:42.618Z
+"Koramangala 5th Block, 560095",ice cream,16,Hangyo Belgavi Kunda Ice Cream,Hangyo,yes,45,yes,3,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:42.618Z
+"Koramangala 5th Block, 560095",ice cream,17,Kwality Wall's Cornetto Choco Vanilla Cone,Kwality Wall's Cornetto,no,30,yes,11,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:42.618Z
+"Koramangala 5th Block, 560095",ice cream,18,Kwality Wall's Magnum Brownie Ice Cream Stick Combo,Kwality Wall's Magnum,yes,160,yes,4,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:42.618Z
+"Koramangala 5th Block, 560095",ice cream,19,Dairy Day Butterscotch Ice Cream Cone | Crunchy & Creamy,Dairy Day,no,38,yes,60,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:42.618Z
+"Koramangala 5th Block, 560095",ice cream,20,Go Zero Mocha Fudge Brownie Guilt Free Ice Cream Tub,Go Zero,yes,219,yes,7,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:42.618Z
+"Koramangala 5th Block, 560095",ice cream,21,Kwality Wall's Cornetto Butterscotch Cone,Kwality Wall's Cornetto,no,40,yes,14,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:42.618Z
+"Koramangala 5th Block, 560095",ice cream,22,Hangyo Butterscotch Blast Ice Cream Tub,Hangyo,yes,109,yes,25,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:42.618Z
+"Koramangala 5th Block, 560095",ice cream,23,Hangyo Chocolate Treat Ice cream Tub,Hangyo,no,109,yes,33,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:42.618Z
+"Koramangala 5th Block, 560095",ice cream,24,Kwality Wall's Kesar Bhog Ice cream Tub,Kwality Wall's,yes,225,yes,3,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:42.618Z
+"Koramangala 5th Block, 560095",ice cream,25,Havmor Dark Chocolate Ice Cream Cone | Rich & Creamy,Havmor,no,50,yes,24,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:42.618Z
+"Koramangala 5th Block, 560095",ice cream,26,Go Zero Belgian Dark Chocolate Guilt Free Ice Cream Tub,Go Zero,yes,299,yes,5,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:42.618Z
+"Koramangala 5th Block, 560095",ice cream,27,Hangyo Butterscotch Blast Ice Cream Tub,Hangyo,no,109,yes,25,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:42.618Z
+"Koramangala 5th Block, 560095",ice cream,28,Hangyo Malai Kulfi Ice Cream,Hangyo,yes,49,yes,12,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:42.618Z
+"Koramangala 5th Block, 560095",ice cream,29,Dairy Day Vanilla Ice Cream Sandwich,Dairy Day,no,21,yes,28,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:42.618Z
+"Koramangala 5th Block, 560095",chips,0,"Too Yumm Smoking Hot Bhoot Potato Chips, No Palm Oil Healthy Spicy Chips, 35% Less Saturated Fats",Too Yumm!,no,16,yes,24,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:46.854Z
+"Koramangala 5th Block, 560095",chips,1,Let's Try Cream & Onion Chips,Let's try,yes,36,yes,2,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:46.854Z
+"Koramangala 5th Block, 560095",chips,2,Beyond Snack Kerala Banana Chips | Original Style,Beyond Snack,no,27,yes,40,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:46.854Z
+"Koramangala 5th Block, 560095",chips,3,Crax Masala Punch Potato Chips Snacks | Spicy & Crunchy,Crax,yes,31,yes,6,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:46.854Z
+"Koramangala 5th Block, 560095",chips,4,Bingo! Original Style Chilli Sprinkled | Flat Cut Spicy Potato Chips Pack for Snacks,Bingo!,no,19,yes,168,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:46.854Z
+"Koramangala 5th Block, 560095",chips,5,Crax Pudina Potato Chips Snacks,Crax,yes,30,yes,5,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:46.854Z
+"Koramangala 5th Block, 560095",chips,6,Modern Kitchen Banana Chips Salted Combo,Modern Kitchen,yes,78,yes,2,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:46.854Z
+"Koramangala 5th Block, 560095",chips,7,Lay's West Indies Hot 'n' Sweet Chilli | Potato Chips,Lay's,no,21,yes,3,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:46.854Z
+"Koramangala 5th Block, 560095",chips,8,Let's try Ragi Chips,Let's try,yes,45,yes,42,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:46.854Z
+"Koramangala 5th Block, 560095",chips,9,Bingo! Original Style Chilli Sprinkled | Flat Cut Spicy Potato Chips Pack for Snacks,Bingo!,no,37,yes,74,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:46.854Z
+"Koramangala 5th Block, 560095",chips,10,Let's Try Flying Chilli Chips,Let's try,yes,36,yes,2,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:46.854Z
+"Koramangala 5th Block, 560095",chips,11,Lay's Classic Salted | Crunchy Potato Chips,Lay's,no,20,yes,48,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:46.854Z
+"Koramangala 5th Block, 560095",chips,12,Crax Homestyle Chilli Aloo Chips | Vrat Mota Chips | Fasting Special,Crax,yes,46,yes,9,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:46.854Z
+"Koramangala 5th Block, 560095",chips,13,Pringles Potato Chips | Sour Cream & Onion,Pringles,no,51,yes,13,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:46.854Z
+"Koramangala 5th Block, 560095",chips,14,Beyond Snack Kerala Banana Chips - Original Style Combo,Beyond Snack,yes,54,yes,20,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:46.854Z
+"Koramangala 5th Block, 560095",chips,15,Lay's Spanish Tomato Tango Flavour | Potato Chips,Lay's,no,21,yes,62,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:46.854Z
+"Koramangala 5th Block, 560095",chips,16,Beyond Snack Vibe - Long Banana Chips - Masala Mingle,Beyond Snack,yes,44,yes,3,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:46.854Z
+"Koramangala 5th Block, 560095",chips,17,Lay's Chile Lemon Flavour | Crunchy Potato Chips,Lay's,no,21,yes,69,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:46.854Z
+"Koramangala 5th Block, 560095",chips,18,Modern Kitchen Banana Chips Spicy Combo,Modern Kitchen,yes,78,yes,1,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:46.854Z
+"Koramangala 5th Block, 560095",chips,19,Lay's Sizzling Hot | Spicy Potato Chips,Lay's,no,20,yes,12,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:46.854Z
+"Koramangala 5th Block, 560095",chips,20,Beyond Snack Kerala Banana Chips | Original Style,Beyond Snack,yes,27,yes,40,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:46.854Z
+"Koramangala 5th Block, 560095",chips,21,Lay's Hot Chips Style Asian Fiery Chilli Flavour Potato Chips,Lay's,no,21,yes,71,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:46.854Z
+"Koramangala 5th Block, 560095",chips,22,Beyond Snack Kerala Banana Chips | Peri Peri,Beyond Snack,yes,54,yes,3,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:46.854Z
+"Koramangala 5th Block, 560095",chips,23,Uncle Chipps Spicy Treat | Crunchy Potato Chips,Uncle Chipps,no,20,yes,6,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:46.854Z
+"Koramangala 5th Block, 560095",chips,24,Red Rock Deli Baked Chips Risotto | 40% Less Fat Snacks,Red Rock Deli,yes,51,yes,11,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:46.854Z
+"Koramangala 5th Block, 560095",chips,25,Pringles Potato Chips | Original | Classic & Crunchy,Pringles,no,51,yes,3,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:46.854Z
+"Koramangala 5th Block, 560095",chips,26,Beyond Snack Kerala Banana Chips | Combo | Party Pack,Beyond Snack,yes,72,yes,3,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:46.854Z
+"Koramangala 5th Block, 560095",chips,27,Bingo! Potato Chips | Cream & Onion Chips | Crispy & Crunchy Chips Pack for Snacks,Bingo!,no,19,yes,9,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:46.854Z
+"Koramangala 5th Block, 560095",chips,28,Beyond Snack Kerala Banana Chips | Peri Peri | Combo,Beyond Snack,yes,108,yes,1,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:46.854Z
+"Koramangala 5th Block, 560095",chips,29,Uncle Chipps Spicy Treat | Crunchy Potato Chips,Uncle Chipps,no,38,yes,18,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:46.854Z
+"Koramangala 5th Block, 560095",paneer,0,Epigamia Turbo High Protein Paneer,Epigamia,yes,149,yes,3,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:50.552Z
+"Koramangala 5th Block, 560095",paneer,1,Amul Fresh Malai Paneer,Amul,no,105,yes,8,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:50.552Z
+"Koramangala 5th Block, 560095",paneer,2,Milky Mist Paneer,Milky Mist,no,113,yes,83,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:50.552Z
+"Koramangala 5th Block, 560095",paneer,3,Milky Mist High Protein Paneer,Milky Mist,no,146,yes,22,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:50.552Z
+"Koramangala 5th Block, 560095",paneer,4,Nandini Fresh Paneer (Pouch),Nandini,no,115,yes,20,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:50.552Z
+"Koramangala 5th Block, 560095",paneer,5,Nandini Fresh Paneer (Pouch),Nandini,no,260,yes,6,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:50.552Z
+"Koramangala 5th Block, 560095",paneer,6,Country Delight Taaza Paneer,Country Delight,yes,228,yes,1,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:50.552Z
+"Koramangala 5th Block, 560095",paneer,7,Godrej Jersey 30g Protein Super Soft Paneer,Godrej Jersey,no,69,yes,8,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:50.552Z
+"Koramangala 5th Block, 560095",paneer,8,Pride Of Cows Paneer Pouch,Pride Of Cows,yes,179,yes,1,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:50.552Z
+"Koramangala 5th Block, 560095",paneer,9,Nandini High Protein Medium Fat Paneer,Nandini,no,109,yes,12,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:50.552Z
+"Koramangala 5th Block, 560095",paneer,10,Pride Of Cows Low Fat High Protein Paneer,Pride Of Cows,yes,219,yes,5,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:50.552Z
+"Koramangala 5th Block, 560095",paneer,11,Akshayakalpa Organic Malai Paneer,Akshayakalpa,no,153,yes,2,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:50.552Z
+"Koramangala 5th Block, 560095",paneer,12,Milky Mist Paneer,Milky Mist,no,300,yes,5,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:50.552Z
+"Koramangala 5th Block, 560095",paneer,13,Gowardhan Fresh Paneer- Block,Gowardhan,no,90,yes,49,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:50.552Z
+"Koramangala 5th Block, 560095",paneer,14,Heritage Fresh Paneer,Heritage,no,87,yes,4,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:50.552Z
+"Koramangala 5th Block, 560095",paneer,15,Heritage Nourish High Protein Paneer,Heritage,no,144,yes,4,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:50.552Z
+"Koramangala 5th Block, 560095",paneer,16,Desi Farms Low Fat Paneer,Desi Farms,no,94,yes,12,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:50.552Z
+"Koramangala 5th Block, 560095",paneer,17,Hatsun Fresh Paneer,Hatsun,no,99,yes,14,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:50.552Z
+"Koramangala 5th Block, 560095",paneer,18,Amul Frozen Malai Paneer,Amul,no,120,yes,3,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:50.552Z
+"Koramangala 5th Block, 560095",paneer,19,Gowardhan Paneer Pouch,Gowardhan,no,225,yes,2,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:50.552Z
+"Koramangala 5th Block, 560095",paneer,20,Godrej Jersey Super Soft Paneer,Godrej Jersey,no,111,yes,1,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:50.552Z
+"Koramangala 5th Block, 560095",paneer,21,Akshayakalpa Organic High Protein Paneer,Akshayakalpa,no,176,yes,3,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:50.552Z
+"Koramangala 5th Block, 560095",paneer,23,Country Delight Taaza Paneer,Country Delight,no,228,yes,1,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:50.552Z
+"Koramangala 5th Block, 560095",paneer,24,Heritage Fresh Paneer,Heritage,no,270,yes,3,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:50.552Z
+"Koramangala 5th Block, 560095",paneer,25,Alepa Farm Organic - High Protein Paneer,Alepa Farm,no,99,yes,3,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:50.552Z
+"Koramangala 5th Block, 560095",paneer,26,Nandini Fresh Paneer,Nandini,no,485,yes,1,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:50.552Z
+"Koramangala 5th Block, 560095",paneer,27,Milky Mist High Protein Paneer,Milky Mist,no,369,yes,1,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:50.552Z
+"Koramangala 5th Block, 560095",paneer,28,Milky Mist Paneer,Milky Mist,no,582,yes,3,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:50.552Z
+"Koramangala 5th Block, 560095",paneer,29,Epigamia Turbo High Protein Paneer,Epigamia,no,149,yes,3,796c71f3-568e-4d6d-8767-87285ad4f23a,2026-11-26T14:29:50.552Z
+"Whitefield (ITPL Main Road), 560066",protein bar,0,SuperYou 10g Protein Wafer Bar - Chocolate (Made with Atta & Jowar. No Added Sugar. No Trans Fat.),Superyou,no,60,yes,7,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:07.511Z
+"Whitefield (ITPL Main Road), 560066",protein bar,1,"Yoga Bar 20g Protein Power Up Bar, Choco Peanut Butter, No Added Sugar",Yoga Bar,yes,110,yes,4,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:07.511Z
+"Whitefield (ITPL Main Road), 560066",protein bar,2,RiteBite Max Protein 10g Protein Bar Choco Berry,Max Protein,no,78,yes,7,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:07.511Z
+"Whitefield (ITPL Main Road), 560066",protein bar,3,Avvatar Protein Wafer Bar | Coffee Flavour,Avvatar,yes,56,yes,4,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:07.511Z
+"Whitefield (ITPL Main Road), 560066",protein bar,4,"Yoga Bar Chocolate Chunk Multigrain Energy Bar, With Millets, Chocolate, Almonds, High Dietary Fibre",Yoga Bar,no,36,yes,22,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:07.511Z
+"Whitefield (ITPL Main Road), 560066",protein bar,5,"Yoga Bar Power Up 20g Protein Bar, Coffee Crush, No Added Sugar",Yoga Bar,yes,110,yes,5,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:07.511Z
+"Whitefield (ITPL Main Road), 560066",protein bar,6,RiteBite Max Protein 10g Protein Bar Choco Classic,Max Protein,yes,78,yes,4,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:07.511Z
+"Whitefield (ITPL Main Road), 560066",protein bar,7,SuperYou 10g Protein Wafer Bar - Strawberry Creme (Made with Atta & Jowar. No Added Sugar.),Superyou,no,53,yes,5,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:07.511Z
+"Whitefield (ITPL Main Road), 560066",protein bar,8,RiteBite Max Protein 10g Protein Bar Daily Assorted (Pack Of 6),Max Protein,yes,442,yes,2,9fb087cf-076d-40a0-b974-8d26eaa69f44,2026-11-26T14:30:07.511Z
+"Whitefield (ITPL Main Road), 560066",protein bar,9,"Yoga Bar 5g Protein Bar, Dark Chocolate & Cranberry, Dates, Protein Blend, Cashew, Dark Chocolate",Yoga Bar,no,29,yes,6,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:07.511Z
+"Whitefield (ITPL Main Road), 560066",protein bar,10,Stroom Chocolate Protein Wafer Bar,Stroom,yes,49,yes,5,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:07.511Z
+"Whitefield (ITPL Main Road), 560066",protein bar,11,"Yoga Bar Breakfast Protein Bar Dark Chocolate, 4g Protein, 17g Whole Grain, Fibre Rich, Millets,Oats",Yoga Bar,no,40,yes,8,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:07.511Z
+"Whitefield (ITPL Main Road), 560066",protein bar,12,RiteBite Max Protein 30g Protein Bar Choco Berry,Max Protein,yes,194,yes,1,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:07.511Z
+"Whitefield (ITPL Main Road), 560066",protein bar,13,RiteBite Max Protein 10g Protein Bar Choco Classic,Max Protein,no,78,yes,4,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:07.511Z
+"Whitefield (ITPL Main Road), 560066",protein bar,14,RiteBite Max Protein 10g Protein Bar Choco Berry Combo,Max Protein,yes,154,yes,3,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:07.511Z
+"Whitefield (ITPL Main Road), 560066",protein bar,15,"Yoga Bar Breakfast Protein Bar Apricot Fig, 6g Protein, Fiber Rich , Omega - 3, Millets, Almonds",Yoga Bar,no,46,yes,15,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:07.511Z
+"Whitefield (ITPL Main Road), 560066",protein bar,16,Stroom Peanut Butter Protein Wafer Bar,Stroom,yes,54,yes,6,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:07.511Z
+"Whitefield (ITPL Main Road), 560066",protein bar,17,SuperYou 20g Protein Mega Wafer Bar | Nutty Chocolate,Superyou,no,99,yes,14,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:07.511Z
+"Whitefield (ITPL Main Road), 560066",protein bar,18,RiteBite Max Protein 20g Protein Bar Peanut Butter,Max Protein,yes,138,yes,4,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:07.511Z
+"Whitefield (ITPL Main Road), 560066",protein bar,19,Yoga Bar Protein Wafer with 10g Protein | Strawberry Pop | 0% Maida,Yoga Bar,no,38,yes,5,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:07.511Z
+"Whitefield (ITPL Main Road), 560066",protein bar,20,Avvatar Protein Wafer Bar | 10G Protein | Chocolate Flavour,Avvatar,yes,78,yes,6,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:07.511Z
+"Whitefield (ITPL Main Road), 560066",protein bar,21,"Yoga Bar 10g Protein Bar, Blueberry Blast, Date Sweetened, Raw Cold Pressed",Yoga Bar,no,54,yes,5,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:07.511Z
+"Whitefield (ITPL Main Road), 560066",protein bar,22,"Yoga Bar 28g Protein Minis, Choco Peanut Butter, High Protein, High Fibre",Yoga Bar,yes,148,yes,5,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:07.511Z
+"Whitefield (ITPL Main Road), 560066",protein bar,23,Yoga Bar Protein Wafer with 10g Protein | Dark Chocolate | 0% Maida,Yoga Bar,no,38,yes,20,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:07.511Z
+"Whitefield (ITPL Main Road), 560066",protein bar,24,Stroom Strawberry Protein Wafer Bar,Stroom,yes,46,yes,1,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:07.511Z
+"Whitefield (ITPL Main Road), 560066",protein bar,25,Stroom Milk Chocolate Peanut Butter Energy Bars,Stroom,no,39,yes,9,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:07.511Z
+"Whitefield (ITPL Main Road), 560066",protein bar,26,Avvatar CHEESE PROTEIN WAFER BAR | Cheese Flavour,Avvatar,yes,78,yes,3,9fb087cf-076d-40a0-b974-8d26eaa69f44,2026-11-26T14:30:07.511Z
+"Whitefield (ITPL Main Road), 560066",protein bar,27,"Yoga Bar 20g Protein Power Up Bar, Choco Peanut Butter, No Added Sugar",Yoga Bar,no,110,yes,4,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:07.511Z
+"Whitefield (ITPL Main Road), 560066",protein bar,28,"Yoga Bar Breakfast Protein Bar Variety Pack, Blueberry Pie, Apricot Fig, Dark Chocolate, Pack of 6",Yoga Bar,yes,239,yes,4,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:07.511Z
+"Whitefield (ITPL Main Road), 560066",protein bar,29,RiteBite Peanut Butter 4g Protein Energy Bar,Max Protein,no,44,yes,6,9fb087cf-076d-40a0-b974-8d26eaa69f44,2026-11-26T14:30:07.511Z
+"Whitefield (ITPL Main Road), 560066",peanut butter,0,Pintola All Natural Peanut Butter Creamy,Pintola,yes,389,yes,3,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:11.614Z
+"Whitefield (ITPL Main Road), 560066",peanut butter,1,Pintola All Natural Peanut Butter Crunchy,Pintola,yes,385,yes,7,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:11.614Z
+"Whitefield (ITPL Main Road), 560066",peanut butter,2,Amul Peanut Butter Spread Crunchy,Amul,yes,270,yes,2,dccddf98-bc2f-4ca7-810e-93d59cca7ec2,2026-11-26T14:30:11.614Z
+"Whitefield (ITPL Main Road), 560066",peanut butter,3,MyFitness 26g High Protein Chocolate Peanut Butter Spread - Crunchy,MyFitness,no,281,yes,4,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:11.614Z
+"Whitefield (ITPL Main Road), 560066",peanut butter,4,Amul Peanut Butter Spread Creamy,Amul,yes,270,yes,3,dccddf98-bc2f-4ca7-810e-93d59cca7ec2,2026-11-26T14:30:11.614Z
+"Whitefield (ITPL Main Road), 560066",peanut butter,5,Pintola All Natural Peanut Butter - Crunchy,Pintola,no,155,yes,2,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:11.614Z
+"Whitefield (ITPL Main Road), 560066",peanut butter,6,Pintola High Protein Dark Chocolate Peanut Butter - Crunchy,Pintola,yes,339,yes,7,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:11.614Z
+"Whitefield (ITPL Main Road), 560066",peanut butter,7,Pintola All Natural Peanut Butter Crunchy,Pintola,no,385,yes,7,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:11.614Z
+"Whitefield (ITPL Main Road), 560066",peanut butter,8,MyFitness Original Peanut Butter Smooth Spread | High Protein Combo,MyFitness,yes,270,yes,1,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:11.614Z
+"Whitefield (ITPL Main Road), 560066",peanut butter,9,Sundrop Honey Crunchy Peanut Butter | 23% Protein |Premium Roasted Peanuts|No Preservatives,Sundrop,no,95,yes,8,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:11.614Z
+"Whitefield (ITPL Main Road), 560066",peanut butter,10,MyFitness Chocolate Peanut Butter Smooth Spread | High Protein Combo,MyFitness,yes,284,yes,2,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:11.614Z
+"Whitefield (ITPL Main Road), 560066",peanut butter,11,MyFitness Chocolate Peanut Butter Crunchy Spread | High Protein,MyFitness,no,142,yes,4,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:11.614Z
+"Whitefield (ITPL Main Road), 560066",peanut butter,12,"MyFitness All Natural Peanut Butter Crunchy Spread | No Sugar, High Protein Combo",MyFitness,yes,562,yes,2,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:11.614Z
+"Whitefield (ITPL Main Road), 560066",peanut butter,13,Disano Chocolate Peanut Butter Crunchy,Disano,no,100,yes,3,9fb087cf-076d-40a0-b974-8d26eaa69f44,2026-11-26T14:30:11.614Z
+"Whitefield (ITPL Main Road), 560066",peanut butter,14,"MyFitness All Natural Peanut Butter Smooth Spread | No Sugar, High Protein Combo",MyFitness,yes,524,yes,1,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:11.614Z
+"Whitefield (ITPL Main Road), 560066",peanut butter,15,Pintola Dark Chocolate Creamy Peanut Butter,Pintola,no,164,yes,4,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:11.614Z
+"Whitefield (ITPL Main Road), 560066",peanut butter,16,Alpino Natural Peanut Butter Crunch (Unsweetened),Alpino,yes,398,yes,2,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:11.614Z
+"Whitefield (ITPL Main Road), 560066",peanut butter,17,Sundrop Crunchy Peanut Butter Regular | Premium Peanuts,Sundrop,no,40,yes,4,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:11.614Z
+"Whitefield (ITPL Main Road), 560066",peanut butter,18,Dr. Oetker Fun Foods Crunchy Peanut Butter,Dr. Oetker Fun Foods,yes,164,yes,4,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:11.614Z
+"Whitefield (ITPL Main Road), 560066",peanut butter,19,Pintola Dark Chocolate Crunchy Peanut Butter,Pintola,no,165,yes,4,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:11.614Z
+"Whitefield (ITPL Main Road), 560066",peanut butter,20,Disano Chocolate Peanut Butter Crunchy,Disano,yes,275,yes,4,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:11.614Z
+"Whitefield (ITPL Main Road), 560066",peanut butter,21,MyFitness 28g High Protein Chocolate Peanut Butter Spread - Smooth,MyFitness,no,281,yes,6,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:11.614Z
+"Whitefield (ITPL Main Road), 560066",peanut butter,22,MyFitness 26g High Protein Chocolate Peanut Butter Spread - Crunchy,MyFitness,yes,520,yes,2,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:11.614Z
+"Whitefield (ITPL Main Road), 560066",peanut butter,23,Sundrop Peanut Butter | Crunchy | With 26% Protein |Premium Roasted Peanuts | No Preservatives,Sundrop,no,138,yes,5,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:11.614Z
+"Whitefield (ITPL Main Road), 560066",peanut butter,24,"Disano Peanut Butter - Crunchy, 26% Protein, No Trans Fat & Preservatives",Disano,yes,200,yes,2,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:11.614Z
+"Whitefield (ITPL Main Road), 560066",peanut butter,25,MyFitness Chocolate Peanut Butter Smooth Spread | High Protein,MyFitness,no,142,yes,4,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:11.614Z
+"Whitefield (ITPL Main Road), 560066",peanut butter,26,MyFitness Original Peanut Butter Crunchy Spread | High Protein,MyFitness,yes,595,yes,1,dccddf98-bc2f-4ca7-810e-93d59cca7ec2,2026-11-26T14:30:11.614Z
+"Whitefield (ITPL Main Road), 560066",peanut butter,27,"Disano Peanut Butter - Crunchy, 26% Protein, No Trans Fat & Preservatives",Disano,no,200,yes,2,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:11.614Z
+"Whitefield (ITPL Main Road), 560066",peanut butter,28,Myfitness 29g High Protein Dark Chocolate Peanut Butter Crispy With Added Whey,MyFitness,yes,613,yes,2,9fb087cf-076d-40a0-b974-8d26eaa69f44,2026-11-26T14:30:11.614Z
+"Whitefield (ITPL Main Road), 560066",peanut butter,29,Pintola All Natural Peanut Butter Creamy | Unsweetened,Pintola,no,155,yes,3,dccddf98-bc2f-4ca7-810e-93d59cca7ec2,2026-11-26T14:30:11.614Z
+"Whitefield (ITPL Main Road), 560066",greek yogurt,0,Epigamia Greek Yogurt Blueberry,Epigamia,yes,56,yes,2,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:15.986Z
+"Whitefield (ITPL Main Road), 560066",greek yogurt,1,Milky Mist Greek Yogurt,Milky Mist,no,44,yes,32,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:15.986Z
+"Whitefield (ITPL Main Road), 560066",greek yogurt,2,Epigamia Greek Yogurt- Alphonso Mango,Epigamia,yes,60,yes,2,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:15.986Z
+"Whitefield (ITPL Main Road), 560066",greek yogurt,3,Milky Mist Greek Yogurt,Milky Mist,no,114,yes,5,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:15.986Z
+"Whitefield (ITPL Main Road), 560066",greek yogurt,4,Akshayakalpa Organic Greek Yogurt - Mango,Akshayakalpa,yes,63,yes,1,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:15.986Z
+"Whitefield (ITPL Main Road), 560066",greek yogurt,5,Milky Mist Greek Yogurt,Milky Mist,no,310,yes,8,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:15.986Z
+"Whitefield (ITPL Main Road), 560066",greek yogurt,6,Epigamia 17g Protein Turbo Yogurt Natural,Epigamia,yes,125,yes,4,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:15.986Z
+"Whitefield (ITPL Main Road), 560066",greek yogurt,7,Milky Mist Fruit Yogurt Blueberry,Milky Mist,no,40,yes,14,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:15.986Z
+"Whitefield (ITPL Main Road), 560066",greek yogurt,8,"Epigamia 15 G Protein Turbo Yogurt, Mixed Berries",Epigamia,yes,123,yes,2,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:15.986Z
+"Whitefield (ITPL Main Road), 560066",greek yogurt,9,Epigamia Greek Yogurt Blueberry,Epigamia,no,56,yes,2,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:15.986Z
+"Whitefield (ITPL Main Road), 560066",greek yogurt,10,"Epigamia 15 G Protein Turbo Yogurt, Mixed Berries | Combo",Epigamia,yes,246,yes,1,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:15.986Z
+"Whitefield (ITPL Main Road), 560066",greek yogurt,11,Epigamia Greek Yogurt- Alphonso Mango,Epigamia,no,60,yes,2,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:15.986Z
+"Whitefield (ITPL Main Road), 560066",greek yogurt,12,Epigamia 17g Protein Turbo Yogurt Natural Combo ,Epigamia,yes,250,yes,2,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:15.986Z
+"Whitefield (ITPL Main Road), 560066",greek yogurt,13,Milky Mist Greek Yogurt Blueberry,Milky Mist,no,57,yes,2,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:15.986Z
+"Whitefield (ITPL Main Road), 560066",greek yogurt,14,Epigamia 17g Protein Turbo Yogurt Natural Combo  ,Epigamia,yes,500,yes,1,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:15.986Z
+"Whitefield (ITPL Main Road), 560066",greek yogurt,15,Milky Mist Skyr,Milky Mist,no,69,yes,16,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:15.986Z
+"Whitefield (ITPL Main Road), 560066",greek yogurt,16,Country Delight 10g Protein Natural Greek Yogurt,Country Delight,yes,39,yes,2,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:15.986Z
+"Whitefield (ITPL Main Road), 560066",greek yogurt,17,Milky Mist Skyr,Milky Mist,no,330,yes,3,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:15.986Z
+"Whitefield (ITPL Main Road), 560066",greek yogurt,18,Country Delight 10g Protein Greek Yoghurt | Blueberry,Country Delight,yes,39,yes,3,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:15.986Z
+"Whitefield (ITPL Main Road), 560066",greek yogurt,19,Epigamia Mango Flavoured Yogurt,Epigamia,no,25,yes,4,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:15.986Z
+"Whitefield (ITPL Main Road), 560066",greek yogurt,20,Country Delight 10g Protein Natural Greek Yogurt Combo,Country Delight,yes,76,yes,1,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:15.986Z
+"Whitefield (ITPL Main Road), 560066",greek yogurt,21,Country Delight 10g Protein Natural Greek Yogurt,Country Delight,no,39,yes,2,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:15.986Z
+"Whitefield (ITPL Main Road), 560066",greek yogurt,22,Pride Of Cows Greek Yogurt | Blueberry | Real Fruit,Pride Of Cows,yes,89,yes,2,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:15.986Z
+"Whitefield (ITPL Main Road), 560066",greek yogurt,23,Epigamia Strawberry Flavoured Yogurt,Epigamia,no,25,yes,3,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:15.986Z
+"Whitefield (ITPL Main Road), 560066",greek yogurt,24,Country Delight 10g Protein Greek Yoghurt | Blueberry Combo,Country Delight,yes,76,yes,1,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:15.986Z
+"Whitefield (ITPL Main Road), 560066",greek yogurt,25,Country Delight 10g Protein Greek Yoghurt | Blueberry,Country Delight,no,39,yes,3,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:15.986Z
+"Whitefield (ITPL Main Road), 560066",greek yogurt,26,Pride Of Cows Greek Yogurt | Fig & Honey | Real Fruit,Pride Of Cows,yes,89,yes,1,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:15.986Z
+"Whitefield (ITPL Main Road), 560066",greek yogurt,27,Amul Greek Yogurt | Strawberry,Amul,no,40,yes,1,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:15.986Z
+"Whitefield (ITPL Main Road), 560066",greek yogurt,28,Pride Of Cows Greek Yogurt | Pineapple Real Fruit,Pride Of Cows,yes,89,yes,1,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:15.986Z
+"Whitefield (ITPL Main Road), 560066",greek yogurt,29,Milky Mist Greek Yogurt Cereals,Milky Mist,no,37,yes,2,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:15.986Z
+"Whitefield (ITPL Main Road), 560066",cold coffee,0,Sleepy Owl Hazelnut Cold Coffee Can | Ready to Drink Coffee Beverage,Sleepy Owl,no,99,yes,10,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:20.532Z
+"Whitefield (ITPL Main Road), 560066",cold coffee,1,Amul Kool Cafe Milk 'N' Coffee Tin,Amul,yes,33,yes,3,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:20.532Z
+"Whitefield (ITPL Main Road), 560066",cold coffee,2,BRU Classic Cold Coffee Tetra Pack,Bru,no,39,yes,7,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:20.532Z
+"Whitefield (ITPL Main Road), 560066",cold coffee,3,Bru Cold Coffee Hazelnut,Bru,yes,84,yes,10,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:20.532Z
+"Whitefield (ITPL Main Road), 560066",cold coffee,4,Vietnamese Cold Coffee,Zepto Cafe,no,189,yes,6,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:20.532Z
+"Whitefield (ITPL Main Road), 560066",cold coffee,5,Bru Cold Coffee Classic,Bru,yes,84,yes,12,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:20.532Z
+"Whitefield (ITPL Main Road), 560066",cold coffee,6,"Tata Coffee Grand Ready To Drink Cold Coffee, Belgian Chocolate, Flavoured Milk | Coffee Can",Tata Coffee Grand,yes,54,yes,4,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:20.532Z
+"Whitefield (ITPL Main Road), 560066",cold coffee,7,Amul Kool Cafe Milk 'N' Coffee Tin,Amul,no,33,yes,3,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:20.532Z
+"Whitefield (ITPL Main Road), 560066",cold coffee,8,"Tata Cold Coffee French Vanilla Iced Coffee, Rich & Creamy, Flavoured Milk, Can Combo",Tata Coffee Grand,yes,108,yes,1,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:20.532Z
+"Whitefield (ITPL Main Road), 560066",cold coffee,9,Bru Cold Coffee Classic,Bru,no,84,yes,12,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:20.532Z
+"Whitefield (ITPL Main Road), 560066",cold coffee,10,"Tata Coffee Grand Ready To Drink Cold Coffee, French Vanilla, Flavoured Milk | Coffee Can",Tata Coffee Grand,yes,54,yes,3,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:20.532Z
+"Whitefield (ITPL Main Road), 560066",cold coffee,11,250 ml Cold Coffee,Zepto Cafe,no,129,yes,6,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:20.532Z
+"Whitefield (ITPL Main Road), 560066",cold coffee,12,Bru Cold Coffee Caramel,Bru,yes,84,yes,8,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:20.532Z
+"Whitefield (ITPL Main Road), 560066",cold coffee,13,"Cavin's Creamy Latte Cold Coffee | Cafe Style, Ready to Drink",Cavin's,no,48,yes,6,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:20.532Z
+"Whitefield (ITPL Main Road), 560066",cold coffee,14,Tata Coffee Grand Irish Cream Flavoured Cold Coffee,Tata Coffee Grand,yes,55,yes,8,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:20.532Z
+"Whitefield (ITPL Main Road), 560066",cold coffee,15,Cavin's Cold Coffee|Chilled Latte | Rich & Creamy,Cavin's,no,38,yes,2,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:20.532Z
+"Whitefield (ITPL Main Road), 560066",cold coffee,16,"Tata Coffee Grand Ready To Drink Cold Coffee, Swiss Caramel, Rich & Creamy, Flavoured Milk | Can",Tata Coffee Grand,yes,54,yes,1,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:20.532Z
+"Whitefield (ITPL Main Road), 560066",cold coffee,17,Classic Cold Coffee,Zepto Cafe,no,159,yes,6,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:20.532Z
+"Whitefield (ITPL Main Road), 560066",cold coffee,18,"Tata Cold Coffee Belgian Chocolate Iced Coffee, Rich & Creamy, Flavoured Milk, Can Combo ",Tata Coffee Grand,yes,162,yes,1,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:20.532Z
+"Whitefield (ITPL Main Road), 560066",cold coffee,19,Bru Cold Coffee Hazelnut,Bru,no,84,yes,10,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:20.532Z
+"Whitefield (ITPL Main Road), 560066",cold coffee,20,Tata Coffee Grand Vietnamese Flavoured Cold Coffee,Tata Coffee Grand,yes,55,yes,2,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:20.532Z
+"Whitefield (ITPL Main Road), 560066",cold coffee,21,"Nescafe Ready to Drink Cold Coffee, Intense Cafe, Tetra Pack",Nescafe,no,36,yes,3,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:20.532Z
+"Whitefield (ITPL Main Road), 560066",cold coffee,22,Avvatar Classic 15g Protein Cold Coffee,Avvatar,yes,86,yes,3,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:20.532Z
+"Whitefield (ITPL Main Road), 560066",cold coffee,23,"Nescafe Ready to Drink Cold Coffee Can, Iced Frappe",Nescafe,no,48,yes,2,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:20.532Z
+"Whitefield (ITPL Main Road), 560066",cold coffee,24,Avvatar Vanilla 15g protein Cold Coffee,Avvatar,yes,94,yes,3,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:20.532Z
+"Whitefield (ITPL Main Road), 560066",cold coffee,25,Hazelnut Cold Coffee,Zepto Cafe,no,169,yes,6,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:20.532Z
+"Whitefield (ITPL Main Road), 560066",cold coffee,26,Sunbean Cherry Blossom Black Cold Brew Coffee | Low Calorie & Sugar | 100% Arabica,Sunbean,yes,79,yes,1,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:20.532Z
+"Whitefield (ITPL Main Road), 560066",cold coffee,27,"Tata Coffee Grand Ready To Drink Cold Coffee, Belgian Chocolate, Flavoured Milk | Coffee Can",Tata Coffee Grand,no,54,yes,4,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:20.532Z
+"Whitefield (ITPL Main Road), 560066",cold coffee,28,Amul Kool Badam Flavoured Milk Drink,Amul,yes,24,yes,8,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:20.532Z
+"Whitefield (ITPL Main Road), 560066",cold coffee,29,Cold Filter Coffee | Smooth & Slow Brewed,Zepto Cafe,no,81,yes,2,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:20.532Z
+"Whitefield (ITPL Main Road), 560066",energy drink,0,Predator Energy Drink Can | Instant Energy Boost,Predator,no,60,yes,9,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:24.434Z
+"Whitefield (ITPL Main Road), 560066",energy drink,1,Red Bull Energy Drink | The Green Edition,Red Bull,yes,125,yes,9,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:24.434Z
+"Whitefield (ITPL Main Road), 560066",energy drink,2,Monster High Caffeinated Drink | Ready To Drink Beverage,Monster,no,115,yes,19,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:24.434Z
+"Whitefield (ITPL Main Road), 560066",energy drink,3,NON Stop Classic Energy Drink,NON STOP,yes,51,yes,8,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:24.434Z
+"Whitefield (ITPL Main Road), 560066",energy drink,4,Campa Gold Boost Energy Drink,Campa,no,30,yes,21,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:24.434Z
+"Whitefield (ITPL Main Road), 560066",energy drink,5,Red Bull Energy Drink | Ready To Drink Beverage,Red Bull,yes,124,yes,36,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:24.434Z
+"Whitefield (ITPL Main Road), 560066",energy drink,6,Red Bull Assorted Pack,Red Bull,yes,1116,yes,3,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:24.434Z
+"Whitefield (ITPL Main Road), 560066",energy drink,7,Gatorade Blue Bolt Zero Sugar Energy Drink,Gatorade,no,20,yes,3,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:24.434Z
+"Whitefield (ITPL Main Road), 560066",energy drink,8,Red Bull Energy Drink | Ready To Drink Beverage,Red Bull,yes,165,yes,11,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:24.434Z
+"Whitefield (ITPL Main Road), 560066",energy drink,9,Red Bull Energy Drink | Ready To Drink Beverage,Red Bull,no,124,yes,36,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:24.434Z
+"Whitefield (ITPL Main Road), 560066",energy drink,10,Red Bull Watermelon Energy Drink | Energizing & Refreshing,Red Bull,yes,125,yes,10,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:24.434Z
+"Whitefield (ITPL Main Road), 560066",energy drink,11,Hell Energy Zero White Peach Energy Drink,HELL Energy Drink,no,65,yes,6,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:24.434Z
+"Whitefield (ITPL Main Road), 560066",energy drink,12,Red Bull Assorted Pack,Red Bull,yes,634,yes,9,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:24.434Z
+"Whitefield (ITPL Main Road), 560066",energy drink,13,HELL Energy Drink Black Cherry | Instant Energy Boost,HELL Energy Drink,no,60,yes,7,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:24.434Z
+"Whitefield (ITPL Main Road), 560066",energy drink,14,NON Stop Classic Energy Drink | Refreshing Energy Boost | Combo,NON STOP,yes,102,yes,4,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:24.434Z
+"Whitefield (ITPL Main Road), 560066",energy drink,15,Sting Ready to Drink Beverage,Sting,no,19,yes,36,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:24.434Z
+"Whitefield (ITPL Main Road), 560066",energy drink,16,RIO Boom Energy Drink Can | Refreshing Energy Drink,RIO,yes,52,yes,3,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:24.434Z
+"Whitefield (ITPL Main Road), 560066",energy drink,17,Hell Energy Drink Lemon Pink Grapefruit,HELL Energy Drink,no,60,yes,5,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:24.434Z
+"Whitefield (ITPL Main Road), 560066",energy drink,18,Red Bull Energy Drink | Ready To Drink Beverage,Red Bull,yes,428,yes,6,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:24.434Z
+"Whitefield (ITPL Main Road), 560066",energy drink,19,NON Stop Classic Energy Drink,NON STOP,no,51,yes,8,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:24.434Z
+"Whitefield (ITPL Main Road), 560066",energy drink,20,Red Bull Energy Drink | Ready To Drink Beverage | Combo,Red Bull,yes,476,yes,9,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:24.434Z
+"Whitefield (ITPL Main Road), 560066",energy drink,21,HELL Energy Drink Apple Flavoured Drink | Bold & Enjoyable,HELL Energy Drink,no,60,yes,6,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:24.434Z
+"Whitefield (ITPL Main Road), 560066",energy drink,22,Red Bull Energy Drink | Ready To Drink Beverage  1 pack (6 x 250 ml),Red Bull,yes,630,yes,8,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:24.434Z
+"Whitefield (ITPL Main Road), 560066",energy drink,23,Gatorade Orange Zero Sugar Energy Drink | Refreshing & Convenient,Gatorade,no,20,yes,3,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:24.434Z
+"Whitefield (ITPL Main Road), 560066",energy drink,24,No Secrets Perfect Hydration Duo Electrolytes & Antioxidants Trial Bundle,No Secrets,yes,99,yes,5,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:24.434Z
+"Whitefield (ITPL Main Road), 560066",energy drink,25,HELL Energy Drink Watermelon | Fruity Energy Boost,HELL Energy Drink,no,60,yes,2,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:24.434Z
+"Whitefield (ITPL Main Road), 560066",energy drink,26,ERZL Plus Orange Drink 200ml,ERZL,yes,39,yes,1,dccddf98-bc2f-4ca7-810e-93d59cca7ec2,2026-11-26T14:30:24.434Z
+"Whitefield (ITPL Main Road), 560066",energy drink,27,NON Stop Boost Energy Drink | Canned Beverage,NON STOP,no,47,yes,4,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:24.434Z
+"Whitefield (ITPL Main Road), 560066",energy drink,28,"Glucon-D Recharge Powder Sachet | No Added Sugar, Lime, Hydration & Energy Drink",Glucon D,yes,140,yes,1,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:24.434Z
+"Whitefield (ITPL Main Road), 560066",energy drink,29,Red Bull Energy Drink | Sugar Free | Energizing & Fizzy,Red Bull,no,124,yes,13,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:24.434Z
+"Whitefield (ITPL Main Road), 560066",dark chocolate,0,Amul 55% Cocoa Dark Chocolate Bar,Amul,no,44,yes,17,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:28.031Z
+"Whitefield (ITPL Main Road), 560066",dark chocolate,1,Amul 99% Cacao | Ultimate Dark Chocolate,Amul,yes,180,yes,2,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:28.031Z
+"Whitefield (ITPL Main Road), 560066",dark chocolate,2,Amul Sugarfree Dark Chocolate,Amul,no,44,yes,24,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:28.031Z
+"Whitefield (ITPL Main Road), 560066",dark chocolate,3,Amul Bitter 90% Intense Dark Chocolate bar,Amul,yes,179,yes,9,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:28.031Z
+"Whitefield (ITPL Main Road), 560066",dark chocolate,4,Cadbury Bournville Rich Cocoa 70% Dark Chocolate Bar,Bournville,no,140,yes,8,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:28.031Z
+"Whitefield (ITPL Main Road), 560066",dark chocolate,5,Amul Dark Chocolate Bar | Rich in Cocoa,Amul,yes,180,yes,11,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:28.031Z
+"Whitefield (ITPL Main Road), 560066",dark chocolate,6,Amul Fruit 'N' Nut Dark Chocolate | Chocolate Indulgence,Amul,yes,180,yes,9,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:28.031Z
+"Whitefield (ITPL Main Road), 560066",dark chocolate,7,Cadbury Bournville Rich Cocoa 50% Dark Chocolate Bar,Bournville,no,54,yes,10,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:28.031Z
+"Whitefield (ITPL Main Road), 560066",dark chocolate,8,Amul Dark Compound Chocolate Slab,Amul,yes,224,yes,3,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:28.031Z
+"Whitefield (ITPL Main Road), 560066",dark chocolate,9,Amul Dark Chocolate Bar | Rich in Cocoa,Amul,no,180,yes,11,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:28.031Z
+"Whitefield (ITPL Main Road), 560066",dark chocolate,10,Amul India Twilight Tryst 55% Dark Chocolate Bar,Amul,yes,180,yes,4,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:28.031Z
+"Whitefield (ITPL Main Road), 560066",dark chocolate,11,Darkins Indian Artisanal 70% Dark Blueberry Chocolate,Darkins Chocolates,no,201,yes,12,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:28.031Z
+"Whitefield (ITPL Main Road), 560066",dark chocolate,12,Galaxy Fusions Dark Chocolate Bar With 70% Cocoa,Galaxy,yes,231,yes,4,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:28.031Z
+"Whitefield (ITPL Main Road), 560066",dark chocolate,13,Amul Fruit 'N' Nut Dark Chocolate | Chocolate Indulgence,Amul,no,180,yes,9,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:28.031Z
+"Whitefield (ITPL Main Road), 560066",dark chocolate,14,Galaxy Fusions Minis Dark Chocolate Pack,Galaxy,yes,166,yes,4,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:28.031Z
+"Whitefield (ITPL Main Road), 560066",dark chocolate,15,Didier & Frank 85% Dark Chocolate Bar | Premium & Indulgent,Didier & Frank,no,125,yes,2,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:28.031Z
+"Whitefield (ITPL Main Road), 560066",dark chocolate,17,Galaxy Fusions Dark Chocolate Bar With 70% Cocoa,Galaxy,yes,124,yes,7,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:28.031Z
+"Whitefield (ITPL Main Road), 560066",dark chocolate,18,Amul 99% Cacao | Ultimate Dark Chocolate,Amul,no,180,yes,2,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:28.031Z
+"Whitefield (ITPL Main Road), 560066",dark chocolate,19,"Luvit Dark Compound Bars | Perfect for Baking, Frosting, Choco- Cake Making",Luvit,yes,276,yes,3,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:28.031Z
+"Whitefield (ITPL Main Road), 560066",dark chocolate,20,Amul Sugar Free Dark Chocolate | Guilt-Free Indulgence,Amul,no,180,yes,13,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:28.031Z
+"Whitefield (ITPL Main Road), 560066",dark chocolate,21,Fabelle Intense Dark Dessert Inspired Chocolate Bar,Fabelle,yes,286,yes,1,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:28.031Z
+"Whitefield (ITPL Main Road), 560066",dark chocolate,22,Cadbury Bournville Fruit & Nut Dark Chocolate Bar,Bournville,no,54,yes,11,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:28.031Z
+"Whitefield (ITPL Main Road), 560066",dark chocolate,23,Sugar Free D'lite Rich Cocoa Dark Chocolate Bar,Sugar Free,yes,91,yes,4,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:28.031Z
+"Whitefield (ITPL Main Road), 560066",dark chocolate,24,Cadbury Bournville Fruit & Nut 50% Dark Chocolate Bar,Bournville,no,126,yes,13,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:28.031Z
+"Whitefield (ITPL Main Road), 560066",dark chocolate,25,Fabelle Orange Eclipse Dark Chocolate | 64% Intense Rich Cocoa | Hint of Orange,Fabelle,yes,249,yes,1,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:28.031Z
+"Whitefield (ITPL Main Road), 560066",dark chocolate,26,Amul Bitter 90% Intense Dark Chocolate bar,Amul,no,179,yes,9,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:28.031Z
+"Whitefield (ITPL Main Road), 560066",dark chocolate,27,Fabelle Kunafa Dark Chocolate Crispy Kunafa and Rich Pistachio Creme,Fabelle,yes,719,yes,3,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:28.031Z
+"Whitefield (ITPL Main Road), 560066",dark chocolate,28,Cadbury Bournville Cranberry 50% Dark Chocolate Bar,Bournville,no,126,yes,7,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:28.031Z
+"Whitefield (ITPL Main Road), 560066",dark chocolate,29,Fabelle Open Secret Dark Chocolate Handcrafted Bar With Exotic Nuts & Berries Handcrafted Bar,Fabelle,yes,500,yes,4,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:28.031Z
+"Whitefield (ITPL Main Road), 560066",muesli,0,Yoga Bar Wholegrain Breakfast Muesli - Dark Chocolate and Cranberry,Yoga Bar,no,26,yes,2,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:31.841Z
+"Whitefield (ITPL Main Road), 560066",muesli,1,"Yoga Bar 23g High Protein Muesli Choco Almond & Cranberry, Added Probiotics, Fibre Rich, Omega - 3",Yoga Bar,yes,488,yes,10,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:31.841Z
+"Whitefield (ITPL Main Road), 560066",muesli,2,Kellogg's Muesli Fruit Nut & Seeds | 12 In 1 Power Breakfast | No Maida | No Palm Oil | India's No 1 Muesli,Kellogg's,no,160,yes,2,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:31.841Z
+"Whitefield (ITPL Main Road), 560066",muesli,3,Yoga Bar Breakfast Cereal & Muesli Whole-Grains+Dried Fruits Nuts+Seeds,Yoga Bar,yes,296,yes,4,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:31.841Z
+"Whitefield (ITPL Main Road), 560066",muesli,4,"Kellogg's Millet Muesli with 84% Fruit, Seed & Multigrain | High in Fibre",Kellogg's,no,185,yes,3,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:31.841Z
+"Whitefield (ITPL Main Road), 560066",muesli,5,"Yoga Bar Muesli Nuts and Seeds Crunch, Protein and Fibre Rich, Omega - 3, No Refined Sugar",Yoga Bar,yes,279,yes,2,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:31.841Z
+"Whitefield (ITPL Main Road), 560066",muesli,6,"Yoga Bar Muesli Dark Chocolate + Cranberry, Omega - 3, Nuts & Seeds, Fibre Rich",Yoga Bar,yes,299,yes,3,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:31.841Z
+"Whitefield (ITPL Main Road), 560066",muesli,7,"Kellogg's Choco Millet Muesli 78% Fruit, Seeds & Multigrain | Power Breakfast | No Maida | No Palm Oil",Kellogg's,no,184,yes,3,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:31.841Z
+"Whitefield (ITPL Main Road), 560066",muesli,8,Pintola 25g High Protein Muesli - Fruit - Nut - Naturally Sweetened,Pintola,yes,290,yes,1,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:31.841Z
+"Whitefield (ITPL Main Road), 560066",muesli,9,Kellogg's Muesli Fruit Nut & Seeds | 12 In 1 Power Breakfast | No Maida | No Palm Oil | India's No 1 Muesli,Kellogg's,no,361,yes,1,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:31.841Z
+"Whitefield (ITPL Main Road), 560066",muesli,10,"Yoga Bar 23g High Protein Muesli, Fruits, Nuts & Seeds, Added Probiotics, Fibre Rich, Omega - 3",Yoga Bar,yes,319,yes,2,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:31.841Z
+"Whitefield (ITPL Main Road), 560066",muesli,11,"Yoga Bar 23g High Protein Muesli Choco Almond & Cranberry, Added Probiotics, Fibre Rich, Omega - 3",Yoga Bar,no,488,yes,10,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:31.841Z
+"Whitefield (ITPL Main Road), 560066",muesli,12,"Pintola 25g High Protein Muesli Dark Chocolate & Cranberry, Trans Fat Free",Pintola,yes,285,yes,2,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:31.841Z
+"Whitefield (ITPL Main Road), 560066",muesli,13,Saffola Muesli Choco Crunch With Flavour Pops 15 In 1 Fruit And Nuts,Saffola Foods,no,69,yes,5,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:31.841Z
+"Whitefield (ITPL Main Road), 560066",muesli,14,"Yoga Bar Muesli Fruits, Nuts & Seeds, Protein Rich, Millets, Strawberry & Raisins",Yoga Bar,yes,394,yes,3,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:31.841Z
+"Whitefield (ITPL Main Road), 560066",muesli,15,"Kellogg's Millet Muesli with 84% Fruit, Seeds & Multigrain | Power Breakfast | No Maida | No Palm Oil",Kellogg's,no,345,yes,1,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:31.841Z
+"Whitefield (ITPL Main Road), 560066",muesli,16,"Yoga Bar 23g High Protein Muesli Choco Almond & Cranberry, Added Probiotics, Fibre Rich, Omega - 3",Yoga Bar,yes,396,yes,5,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:31.841Z
+"Whitefield (ITPL Main Road), 560066",muesli,17,"Saffola Muesli Berry Crunch with Flavour Pops | 15 in 1 Fruit and Nuts, Seeds | Millet & more",Saffola Foods,no,69,yes,2,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:31.841Z
+"Whitefield (ITPL Main Road), 560066",muesli,18,"Tata Soulfull Millet Muesli, 0% Added Sugar Whole Grains Fruit, Nut & Seeds Breakfast Cereal",Tata Soulfull,yes,122,yes,2,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:31.841Z
+"Whitefield (ITPL Main Road), 560066",muesli,19,Yoga Bar Dark Chocolate + Cranberry & Fruit + Nuts & Seeds Muesli,Yoga Bar,no,99,yes,3,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:31.841Z
+"Whitefield (ITPL Main Road), 560066",muesli,20,"Tata Soulfull Millet Muesli, 0% Added Sugar 97% Whole Grains Fruit, Nut & Seeds Breakfast Cereal",Tata Soulfull,yes,341,yes,4,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:31.841Z
+"Whitefield (ITPL Main Road), 560066",muesli,21,"Yoga Bar Muesli Dark Chocolate + Cranberry, Omega - 3, Nuts & Seeds, Fibre Rich",Yoga Bar,no,200,yes,4,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:31.841Z
+"Whitefield (ITPL Main Road), 560066",muesli,22,Yoga Bar Muesli No Added Sugar Multigrain Seeds Nuts and Dry Fruits High Fibre Probiotics,Yoga Bar,yes,328,yes,1,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:31.841Z
+"Whitefield (ITPL Main Road), 560066",muesli,23,"Yoga Bar Muesli Dark Chocolate + Cranberry, Omega - 3, Nuts & Seeds, Fibre Rich",Yoga Bar,no,299,yes,3,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:31.841Z
+"Whitefield (ITPL Main Road), 560066",muesli,24,Tata Soulfull-Millet Muesli 90% Fruit | Nut | Wholegrain | 8g Fibre | 9g Protein Breakfast Cereal,Tata Soulfull,yes,312,yes,3,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:31.841Z
+"Whitefield (ITPL Main Road), 560066",muesli,25,"Pintola 25g High Protein Muesli Dark Chocolate & Cranberry, Trans Fat Free",Pintola,no,285,yes,2,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:31.841Z
+"Whitefield (ITPL Main Road), 560066",muesli,26,"Yoga Bar 23g High Protein Muesli Choco Almond & Cranberry, Added Probiotics, Fibre Rich, Omega - 3",Yoga Bar,yes,203,yes,4,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:31.841Z
+"Whitefield (ITPL Main Road), 560066",muesli,27,Kwality Muesli Fruit N Nut Multigrain,Kwality,no,336,yes,3,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:31.841Z
+"Whitefield (ITPL Main Road), 560066",muesli,28,Yoga Bar Wholegrain Breakfast Muesli - Dark Chocolate and Cranberry,Yoga Bar,yes,26,yes,2,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:31.841Z
+"Whitefield (ITPL Main Road), 560066",muesli,29,Kellogg's Muesli 0% Added Sugar | 12 in 1 Power Breakfast | High Protein | No Maida | No Palm Oil,Kellogg's,no,248,yes,3,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:31.841Z
+"Whitefield (ITPL Main Road), 560066",ice cream,0,Dairy Day Triple Bar Chocolate Ice Cream Stick,Dairy Day,yes,36,yes,44,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:36.355Z
+"Whitefield (ITPL Main Road), 560066",ice cream,1,Dairy Day Brownie Choco Fudge Ice cream Tub,Dairy Day,yes,188,yes,2,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:36.355Z
+"Whitefield (ITPL Main Road), 560066",ice cream,2,Dairy Day Belgian Chocochip Ice Cream Tub,Dairy Day,yes,188,yes,2,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:36.355Z
+"Whitefield (ITPL Main Road), 560066",ice cream,3,Amul Kulfi Raj Bhog Ice Cream Stick,Amul,no,30,yes,11,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:36.355Z
+"Whitefield (ITPL Main Road), 560066",ice cream,4,Dairy Day Butterscotch Ice Cream Tub,Dairy Day,yes,156,yes,4,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:36.355Z
+"Whitefield (ITPL Main Road), 560066",ice cream,5,Amul Cookie Crunch Delight Ice Cream Cone,Amul,no,34,yes,21,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:36.355Z
+"Whitefield (ITPL Main Road), 560066",ice cream,6,Havmor Dark Chocolate Ice Cream Cone Combo,Havmor,yes,147,yes,2,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:36.355Z
+"Whitefield (ITPL Main Road), 560066",ice cream,7,Dairy Day Triple Bar Chocolate Ice Cream Stick,Dairy Day,no,36,yes,44,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:36.355Z
+"Whitefield (ITPL Main Road), 560066",ice cream,8,Hangyo Pista Kesar Kulfi Ice Cream,Hangyo,yes,33,yes,5,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:36.355Z
+"Whitefield (ITPL Main Road), 560066",ice cream,9,Kwality Wall's Magnum Chocolate Almond Ice Cream Stick,Kwality Wall's Magnum,no,79,yes,9,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:36.355Z
+"Whitefield (ITPL Main Road), 560066",ice cream,10,Hangyo Chocolate Treat Ice cream Tub,Hangyo,yes,109,yes,9,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:36.355Z
+"Whitefield (ITPL Main Road), 560066",ice cream,11,Kwality Wall's Cornetto Double Chocolate Cone,Kwality Wall's Cornetto,no,39,yes,41,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:36.355Z
+"Whitefield (ITPL Main Road), 560066",ice cream,12,Kwality Wall's Magnum Brownie Ice Cream Stick Combo,Kwality Wall's Magnum,yes,158,yes,3,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:36.355Z
+"Whitefield (ITPL Main Road), 560066",ice cream,13,Amul Aamras Kulfi Ice Cream Stick,Amul,no,20,yes,34,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:36.355Z
+"Whitefield (ITPL Main Road), 560066",ice cream,14,Havmor Dark Chocolate Ice Cream Cone Combo,Havmor,yes,92,yes,3,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:36.355Z
+"Whitefield (ITPL Main Road), 560066",ice cream,15,Kwality Wall's Magnum Chocolate Truffle Ice Cream Stick,Kwality Wall's Magnum,no,79,yes,12,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:36.355Z
+"Whitefield (ITPL Main Road), 560066",ice cream,16,Kwality Wall's Kesar Bhog Ice cream Tub,Kwality Wall's,yes,224,yes,2,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:36.355Z
+"Whitefield (ITPL Main Road), 560066",ice cream,17,Amul Gold Mango Duetz Ice Cream Stick,Amul,no,19,yes,17,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:36.355Z
+"Whitefield (ITPL Main Road), 560066",ice cream,18,Hangyo Belgavi Kunda Ice Cream,Hangyo,yes,45,yes,2,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:36.355Z
+"Whitefield (ITPL Main Road), 560066",ice cream,19,Dairy Day Nutty Bar Ice Cream Stick,Dairy Day,no,24,yes,13,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:36.355Z
+"Whitefield (ITPL Main Road), 560066",ice cream,20,Hangyo Sitaphal Ice Cream Cup,Hangyo,yes,49,yes,4,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:36.355Z
+"Whitefield (ITPL Main Road), 560066",ice cream,21,Kwality Wall's Cornetto Choco Vanilla Cone,Kwality Wall's Cornetto,no,30,yes,8,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:36.355Z
+"Whitefield (ITPL Main Road), 560066",ice cream,22,Call Me Chunky Cookie Caramel Charms Ice Cream Cup,Call Me Chunky,yes,125,yes,2,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:36.355Z
+"Whitefield (ITPL Main Road), 560066",ice cream,23,Dairy Day Blackcurrant Ice Cream Cone | Fruity & Creamy,Dairy Day,no,36,yes,21,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:36.355Z
+"Whitefield (ITPL Main Road), 560066",ice cream,24,Hangyo Malai Kulfi Ice Cream,Hangyo,yes,49,yes,9,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:36.355Z
+"Whitefield (ITPL Main Road), 560066",ice cream,25,Dairy Day Butterscotch Ice Cream Cone | Crunchy & Creamy,Dairy Day,no,38,yes,18,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:36.355Z
+"Whitefield (ITPL Main Road), 560066",ice cream,26,Havmor American Mud Cake Ice Cream Tub Combo,Havmor,yes,552,yes,1,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:36.355Z
+"Whitefield (ITPL Main Road), 560066",ice cream,27,Hangyo Gudbud Cup Ice Cream,Hangyo,no,39,yes,18,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:36.355Z
+"Whitefield (ITPL Main Road), 560066",ice cream,28,Hangyo Butterscotch Blast Ice Cream Tub,Hangyo,yes,109,yes,6,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:36.355Z
+"Whitefield (ITPL Main Road), 560066",ice cream,29,Hangyo Butterscotch Blast Ice Cream Tub,Hangyo,no,109,yes,6,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:36.355Z
+"Whitefield (ITPL Main Road), 560066",chips,0,Beyond Snack Kerala Banana Chips | Original Style,Beyond Snack,no,27,yes,17,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:39.924Z
+"Whitefield (ITPL Main Road), 560066",chips,1,Let's Try Cream & Onion Chips,Let's try,yes,35,yes,12,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:39.924Z
+"Whitefield (ITPL Main Road), 560066",chips,2,Lay's American Cream & Onion Flavour | Potato Chips,Lay's,no,36,yes,17,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:39.924Z
+"Whitefield (ITPL Main Road), 560066",chips,3,Beyond Snack Kerala Banana Chips - Original Style Combo,Beyond Snack,yes,108,yes,5,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:39.924Z
+"Whitefield (ITPL Main Road), 560066",chips,4,Lay's India's Magic Masala | Crunchy Potato Chips,Lay's,no,20,yes,5,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:39.924Z
+"Whitefield (ITPL Main Road), 560066",chips,5,Let's try Ragi Chips,Let's try,yes,45,yes,25,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:39.924Z
+"Whitefield (ITPL Main Road), 560066",chips,6,Modern Kitchen Banana Chips Salted Combo,Modern Kitchen,yes,78,yes,2,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:39.924Z
+"Whitefield (ITPL Main Road), 560066",chips,7,Bingo! Original Style Chilli Sprinkled | Flat Cut Spicy Potato Chips Pack for Snacks,Bingo!,no,18,yes,104,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:39.924Z
+"Whitefield (ITPL Main Road), 560066",chips,8,Beyond Snack Kerala Banana Chips - Original Style Combo,Beyond Snack,yes,54,yes,8,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:39.924Z
+"Whitefield (ITPL Main Road), 560066",chips,9,Lay's West Indies Hot 'n' Sweet Chilli | Potato Chips,Lay's,no,20,yes,37,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:39.924Z
+"Whitefield (ITPL Main Road), 560066",chips,10,Let's Try Flying Chilli Chips,Let's try,yes,30,yes,8,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:39.924Z
+"Whitefield (ITPL Main Road), 560066",chips,11,Bingo! Original Style Chilli Sprinkled | Flat Cut Spicy Potato Chips Pack for Snacks,Bingo!,no,35,yes,37,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:39.924Z
+"Whitefield (ITPL Main Road), 560066",chips,12,Crax Homestyle Chilli Aloo Chips | Vrat Mota Chips | Fasting Special,Crax,yes,33,yes,7,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:39.924Z
+"Whitefield (ITPL Main Road), 560066",chips,13,Lay's Classic Salted | Crunchy Potato Chips,Lay's,no,20,yes,16,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:39.924Z
+"Whitefield (ITPL Main Road), 560066",chips,14,Beyond Snack Vibe - Long Banana Chips - Masala Mingle,Beyond Snack,yes,44,yes,4,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:39.924Z
+"Whitefield (ITPL Main Road), 560066",chips,15,Pringles Potato Chips | Sour Cream & Onion,Pringles,no,51,yes,2,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:39.924Z
+"Whitefield (ITPL Main Road), 560066",chips,16,Beyond Snack Kerala Banana Chips | Original Style,Beyond Snack,yes,54,yes,11,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:39.924Z
+"Whitefield (ITPL Main Road), 560066",chips,17,Lay's Chile Lemon Flavour | Crunchy Potato Chips,Lay's,no,21,yes,17,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:39.924Z
+"Whitefield (ITPL Main Road), 560066",chips,18,Modern Kitchen Banana Chips Spicy Combo,Modern Kitchen,yes,78,yes,2,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:39.924Z
+"Whitefield (ITPL Main Road), 560066",chips,19,Lay's Hot Chips Style Asian Fiery Chilli Flavour Potato Chips,Lay's,no,21,yes,16,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:39.924Z
+"Whitefield (ITPL Main Road), 560066",chips,20,Beyond Snack Kerala Banana Chips | Original Style,Beyond Snack,yes,27,yes,17,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:39.924Z
+"Whitefield (ITPL Main Road), 560066",chips,21,Pringles Potato Chips | Original | Classic & Crunchy,Pringles,no,51,yes,9,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:39.924Z
+"Whitefield (ITPL Main Road), 560066",chips,22,Beyond Snack Kerala Banana Chips | Peri Peri,Beyond Snack,yes,54,yes,8,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:39.924Z
+"Whitefield (ITPL Main Road), 560066",chips,23,Uncle Chipps Spicy Treat | Crunchy Potato Chips,Uncle Chipps,no,19,yes,4,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:39.924Z
+"Whitefield (ITPL Main Road), 560066",chips,24,Beyond Snack Kerala Banana Chips | Peri Peri | Combo,Beyond Snack,yes,108,yes,4,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:39.924Z
+"Whitefield (ITPL Main Road), 560066",chips,25,The Healthy Binge Quinoa Baked Chips Smokey Bbq |High Protein And Fibre,The Healthy Binge,no,24,yes,3,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:39.924Z
+"Whitefield (ITPL Main Road), 560066",chips,26,Beyond Snack Kerala Banana Chips | Combo | Party Pack,Beyond Snack,yes,72,yes,2,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:39.924Z
+"Whitefield (ITPL Main Road), 560066",chips,27,Bingo! Potato Chips | Cream & Onion Chips | Crispy & Crunchy Chips Pack for Snacks,Bingo!,no,19,yes,18,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:39.924Z
+"Whitefield (ITPL Main Road), 560066",chips,28,Beyond Snack Kerala Banana Chips - Original Style Combo  ,Beyond Snack,yes,81,yes,5,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:39.924Z
+"Whitefield (ITPL Main Road), 560066",chips,29,Lay's West Indies Hot 'n' Sweet Chilli | Potato Chips,Lay's,no,36,yes,10,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:39.924Z
+"Whitefield (ITPL Main Road), 560066",paneer,0,Epigamia Turbo High Protein Paneer,Epigamia,yes,149,yes,1,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:43.792Z
+"Whitefield (ITPL Main Road), 560066",paneer,1,Amul Fresh Malai Paneer,Amul,no,105,yes,14,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:43.792Z
+"Whitefield (ITPL Main Road), 560066",paneer,2,Milky Mist Paneer,Milky Mist,no,112,yes,104,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:43.792Z
+"Whitefield (ITPL Main Road), 560066",paneer,3,Milky Mist High Protein Paneer,Milky Mist,no,146,yes,12,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:43.792Z
+"Whitefield (ITPL Main Road), 560066",paneer,4,Nandini Fresh Paneer (Pouch),Nandini,no,260,yes,12,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:43.792Z
+"Whitefield (ITPL Main Road), 560066",paneer,5,Godrej Jersey 30g Protein Super Soft Paneer,Godrej Jersey,no,69,yes,11,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:43.792Z
+"Whitefield (ITPL Main Road), 560066",paneer,6,Desi Farms High Protein Paneer,Desi Farms,yes,125,yes,2,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:43.792Z
+"Whitefield (ITPL Main Road), 560066",paneer,7,Nandini High Protein Medium Fat Paneer,Nandini,no,108,yes,4,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:43.792Z
+"Whitefield (ITPL Main Road), 560066",paneer,8,Country Delight Taaza Paneer,Country Delight,yes,228,yes,1,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:43.792Z
+"Whitefield (ITPL Main Road), 560066",paneer,9,Akshayakalpa Organic Malai Paneer,Akshayakalpa,no,153,yes,8,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:43.792Z
+"Whitefield (ITPL Main Road), 560066",paneer,10,Pride Of Cows Low Fat High Protein Paneer,Pride Of Cows,yes,219,yes,2,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:43.792Z
+"Whitefield (ITPL Main Road), 560066",paneer,11,Milky Mist Paneer,Milky Mist,no,299,yes,14,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:43.792Z
+"Whitefield (ITPL Main Road), 560066",paneer,12,Gowardhan Fresh Paneer- Block,Gowardhan,no,90,yes,20,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:43.792Z
+"Whitefield (ITPL Main Road), 560066",paneer,13,Heritage Nourish High Protein Paneer,Heritage,no,102,yes,4,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:43.792Z
+"Whitefield (ITPL Main Road), 560066",paneer,14,Desi Farms Low Fat Paneer,Desi Farms,no,94,yes,2,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:43.792Z
+"Whitefield (ITPL Main Road), 560066",paneer,15,Hatsun Fresh Paneer,Hatsun,no,99,yes,8,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:43.792Z
+"Whitefield (ITPL Main Road), 560066",paneer,16,Mother Dairy Fresh Paneer,Mother Dairy,no,92,yes,1,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:43.792Z
+"Whitefield (ITPL Main Road), 560066",paneer,17,Sid's Farm Malai Paneer,Sid's Farm,no,148,yes,2,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:43.792Z
+"Whitefield (ITPL Main Road), 560066",paneer,18,Desi Farms High Protein Paneer,Desi Farms,no,125,yes,2,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:43.792Z
+"Whitefield (ITPL Main Road), 560066",paneer,19,Gowardhan Paneer Pouch,Gowardhan,no,225,yes,4,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:43.792Z
+"Whitefield (ITPL Main Road), 560066",paneer,20,Godrej Jersey Super Soft Paneer,Godrej Jersey,no,111,yes,5,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:43.792Z
+"Whitefield (ITPL Main Road), 560066",paneer,21,iD Fresh High Protein Paneer | 56 G Protein 200.0 Gram,iD Fresh,no,145,yes,1,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:43.792Z
+"Whitefield (ITPL Main Road), 560066",paneer,22,Country Delight Taaza Paneer,Country Delight,no,228,yes,1,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:43.792Z
+"Whitefield (ITPL Main Road), 560066",paneer,23,Heritage Fresh Paneer,Heritage,no,192,yes,3,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:43.792Z
+"Whitefield (ITPL Main Road), 560066",paneer,24,Alepa Farm Organic - High Protein Paneer,Alepa Farm,no,99,yes,4,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:43.792Z
+"Whitefield (ITPL Main Road), 560066",paneer,25,Nandini Fresh Paneer,Nandini,no,485,yes,1,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:43.792Z
+"Whitefield (ITPL Main Road), 560066",paneer,26,Milky Mist High Protein Paneer,Milky Mist,no,369,yes,2,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:43.792Z
+"Whitefield (ITPL Main Road), 560066",paneer,27,Desi farms Buffalo Malai Paneer,Desi Farms,no,114,yes,1,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:43.792Z
+"Whitefield (ITPL Main Road), 560066",paneer,28,Milky Mist Paneer,Milky Mist,no,582,yes,1,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:43.792Z
+"Whitefield (ITPL Main Road), 560066",paneer,29,Epigamia Turbo High Protein Paneer,Epigamia,no,149,yes,1,03b26203-507f-4489-b0ff-b34eb42a2215,2026-11-26T14:30:43.792Z
+"Yelahanka New Town, 560064",protein bar,0,RiteBite Max Protein 10g Protein Bar Choco Almond,Max Protein,no,78,yes,19,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:00.473Z
+"Yelahanka New Town, 560064",protein bar,1,"Yoga Bar 20g Protein Power Up Bar, Choco Peanut Butter, No Added Sugar",Yoga Bar,yes,110,yes,5,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:00.473Z
+"Yelahanka New Town, 560064",protein bar,2,SuperYou 10g Protein Wafer Bar - Chocolate (Made with Atta & Jowar. No Added Sugar. No Trans Fat.),Superyou,no,58,yes,17,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:00.473Z
+"Yelahanka New Town, 560064",protein bar,3,Avvatar Protein Wafer Bar | Coffee Flavour,Avvatar,yes,78,yes,2,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:00.473Z
+"Yelahanka New Town, 560064",protein bar,4,RiteBite Max Protein 10g Protein Bar Choco Berry,Max Protein,no,78,yes,16,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:00.473Z
+"Yelahanka New Town, 560064",protein bar,5,RiteBite Max Protein 10g Protein Bar Choco Almond Combo,Max Protein,yes,154,yes,9,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:00.473Z
+"Yelahanka New Town, 560064",protein bar,6,"Yoga Bar Power Up 20g Protein Bar, Coffee Crush, No Added Sugar",Yoga Bar,yes,110,yes,4,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:00.473Z
+"Yelahanka New Town, 560064",protein bar,7,SuperYou 10g Protein Wafer Bar - Strawberry Creme (Made with Atta & Jowar. No Added Sugar.),Superyou,no,58,yes,13,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:00.473Z
+"Yelahanka New Town, 560064",protein bar,8,RiteBite Max Protein 10g Protein Bar Choco Classic,Max Protein,yes,78,yes,15,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:00.473Z
+"Yelahanka New Town, 560064",protein bar,9,"Yoga Bar Breakfast Protein Bar Dark Chocolate, 4g Protein, 17g Whole Grain, Fibre Rich, Millets,Oats",Yoga Bar,no,44,yes,16,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:00.473Z
+"Yelahanka New Town, 560064",protein bar,10,RiteBite Max Protein 10g Protein Bar Daily Assorted (Pack Of 6),Max Protein,yes,442,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:00.473Z
+"Yelahanka New Town, 560064",protein bar,11,"Yoga Bar 5g Protein Bar, Dark Chocolate & Cranberry, Dates, Protein Blend, Cashew, Dark Chocolate",Yoga Bar,no,29,yes,6,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:00.473Z
+"Yelahanka New Town, 560064",protein bar,12,Stroom Chocolate Protein Wafer Bar,Stroom,yes,49,yes,6,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:00.473Z
+"Yelahanka New Town, 560064",protein bar,13,RiteBite Max Protein 10g Protein Bar Choco Classic,Max Protein,no,78,yes,15,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:00.473Z
+"Yelahanka New Town, 560064",protein bar,14,RiteBite Max Protein 30g Protein Bar Choco Almond,Max Protein,yes,195,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:00.473Z
+"Yelahanka New Town, 560064",protein bar,15,Yoga Bar Protein Wafer with 10g Protein | Cookies and Cream | 0% Maida,Yoga Bar,no,39,yes,11,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:00.473Z
+"Yelahanka New Town, 560064",protein bar,16,RiteBite Max Protein 30g Protein Bar Choco Berry,Max Protein,yes,194,yes,4,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:00.473Z
+"Yelahanka New Town, 560064",protein bar,17,"Yoga Bar Breakfast Protein Bar Apricot Fig, 6g Protein, Fiber Rich , Omega - 3, Millets, Almonds",Yoga Bar,no,42,yes,29,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:00.473Z
+"Yelahanka New Town, 560064",protein bar,18,RiteBite Max Protein 10g Protein Bar Choco Berry Combo,Max Protein,yes,154,yes,8,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:00.473Z
+"Yelahanka New Town, 560064",protein bar,19,SuperYou 20g Protein Mega Wafer Bar | Nutty Chocolate,Superyou,no,112,yes,4,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:00.473Z
+"Yelahanka New Town, 560064",protein bar,20,Stroom Peanut Butter Protein Wafer Bar,Stroom,yes,54,yes,4,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:00.473Z
+"Yelahanka New Town, 560064",protein bar,21,Yoga Bar Protein Wafer with 10g Protein | Strawberry Pop | 0% Maida,Yoga Bar,no,39,yes,9,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:00.473Z
+"Yelahanka New Town, 560064",protein bar,22,RiteBite Max Protein 20g Protein Bar Peanut Butter,Max Protein,yes,136,yes,4,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:00.473Z
+"Yelahanka New Town, 560064",protein bar,23,"Yoga Bar 10g Protein Bar, Blueberry Blast, Date Sweetened, Raw Cold Pressed",Yoga Bar,no,54,yes,4,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:00.473Z
+"Yelahanka New Town, 560064",protein bar,24,Avvatar Protein Wafer Bar | 10G Protein | Chocolate Flavour,Avvatar,yes,78,yes,1,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:00.473Z
+"Yelahanka New Town, 560064",protein bar,25,Yoga Bar Protein Wafer with 10g Protein | Dark Chocolate | 0% Maida,Yoga Bar,no,39,yes,8,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:00.473Z
+"Yelahanka New Town, 560064",protein bar,26,Stroom Strawberry Protein Wafer Bar,Stroom,yes,46,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:00.473Z
+"Yelahanka New Town, 560064",protein bar,27,Stroom Milk Chocolate Peanut Butter Energy Bars,Stroom,no,39,yes,13,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:00.473Z
+"Yelahanka New Town, 560064",protein bar,28,"Yoga Bar 28g Protein Minis, Choco Peanut Butter, High Protein, High Fibre",Yoga Bar,yes,148,yes,5,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:00.473Z
+"Yelahanka New Town, 560064",protein bar,29,"Yoga Bar 20g Protein Power Up Bar, Choco Peanut Butter, No Added Sugar",Yoga Bar,no,110,yes,5,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:00.473Z
+"Yelahanka New Town, 560064",peanut butter,0,Pintola All Natural Peanut Butter Creamy,Pintola,yes,389,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:04.029Z
+"Yelahanka New Town, 560064",peanut butter,1,Pintola All Natural Peanut Butter Crunchy,Pintola,yes,390,yes,6,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:04.029Z
+"Yelahanka New Town, 560064",peanut butter,2,Amul Peanut Butter Spread Crunchy,Amul,yes,270,yes,2,07a6d7c0-aea9-434c-846e-9308e495db6a,2026-11-26T14:31:04.029Z
+"Yelahanka New Town, 560064",peanut butter,3,MyFitness 26g High Protein Chocolate Peanut Butter Spread - Crunchy,MyFitness,no,281,yes,10,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:04.029Z
+"Yelahanka New Town, 560064",peanut butter,4,Amul Peanut Butter Spread Creamy,Amul,yes,270,yes,3,07a6d7c0-aea9-434c-846e-9308e495db6a,2026-11-26T14:31:04.029Z
+"Yelahanka New Town, 560064",peanut butter,5,Pintola All Natural Peanut Butter - Crunchy,Pintola,no,155,yes,6,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:04.029Z
+"Yelahanka New Town, 560064",peanut butter,6,Amul Peanut Butter Spread Crunchy,Amul,yes,100,yes,4,07a6d7c0-aea9-434c-846e-9308e495db6a,2026-11-26T14:31:04.029Z
+"Yelahanka New Town, 560064",peanut butter,7,Pintola All Natural Peanut Butter Crunchy,Pintola,no,390,yes,6,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:04.029Z
+"Yelahanka New Town, 560064",peanut butter,8,Amul Peanut Butter Spread Creamy,Amul,yes,100,yes,4,07a6d7c0-aea9-434c-846e-9308e495db6a,2026-11-26T14:31:04.029Z
+"Yelahanka New Town, 560064",peanut butter,9,Sundrop Honey Crunchy Peanut Butter | 23% Protein |Premium Roasted Peanuts|No Preservatives,Sundrop,no,95,yes,8,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:04.029Z
+"Yelahanka New Town, 560064",peanut butter,10,Pintola High Protein Dark Chocolate Peanut Butter - Crunchy,Pintola,yes,339,yes,8,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:04.029Z
+"Yelahanka New Town, 560064",peanut butter,11,MyFitness Chocolate Peanut Butter Crunchy Spread | High Protein,MyFitness,no,142,yes,9,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:04.029Z
+"Yelahanka New Town, 560064",peanut butter,12,MyFitness Original Peanut Butter Smooth Spread | High Protein Combo,MyFitness,yes,270,yes,2,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:04.029Z
+"Yelahanka New Town, 560064",peanut butter,13,Disano Chocolate Peanut Butter Crunchy,Disano,no,100,yes,7,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:04.029Z
+"Yelahanka New Town, 560064",peanut butter,14,MyFitness Chocolate Peanut Butter Smooth Spread | High Protein Combo,MyFitness,yes,284,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:04.029Z
+"Yelahanka New Town, 560064",peanut butter,15,Pintola Dark Chocolate Creamy Peanut Butter,Pintola,no,165,yes,5,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:04.029Z
+"Yelahanka New Town, 560064",peanut butter,16,Peanut Butter Dark Chocolate Creamy,Yoga Bar,yes,267,yes,3,07a6d7c0-aea9-434c-846e-9308e495db6a,2026-11-26T14:31:04.029Z
+"Yelahanka New Town, 560064",peanut butter,17,Sundrop Crunchy Peanut Butter Regular | Premium Peanuts,Sundrop,no,40,yes,6,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:04.029Z
+"Yelahanka New Town, 560064",peanut butter,18,"MyFitness All Natural Peanut Butter Crunchy Spread | No Sugar, High Protein Combo",MyFitness,yes,562,yes,2,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:04.029Z
+"Yelahanka New Town, 560064",peanut butter,19,Pintola Dark Chocolate Crunchy Peanut Butter,Pintola,no,165,yes,5,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:04.029Z
+"Yelahanka New Town, 560064",peanut butter,20,"MyFitness All Natural Peanut Butter Smooth Spread | No Sugar, High Protein Combo",MyFitness,yes,524,yes,1,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:04.029Z
+"Yelahanka New Town, 560064",peanut butter,21,MyFitness 28g High Protein Chocolate Peanut Butter Spread - Smooth,MyFitness,no,281,yes,7,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:04.029Z
+"Yelahanka New Town, 560064",peanut butter,22,Alpino Natural Peanut Butter Crunch (Unsweetened),Alpino,yes,398,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:04.029Z
+"Yelahanka New Town, 560064",peanut butter,23,Sundrop Peanut Butter | Crunchy | With 26% Protein |Premium Roasted Peanuts | No Preservatives,Sundrop,no,138,yes,7,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:04.029Z
+"Yelahanka New Town, 560064",peanut butter,24,Dr. Oetker Fun Foods Crunchy Peanut Butter,Dr. Oetker Fun Foods,yes,164,yes,5,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:04.029Z
+"Yelahanka New Town, 560064",peanut butter,25,Disano Chocolate Peanut Butter Creamy,Disano,no,100,yes,1,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:04.029Z
+"Yelahanka New Town, 560064",peanut butter,26,Disano Chocolate Peanut Butter Crunchy,Disano,yes,275,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:04.029Z
+"Yelahanka New Town, 560064",peanut butter,27,MyFitness Chocolate Peanut Butter Smooth Spread | High Protein,MyFitness,no,142,yes,7,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:04.029Z
+"Yelahanka New Town, 560064",peanut butter,28,MyFitness 26g High Protein Chocolate Peanut Butter Spread - Crunchy,MyFitness,yes,520,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:04.029Z
+"Yelahanka New Town, 560064",peanut butter,29,"Disano Peanut Butter - Crunchy, 26% Protein, No Trans Fat & Preservatives",Disano,no,200,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:04.029Z
+"Yelahanka New Town, 560064",greek yogurt,0,Epigamia Greek Yogurt- Natural,Epigamia,yes,225,yes,2,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:08.532Z
+"Yelahanka New Town, 560064",greek yogurt,1,Milky Mist Greek Yogurt,Milky Mist,no,45,yes,71,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:08.532Z
+"Yelahanka New Town, 560064",greek yogurt,2,Epigamia Greek Yogurt- Strawberry,Epigamia,yes,57,yes,1,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:08.532Z
+"Yelahanka New Town, 560064",greek yogurt,3,Milky Mist Greek Yogurt,Milky Mist,no,115,yes,5,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:08.532Z
+"Yelahanka New Town, 560064",greek yogurt,4,Epigamia Greek Yogurt- Alphonso Mango,Epigamia,yes,60,yes,2,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:08.532Z
+"Yelahanka New Town, 560064",greek yogurt,5,Milky Mist Greek Yogurt,Milky Mist,no,310,yes,4,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:08.532Z
+"Yelahanka New Town, 560064",greek yogurt,6,Akshayakalpa Organic Greek Yogurt - Natural,Akshayakalpa,yes,63,yes,1,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:08.532Z
+"Yelahanka New Town, 560064",greek yogurt,7,Milky Mist Fruit Yogurt Blueberry,Milky Mist,no,40,yes,25,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:08.532Z
+"Yelahanka New Town, 560064",greek yogurt,8,"Epigamia 50 G Protein Turbo Yogurt, Natural",Epigamia,yes,309,yes,1,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:08.532Z
+"Yelahanka New Town, 560064",greek yogurt,9,Epigamia Greek Yogurt- Alphonso Mango,Epigamia,no,60,yes,2,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:08.532Z
+"Yelahanka New Town, 560064",greek yogurt,10,Epigamia 17g Protein Turbo Yogurt Natural,Epigamia,yes,125,yes,2,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:08.532Z
+"Yelahanka New Town, 560064",greek yogurt,11,Milky Mist Greek Yogurt Blueberry,Milky Mist,no,57,yes,2,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:08.532Z
+"Yelahanka New Town, 560064",greek yogurt,12,Epigamia 17g Protein Turbo Yogurt Natural Combo ,Epigamia,yes,250,yes,1,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:08.532Z
+"Yelahanka New Town, 560064",greek yogurt,13,Milky Mist Skyr,Milky Mist,no,70,yes,9,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:08.532Z
+"Yelahanka New Town, 560064",greek yogurt,14,Pride Of Cows Greek Yogurt | Blueberry | Real Fruit,Pride Of Cows,yes,89,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:08.532Z
+"Yelahanka New Town, 560064",greek yogurt,15,Amul Greek Yogurt | Plain,Amul,no,35,yes,2,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:08.532Z
+"Yelahanka New Town, 560064",greek yogurt,16,Pride Of Cows Greek Yogurt | Fig & Honey | Real Fruit,Pride Of Cows,yes,89,yes,1,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:08.532Z
+"Yelahanka New Town, 560064",greek yogurt,17,Epigamia Greek Yogurt- Strawberry,Epigamia,no,57,yes,1,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:08.532Z
+"Yelahanka New Town, 560064",greek yogurt,18,Pride Of Cows Greek Yogurt | Pineapple Real Fruit,Pride Of Cows,yes,89,yes,1,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:08.532Z
+"Yelahanka New Town, 560064",greek yogurt,19,Akshayakalpa Organic Greek Yogurt - Natural,Akshayakalpa,no,63,yes,1,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:08.532Z
+"Yelahanka New Town, 560064",greek yogurt,21,Milky Mist Skyr,Milky Mist,no,330,yes,2,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:08.532Z
+"Yelahanka New Town, 560064",greek yogurt,22,Epigamia Mango Flavoured Yogurt,Epigamia,no,25,yes,7,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:08.532Z
+"Yelahanka New Town, 560064",greek yogurt,23,Epigamia Greek Yogurt- Natural,Epigamia,no,225,yes,2,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:08.532Z
+"Yelahanka New Town, 560064",greek yogurt,24,Epigamia Strawberry Flavoured Yogurt,Epigamia,no,25,yes,5,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:08.532Z
+"Yelahanka New Town, 560064",greek yogurt,25,Milky Mist Honey & Fig Yogurt,Milky Mist,no,57,yes,2,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:08.532Z
+"Yelahanka New Town, 560064",greek yogurt,26,Amul Greek Yogurt | Strawberry,Amul,no,40,yes,2,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:08.532Z
+"Yelahanka New Town, 560064",greek yogurt,27,Milky Mist Greek Yogurt Blueberry,Milky Mist,no,113,yes,1,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:08.532Z
+"Yelahanka New Town, 560064",greek yogurt,28,Epigamia 17g Protein Turbo Yogurt Natural,Epigamia,no,125,yes,2,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:08.532Z
+"Yelahanka New Town, 560064",greek yogurt,29,Epigamia No Added Sugar Strawberry Yogurt,Epigamia,no,70,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:08.532Z
+"Yelahanka New Town, 560064",energy drink,0,HELL Energy Drink | Classic | Canned Beverage,HELL Energy Drink,no,60,yes,19,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:32.220Z
+"Yelahanka New Town, 560064",energy drink,1,Red Bull Energy Drink | The Green Edition,Red Bull,yes,125,yes,11,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:32.220Z
+"Yelahanka New Town, 560064",energy drink,2,Predator Energy Drink Can | Instant Energy Boost,Predator,no,60,yes,9,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:32.220Z
+"Yelahanka New Town, 560064",energy drink,3,NON Stop Classic Energy Drink,NON STOP,yes,51,yes,2,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:32.220Z
+"Yelahanka New Town, 560064",energy drink,4,Monster High Caffeinated Drink | Ready To Drink Beverage,Monster,no,115,yes,12,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:32.220Z
+"Yelahanka New Town, 560064",energy drink,5,Red Bull Energy Drink | Ready To Drink Beverage,Red Bull,yes,125,yes,23,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:32.220Z
+"Yelahanka New Town, 560064",energy drink,6,Red Bull Assorted Pack,Red Bull,yes,1188,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:32.220Z
+"Yelahanka New Town, 560064",energy drink,7,Campa Gold Boost Energy Drink,Campa,no,30,yes,15,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:32.220Z
+"Yelahanka New Town, 560064",energy drink,8,Red Bull Energy Drink | Ready To Drink Beverage,Red Bull,yes,165,yes,9,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:32.220Z
+"Yelahanka New Town, 560064",energy drink,9,Red Bull Energy Drink | Ready To Drink Beverage,Red Bull,no,125,yes,23,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:32.220Z
+"Yelahanka New Town, 560064",energy drink,10,Red Bull Watermelon Energy Drink | Energizing & Refreshing,Red Bull,yes,125,yes,11,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:32.220Z
+"Yelahanka New Town, 560064",energy drink,11,Gatorade Blue Bolt Zero Sugar Energy Drink,Gatorade,no,20,yes,13,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:32.220Z
+"Yelahanka New Town, 560064",energy drink,12,Red Bull Assorted Pack,Red Bull,yes,660,yes,7,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:32.220Z
+"Yelahanka New Town, 560064",energy drink,13,Hell Energy Zero White Peach Energy Drink,HELL Energy Drink,no,65,yes,5,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:32.220Z
+"Yelahanka New Town, 560064",energy drink,14,RIO Boom Energy Drink Can | Refreshing Energy Drink,RIO,yes,52,yes,3,3123bc8b-6f8b-4eab-828e-5715162320e5,2026-11-26T14:31:32.220Z
+"Yelahanka New Town, 560064",energy drink,15,HELL Energy Drink Black Cherry | Instant Energy Boost,HELL Energy Drink,no,60,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:32.220Z
+"Yelahanka New Town, 560064",energy drink,16,Red Bull Energy Drink | Ready To Drink Beverage,Red Bull,yes,429,yes,6,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:32.220Z
+"Yelahanka New Town, 560064",energy drink,17,Hell Energy Drink Lemon Pink Grapefruit,HELL Energy Drink,no,65,yes,5,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:32.220Z
+"Yelahanka New Town, 560064",energy drink,18,Red Bull Energy Drink | Ready To Drink Beverage | Combo,Red Bull,yes,480,yes,5,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:32.220Z
+"Yelahanka New Town, 560064",energy drink,19,Sting Ready to Drink Beverage,Sting,no,20,yes,14,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:32.220Z
+"Yelahanka New Town, 560064",energy drink,20,Red Bull Energy Drink | Ready To Drink Beverage  1 pack (6 x 250 ml),Red Bull,yes,630,yes,9,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:32.220Z
+"Yelahanka New Town, 560064",energy drink,21,NON Stop Classic Zero Sugar Energy Drink,NON STOP,no,47,yes,9,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:32.220Z
+"Yelahanka New Town, 560064",energy drink,22,ERZL Electolyte Drink Apple 200ml,ERZL,yes,38,yes,5,07a6d7c0-aea9-434c-846e-9308e495db6a,2026-11-26T14:31:32.220Z
+"Yelahanka New Town, 560064",energy drink,23,NON Stop Classic Energy Drink,NON STOP,no,51,yes,2,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:32.220Z
+"Yelahanka New Town, 560064",energy drink,24,No Secrets Perfect Hydration Duo Electrolytes & Antioxidants Trial Bundle,No Secrets,yes,99,yes,2,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:32.220Z
+"Yelahanka New Town, 560064",energy drink,25,HELL Energy Drink Apple Flavoured Drink | Bold & Enjoyable,HELL Energy Drink,no,60,yes,7,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:32.220Z
+"Yelahanka New Town, 560064",energy drink,26,"Glucon-D Recharge Powder Sachet | No Added Sugar, Lime, Hydration & Energy Drink",Glucon D,yes,140,yes,2,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:32.220Z
+"Yelahanka New Town, 560064",energy drink,27,Gatorade Orange Zero Sugar Energy Drink | Refreshing & Convenient,Gatorade,no,20,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:32.220Z
+"Yelahanka New Town, 560064",energy drink,28,"Glucon-D Recharge Powder Sachet Orange, Hydration & Energy Drink",Glucon D,yes,140,yes,2,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:32.220Z
+"Yelahanka New Town, 560064",energy drink,29,HELL Energy Drink Watermelon | Fruity Energy Boost,HELL Energy Drink,no,60,yes,1,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:32.220Z
+"Yelahanka New Town, 560064",dark chocolate,0,Amul 55% Cocoa Dark Chocolate Bar,Amul,no,45,yes,53,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:36.026Z
+"Yelahanka New Town, 560064",dark chocolate,1,Amul 99% Cacao | Ultimate Dark Chocolate,Amul,yes,180,yes,7,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:36.026Z
+"Yelahanka New Town, 560064",dark chocolate,2,Amul Sugarfree Dark Chocolate,Amul,no,45,yes,28,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:36.026Z
+"Yelahanka New Town, 560064",dark chocolate,3,Amul Bitter 90% Intense Dark Chocolate bar,Amul,yes,180,yes,4,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:36.026Z
+"Yelahanka New Town, 560064",dark chocolate,4,Cadbury Bournville Rich Cocoa 70% Dark Chocolate Bar,Bournville,no,140,yes,17,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:36.026Z
+"Yelahanka New Town, 560064",dark chocolate,5,Amul Dark Chocolate Bar | Rich in Cocoa,Amul,yes,180,yes,10,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:36.026Z
+"Yelahanka New Town, 560064",dark chocolate,6,COTE D'OR 70% Dark Premium Belgian Chocolate Bar,COTE D'OR,yes,199,yes,2,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:36.026Z
+"Yelahanka New Town, 560064",dark chocolate,7,Cadbury Bournville Rich Cocoa 50% Dark Chocolate Bar,Bournville,no,55,yes,16,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:36.026Z
+"Yelahanka New Town, 560064",dark chocolate,8,Amul Fruit 'N' Nut Dark Chocolate | Chocolate Indulgence,Amul,yes,180,yes,17,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:36.026Z
+"Yelahanka New Town, 560064",dark chocolate,9,Amul Dark Chocolate Bar | Rich in Cocoa,Amul,no,180,yes,10,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:36.026Z
+"Yelahanka New Town, 560064",dark chocolate,10,COTE D'OR 86% Dark Premium Belgian Chocolate Bar,COTE D'OR,yes,199,yes,2,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:36.026Z
+"Yelahanka New Town, 560064",dark chocolate,11,Didier & Frank 85% Dark Chocolate Bar | Premium & Indulgent,Didier & Frank,no,125,yes,4,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:36.026Z
+"Yelahanka New Town, 560064",dark chocolate,12,Amul Dark Compound Chocolate Slab,Amul,yes,225,yes,1,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:36.026Z
+"Yelahanka New Town, 560064",dark chocolate,13,Darkins Indian Artisanal 70% Dark Blueberry Chocolate,Darkins Chocolates,no,201,yes,11,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:36.026Z
+"Yelahanka New Town, 560064",dark chocolate,15,Amul India Twilight Tryst 55% Dark Chocolate Bar,Amul,yes,180,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:36.026Z
+"Yelahanka New Town, 560064",dark chocolate,16,Amul Fruit 'N' Nut Dark Chocolate | Chocolate Indulgence,Amul,no,180,yes,17,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:36.026Z
+"Yelahanka New Town, 560064",dark chocolate,17,Galaxy Fusions Minis Dark Chocolate Pack,Galaxy,yes,166,yes,2,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:36.026Z
+"Yelahanka New Town, 560064",dark chocolate,18,Amul 99% Cacao | Ultimate Dark Chocolate,Amul,no,180,yes,7,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:36.026Z
+"Yelahanka New Town, 560064",dark chocolate,19,Galaxy Fusions Dark Chocolate Bar With 70% Cocoa,Galaxy,yes,231,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:36.026Z
+"Yelahanka New Town, 560064",dark chocolate,20,Amul Sugar Free Dark Chocolate | Guilt-Free Indulgence,Amul,no,180,yes,6,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:36.026Z
+"Yelahanka New Town, 560064",dark chocolate,21,Galaxy Fusions Dark Chocolate Bar With 70% Cocoa,Galaxy,yes,124,yes,6,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:36.026Z
+"Yelahanka New Town, 560064",dark chocolate,22,Cadbury Bournville Fruit & Nut Dark Chocolate Bar,Bournville,no,55,yes,8,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:36.026Z
+"Yelahanka New Town, 560064",dark chocolate,23,"Luvit Dark Compound Bars | Perfect for Baking, Frosting, Choco- Cake Making",Luvit,yes,276,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:36.026Z
+"Yelahanka New Town, 560064",dark chocolate,24,Cadbury Bournville Fruit & Nut 50% Dark Chocolate Bar,Bournville,no,126,yes,7,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:36.026Z
+"Yelahanka New Town, 560064",dark chocolate,25,Fabelle Cranberry Noir Dark Chocolate | 64% Intense Rich Cocoa | Luscious Cranberry,Fabelle,yes,249,yes,1,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:36.026Z
+"Yelahanka New Town, 560064",dark chocolate,26,Amul Bitter 90% Intense Dark Chocolate bar,Amul,no,180,yes,4,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:36.026Z
+"Yelahanka New Town, 560064",dark chocolate,27,Fabelle No Added Sugar Dark Chocolate | 64% Dark Intense Rich Cocoa | No Added Sugar,Fabelle,yes,249,yes,2,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:36.026Z
+"Yelahanka New Town, 560064",dark chocolate,28,Cadbury Bournville Cranberry 50% Dark Chocolate Bar,Bournville,no,126,yes,8,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:36.026Z
+"Yelahanka New Town, 560064",dark chocolate,29,Fabelle Intense Dark Dessert Inspired Chocolate Bar,Fabelle,yes,286,yes,2,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:36.026Z
+"Yelahanka New Town, 560064",muesli,0,Kellogg's Muesli Fruit Nut & Seeds,Kellogg's,no,38,yes,12,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:40.346Z
+"Yelahanka New Town, 560064",muesli,1,"Yoga Bar 23g High Protein Muesli Choco Almond & Cranberry, Added Probiotics, Fibre Rich, Omega - 3",Yoga Bar,yes,485,yes,6,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:40.346Z
+"Yelahanka New Town, 560064",muesli,2,Yoga Bar Wholegrain Breakfast Muesli - Dark Chocolate and Cranberry,Yoga Bar,no,26,yes,7,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:40.346Z
+"Yelahanka New Town, 560064",muesli,3,Yoga Bar Breakfast Cereal & Muesli Whole-Grains+Dried Fruits Nuts+Seeds,Yoga Bar,yes,296,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:40.346Z
+"Yelahanka New Town, 560064",muesli,4,Kellogg's Muesli Fruit Nut & Seeds | 12 In 1 Power Breakfast | No Maida | No Palm Oil | India's No 1 Muesli,Kellogg's,no,160,yes,7,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:40.346Z
+"Yelahanka New Town, 560064",muesli,5,"Yoga Bar Muesli Nuts and Seeds Crunch, Protein and Fibre Rich, Omega - 3, No Refined Sugar",Yoga Bar,yes,279,yes,1,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:40.346Z
+"Yelahanka New Town, 560064",muesli,6,"Yoga Bar Muesli Dark Chocolate + Cranberry, Omega - 3, Nuts & Seeds, Fibre Rich",Yoga Bar,yes,299,yes,2,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:40.346Z
+"Yelahanka New Town, 560064",muesli,7,"Kellogg's Millet Muesli with 84% Fruit, Seed & Multigrain | High in Fibre",Kellogg's,no,185,yes,6,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:40.346Z
+"Yelahanka New Town, 560064",muesli,8,Pintola 25g High Protein Muesli - Fruit - Nut - Naturally Sweetened,Pintola,yes,291,yes,1,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:40.346Z
+"Yelahanka New Town, 560064",muesli,9,"Kellogg's Choco Millet Muesli 78% Fruit, Seeds & Multigrain | Power Breakfast | No Maida | No Palm Oil",Kellogg's,no,184,yes,8,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:40.346Z
+"Yelahanka New Town, 560064",muesli,10,"Yoga Bar 23g High Protein Muesli, Fruits, Nuts & Seeds, Added Probiotics, Fibre Rich, Omega - 3",Yoga Bar,yes,319,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:40.346Z
+"Yelahanka New Town, 560064",muesli,11,Kellogg's Muesli Fruit Nut & Seeds | 12 In 1 Power Breakfast | No Maida | No Palm Oil | India's No 1 Muesli,Kellogg's,no,361,yes,2,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:40.346Z
+"Yelahanka New Town, 560064",muesli,12,"Pintola 25g High Protein Muesli Dark Chocolate & Cranberry, Trans Fat Free",Pintola,yes,285,yes,5,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:40.346Z
+"Yelahanka New Town, 560064",muesli,13,"Yoga Bar 23g High Protein Muesli Choco Almond & Cranberry, Added Probiotics, Fibre Rich, Omega - 3",Yoga Bar,no,485,yes,6,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:40.346Z
+"Yelahanka New Town, 560064",muesli,14,"Yoga Bar Muesli Fruits, Nuts & Seeds, Protein Rich, Millets, Strawberry & Raisins",Yoga Bar,yes,394,yes,5,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:40.346Z
+"Yelahanka New Town, 560064",muesli,15,"Kellogg's Millet Muesli with 84% Fruit, Seeds & Multigrain | Power Breakfast | No Maida | No Palm Oil",Kellogg's,no,345,yes,6,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:40.346Z
+"Yelahanka New Town, 560064",muesli,16,"Yoga Bar 23g High Protein Muesli Choco Almond & Cranberry, Added Probiotics, Fibre Rich, Omega - 3",Yoga Bar,yes,396,yes,4,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:40.346Z
+"Yelahanka New Town, 560064",muesli,17,"Saffola Muesli Berry Crunch with Flavour Pops | 15 in 1 Fruit and Nuts, Seeds | Millet & more",Saffola Foods,no,69,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:40.346Z
+"Yelahanka New Town, 560064",muesli,18,"Tata Soulfull Millet Muesli, 0% Added Sugar Whole Grains Fruit, Nut & Seeds Breakfast Cereal",Tata Soulfull,yes,122,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:40.346Z
+"Yelahanka New Town, 560064",muesli,19,Yoga Bar Dark Chocolate + Cranberry & Fruit + Nuts & Seeds Muesli,Yoga Bar,no,99,yes,4,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:40.346Z
+"Yelahanka New Town, 560064",muesli,20,"Tata Soulfull Millet Muesli, 0% Added Sugar 97% Whole Grains Fruit, Nut & Seeds Breakfast Cereal",Tata Soulfull,yes,341,yes,4,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:40.346Z
+"Yelahanka New Town, 560064",muesli,21,"Bagrrys Chocolate Muesli with Whey Protein, Almonds & Oats",Bagrry's,no,26,yes,1,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:40.346Z
+"Yelahanka New Town, 560064",muesli,22,Tata Soulfull-Millet Muesli 90% Fruit | Nut | Wholegrain | 8g Fibre | 9g Protein Breakfast Cereal,Tata Soulfull,yes,312,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:40.346Z
+"Yelahanka New Town, 560064",muesli,23,"Yoga Bar Muesli Dark Chocolate + Cranberry, Omega - 3, Nuts & Seeds, Fibre Rich",Yoga Bar,no,200,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:40.346Z
+"Yelahanka New Town, 560064",muesli,24,Yoga Bar Muesli No Added Sugar Multigrain Seeds Nuts and Dry Fruits High Fibre Probiotics,Yoga Bar,yes,328,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:40.346Z
+"Yelahanka New Town, 560064",muesli,25,"Yoga Bar Muesli Dark Chocolate + Cranberry, Omega - 3, Nuts & Seeds, Fibre Rich",Yoga Bar,no,299,yes,2,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:40.346Z
+"Yelahanka New Town, 560064",muesli,26,"Yoga Bar 23g High Protein Muesli Choco Almond & Cranberry, Added Probiotics, Fibre Rich, Omega - 3",Yoga Bar,yes,202,yes,2,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:40.346Z
+"Yelahanka New Town, 560064",muesli,27,"Pintola 25g High Protein Muesli Dark Chocolate & Cranberry, Trans Fat Free",Pintola,no,285,yes,5,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:40.346Z
+"Yelahanka New Town, 560064",muesli,28,Yoga Bar Wholegrain Breakfast Muesli - Dark Chocolate and Cranberry,Yoga Bar,yes,26,yes,7,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:40.346Z
+"Yelahanka New Town, 560064",muesli,29,Kwality Muesli Fruit N Nut Multigrain,Kwality,no,336,yes,4,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:40.346Z
+"Yelahanka New Town, 560064",ice cream,0,Dairy Day Triple Bar Chocolate Ice Cream Stick,Dairy Day,yes,39,yes,62,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:44.207Z
+"Yelahanka New Town, 560064",ice cream,1,Dairy Day Brownie Choco Fudge Ice cream Tub,Dairy Day,yes,188,yes,5,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:44.207Z
+"Yelahanka New Town, 560064",ice cream,2,Dairy Day Belgian Chocochip Ice Cream Tub,Dairy Day,yes,188,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:44.207Z
+"Yelahanka New Town, 560064",ice cream,3,Amul Kulfi Raj Bhog Ice Cream Stick,Amul,no,30,yes,21,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:44.207Z
+"Yelahanka New Town, 560064",ice cream,4,Dairy Day Butterscotch Ice Cream Tub,Dairy Day,yes,156,yes,4,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:44.207Z
+"Yelahanka New Town, 560064",ice cream,5,Amul Cookie Crunch Delight Ice Cream Cone,Amul,no,35,yes,28,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:44.207Z
+"Yelahanka New Town, 560064",ice cream,6,Havmor Dark Chocolate Ice Cream Cone Combo,Havmor,yes,150,yes,5,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:44.207Z
+"Yelahanka New Town, 560064",ice cream,7,Dairy Day Triple Bar Chocolate Ice Cream Stick,Dairy Day,no,39,yes,62,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:44.207Z
+"Yelahanka New Town, 560064",ice cream,8,Hangyo Pista Kesar Kulfi Ice Cream,Hangyo,yes,33,yes,13,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:44.207Z
+"Yelahanka New Town, 560064",ice cream,9,Kwality Wall's Magnum Chocolate Almond Ice Cream Stick,Kwality Wall's Magnum,no,80,yes,12,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:44.207Z
+"Yelahanka New Town, 560064",ice cream,10,Hangyo Chocolate Treat Ice cream Tub,Hangyo,yes,109,yes,8,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:44.207Z
+"Yelahanka New Town, 560064",ice cream,11,Kwality Wall's Cornetto Double Chocolate Cone,Kwality Wall's Cornetto,no,40,yes,28,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:44.207Z
+"Yelahanka New Town, 560064",ice cream,12,Havmor Dark Chocolate Ice Cream Cone Combo,Havmor,yes,94,yes,8,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:44.207Z
+"Yelahanka New Town, 560064",ice cream,13,Amul Aamras Kulfi Ice Cream Stick,Amul,no,20,yes,34,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:44.207Z
+"Yelahanka New Town, 560064",ice cream,14,Kwality Wall's Magnum Brownie Ice Cream Stick Combo,Kwality Wall's Magnum,yes,160,yes,4,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:44.207Z
+"Yelahanka New Town, 560064",ice cream,15,Kwality Wall's Magnum Chocolate Truffle Ice Cream Stick,Kwality Wall's Magnum,no,80,yes,18,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:44.207Z
+"Yelahanka New Town, 560064",ice cream,16,Kwality Wall's Kesar Bhog Ice cream Tub,Kwality Wall's,yes,225,yes,2,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:44.207Z
+"Yelahanka New Town, 560064",ice cream,17,Amul Gold Mango Duetz Ice Cream Stick,Amul,no,20,yes,44,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:44.207Z
+"Yelahanka New Town, 560064",ice cream,18,Havmor American Mud Cake Ice Cream Tub Combo,Havmor,yes,552,yes,1,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:44.207Z
+"Yelahanka New Town, 560064",ice cream,19,Dairy Day Nutty Bar Ice Cream Stick,Dairy Day,no,24,yes,24,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:44.207Z
+"Yelahanka New Town, 560064",ice cream,20,Hangyo Malai Kulfi Ice Cream,Hangyo,yes,49,yes,11,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:44.207Z
+"Yelahanka New Town, 560064",ice cream,21,Dairy Day Blackcurrant Ice Cream Cone | Fruity & Creamy,Dairy Day,no,37,yes,24,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:44.207Z
+"Yelahanka New Town, 560064",ice cream,22,Call Me Chunky Cookie Caramel Charms Ice Cream Cup,Call Me Chunky,yes,125,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:44.207Z
+"Yelahanka New Town, 560064",ice cream,23,Kwality Wall's Cornetto Choco Vanilla Cone,Kwality Wall's Cornetto,no,30,yes,13,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:44.207Z
+"Yelahanka New Town, 560064",ice cream,24,Hangyo Butterscotch Blast Ice Cream Tub,Hangyo,yes,109,yes,8,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:44.207Z
+"Yelahanka New Town, 560064",ice cream,25,Dairy Day Butterscotch Ice Cream Cone | Crunchy & Creamy,Dairy Day,no,38,yes,21,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:44.207Z
+"Yelahanka New Town, 560064",ice cream,26,OB & GOB Blueberry & Cheesecake Ice Cream Sundae,OB & GOB,yes,225,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:44.207Z
+"Yelahanka New Town, 560064",ice cream,27,Hangyo Gudbud Cup Ice Cream,Hangyo,no,39,yes,22,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:44.207Z
+"Yelahanka New Town, 560064",ice cream,28,Dairy Day Vanilla Ice Cream Tub,Dairy Day,yes,142,yes,5,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:44.207Z
+"Yelahanka New Town, 560064",ice cream,29,Hangyo Butterscotch Blast Ice Cream Tub,Hangyo,no,109,yes,8,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:44.207Z
+"Yelahanka New Town, 560064",chips,0,"Too Yumm Smoking Hot Bhoot Potato Chips, No Palm Oil Healthy Spicy Chips, 35% Less Saturated Fats",Too Yumm!,no,16,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:48.250Z
+"Yelahanka New Town, 560064",chips,1,Yellow Diamond Magic Masala Chips Combo,Yellow Diamond,yes,54,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:48.250Z
+"Yelahanka New Town, 560064",chips,2,Beyond Snack Kerala Banana Chips | Original Style,Beyond Snack,no,27,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:48.250Z
+"Yelahanka New Town, 560064",chips,3,Yellow Diamond Cream 'N' Onion Chips Combo ,Yellow Diamond,yes,72,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:48.250Z
+"Yelahanka New Town, 560064",chips,4,Lay's India's Magic Masala | Crunchy Potato Chips,Lay's,no,21,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:48.250Z
+"Yelahanka New Town, 560064",chips,5,Yellow Diamond Plain Salt ed Chips Combo,Yellow Diamond,yes,75,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:48.250Z
+"Yelahanka New Town, 560064",chips,6,Let's Try Cream & Onion Chips,Let's try,yes,36,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:48.250Z
+"Yelahanka New Town, 560064",chips,7,Lay's American Cream & Onion Flavour | Potato Chips,Lay's,no,21,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:48.250Z
+"Yelahanka New Town, 560064",chips,8,Yellow Diamond Naga Spicy Punch Chips Combo,Yellow Diamond,yes,52,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:48.250Z
+"Yelahanka New Town, 560064",chips,9,Bingo! Original Style Chilli Sprinkled | Flat Cut Spicy Potato Chips Pack for Snacks,Bingo!,no,19,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:48.250Z
+"Yelahanka New Town, 560064",chips,10,Yellow Diamond Plain Salted Chips Combo  ,Yellow Diamond,yes,100,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:48.250Z
+"Yelahanka New Town, 560064",chips,11,Lay's West Indies Hot 'n' Sweet Chilli | Potato Chips,Lay's,no,21,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:48.250Z
+"Yelahanka New Town, 560064",chips,12,Crax Pudina Potato Chips Snacks,Crax,yes,30,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:48.250Z
+"Yelahanka New Town, 560064",chips,13,Bingo! Original Style Chilli Sprinkled | Flat Cut Spicy Potato Chips Pack for Snacks,Bingo!,no,37,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:48.250Z
+"Yelahanka New Town, 560064",chips,14,Beyond Snack Kerala Banana chips - Peri Peri Combo,Beyond Snack,yes,56,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:48.250Z
+"Yelahanka New Town, 560064",chips,15,Lay's Classic Salted | Crunchy Potato Chips,Lay's,no,20,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:48.250Z
+"Yelahanka New Town, 560064",chips,16,Beyond Snack Kerala Banana Chips - Original Style Combo,Beyond Snack,yes,108,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:48.250Z
+"Yelahanka New Town, 560064",chips,17,Pringles Potato Chips | Sour Cream & Onion,Pringles,no,51,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:48.250Z
+"Yelahanka New Town, 560064",chips,18,Let's try Ragi Chips,Let's try,yes,45,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:48.250Z
+"Yelahanka New Town, 560064",chips,19,Lay's Spanish Tomato Tango Flavour | Potato Chips,Lay's,no,21,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:48.250Z
+"Yelahanka New Town, 560064",chips,20,Beyond Snack Kerala Banana Chips - Original Style Combo,Beyond Snack,yes,54,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:48.250Z
+"Yelahanka New Town, 560064",chips,21,Lay's Chile Lemon Flavour | Crunchy Potato Chips,Lay's,no,21,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:48.250Z
+"Yelahanka New Town, 560064",chips,22,Modern Kitchen Banana Chips Salted Combo,Modern Kitchen,yes,78,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:48.250Z
+"Yelahanka New Town, 560064",chips,23,Lay's Sizzling Hot | Spicy Potato Chips,Lay's,no,20,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:48.250Z
+"Yelahanka New Town, 560064",chips,24,Let's Try Flying Chilli Chips,Let's try,yes,36,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:48.250Z
+"Yelahanka New Town, 560064",chips,25,Lay's Hot Chips Style Asian Fiery Chilli Flavour Potato Chips,Lay's,no,21,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:48.250Z
+"Yelahanka New Town, 560064",chips,26,Crax Homestyle Chilli Aloo Chips | Vrat Mota Chips | Fasting Special,Crax,yes,46,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:48.250Z
+"Yelahanka New Town, 560064",chips,27,Uncle Chipps Spicy Treat | Crunchy Potato Chips,Uncle Chipps,no,20,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:48.250Z
+"Yelahanka New Town, 560064",chips,28,Beyond Snack Vibe - Long Banana Chips - Masala Mingle,Beyond Snack,yes,44,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:48.250Z
+"Yelahanka New Town, 560064",chips,29,Pringles Potato Chips | Original | Classic & Crunchy,Pringles,no,51,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:48.250Z
+"Yelahanka New Town, 560064",paneer,0,Epigamia Turbo High Protein Paneer,Epigamia,yes,149,yes,2,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:52.599Z
+"Yelahanka New Town, 560064",paneer,1,Amul Fresh Malai Paneer,Amul,no,105,no,0,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:52.599Z
+"Yelahanka New Town, 560064",paneer,2,Milky Mist Paneer,Milky Mist,no,113,yes,83,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:52.599Z
+"Yelahanka New Town, 560064",paneer,3,Milky Mist High Protein Paneer,Milky Mist,no,146,yes,18,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:52.599Z
+"Yelahanka New Town, 560064",paneer,4,Nandini Fresh Paneer (Pouch),Nandini,no,115,yes,48,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:52.599Z
+"Yelahanka New Town, 560064",paneer,5,Nandini Fresh Paneer (Pouch),Nandini,no,260,yes,11,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:52.599Z
+"Yelahanka New Town, 560064",paneer,6,Country Delight Taaza Paneer,Country Delight,yes,144,yes,5,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:52.599Z
+"Yelahanka New Town, 560064",paneer,7,Godrej Jersey 30g Protein Super Soft Paneer,Godrej Jersey,no,69,yes,14,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:52.599Z
+"Yelahanka New Town, 560064",paneer,8,Desi Farms High Protein Paneer,Desi Farms,yes,125,yes,2,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:52.599Z
+"Yelahanka New Town, 560064",paneer,9,Nandini High Protein Medium Fat Paneer,Nandini,no,109,yes,19,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:52.599Z
+"Yelahanka New Town, 560064",paneer,10,High Protein Taaza Paneer,Country Delight,yes,141,yes,4,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:52.599Z
+"Yelahanka New Town, 560064",paneer,11,Akshayakalpa Organic Malai Paneer,Akshayakalpa,no,153,yes,28,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:52.599Z
+"Yelahanka New Town, 560064",paneer,12,Pride Of Cows Paneer Pouch,Pride Of Cows,yes,179,yes,1,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:52.599Z
+"Yelahanka New Town, 560064",paneer,13,Milky Mist Paneer,Milky Mist,no,299,yes,21,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:52.599Z
+"Yelahanka New Town, 560064",paneer,14,Pride Of Cows Low Fat High Protein Paneer,Pride Of Cows,yes,219,yes,2,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:52.599Z
+"Yelahanka New Town, 560064",paneer,15,Gowardhan Fresh Paneer- Block,Gowardhan,no,90,yes,30,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:52.599Z
+"Yelahanka New Town, 560064",paneer,16,Heritage Fresh Paneer,Heritage,no,87,yes,7,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:52.599Z
+"Yelahanka New Town, 560064",paneer,17,Heritage Nourish High Protein Paneer,Heritage,no,144,yes,19,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:52.599Z
+"Yelahanka New Town, 560064",paneer,18,Desi Farms Low Fat Paneer,Desi Farms,no,94,yes,10,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:52.599Z
+"Yelahanka New Town, 560064",paneer,19,Hatsun Fresh Paneer,Hatsun,no,99,yes,9,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:52.599Z
+"Yelahanka New Town, 560064",paneer,20,Mother Dairy Fresh Paneer,Mother Dairy,no,92,yes,5,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:52.599Z
+"Yelahanka New Town, 560064",paneer,21,Desi Farms High Protein Paneer,Desi Farms,no,125,yes,2,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:52.599Z
+"Yelahanka New Town, 560064",paneer,22,Amul Frozen Malai Paneer,Amul,no,120,yes,2,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:52.599Z
+"Yelahanka New Town, 560064",paneer,23,Gowardhan Paneer Pouch,Gowardhan,no,225,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:52.599Z
+"Yelahanka New Town, 560064",paneer,24,Godrej Jersey Super Soft Paneer,Godrej Jersey,no,111,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:52.599Z
+"Yelahanka New Town, 560064",paneer,25,Alepa Farm Organic - Malai Paneer,Alepa Farm,no,89,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:52.599Z
+"Yelahanka New Town, 560064",paneer,26,Heritage Fresh Paneer,Heritage,no,270,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:52.599Z
+"Yelahanka New Town, 560064",paneer,27,Akshayakalpa Organic High Protein Paneer,Akshayakalpa,no,176,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:52.599Z
+"Yelahanka New Town, 560064",paneer,28,Alepa Farm Organic - High Protein Paneer,Alepa Farm,no,99,yes,2,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:31:52.599Z
+"Yelahanka New Town, 560064",cold coffee,0,"Nescafe Ready to Drink Cold Coffee Can, Iced Latte",Nescafe,no,48,yes,4,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:32:22.489Z
+"Yelahanka New Town, 560064",cold coffee,1,Amul Kool Cafe Milk 'N' Coffee Tin,Amul,yes,35,yes,22,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:32:22.489Z
+"Yelahanka New Town, 560064",cold coffee,2,Sleepy Owl Hazelnut Cold Coffee Can | Ready to Drink Coffee Beverage,Sleepy Owl,no,99,yes,4,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:32:22.489Z
+"Yelahanka New Town, 560064",cold coffee,3,Bru Cold Coffee Hazelnut,Bru,yes,84,yes,6,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:32:22.489Z
+"Yelahanka New Town, 560064",cold coffee,4,BRU Classic Cold Coffee Tetra Pack,Bru,no,39,yes,8,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:32:22.489Z
+"Yelahanka New Town, 560064",cold coffee,5,Bru Cold Coffee Classic,Bru,yes,84,yes,10,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:32:22.489Z
+"Yelahanka New Town, 560064",cold coffee,6,Amul Kool Cafe Milk Bottle,Amul,yes,30,yes,6,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:32:22.489Z
+"Yelahanka New Town, 560064",cold coffee,7,Amul Kool Cafe Milk 'N' Coffee Tin,Amul,no,35,yes,22,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:32:22.489Z
+"Yelahanka New Town, 560064",cold coffee,8,"Tata Coffee Grand Ready To Drink Cold Coffee, Belgian Chocolate, Flavoured Milk | Coffee Can",Tata Coffee Grand,yes,54,yes,4,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:32:22.489Z
+"Yelahanka New Town, 560064",cold coffee,9,Bru Cold Coffee Classic,Bru,no,84,yes,10,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:32:22.489Z
+"Yelahanka New Town, 560064",cold coffee,10,"Tata Cold Coffee Swiss Caramel Iced Coffee, Rich & Creamy, Flavoured Milk, Can Combo",Tata Coffee Grand,yes,108,yes,1,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:32:22.489Z
+"Yelahanka New Town, 560064",cold coffee,11,"Nescafe Ready to Drink Cold Coffee, Chilled Latte, Tetra Pack",Nescafe,no,36,yes,7,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:32:22.489Z
+"Yelahanka New Town, 560064",cold coffee,12,"Tata Cold Coffee French Vanilla Iced Coffee, Rich & Creamy, Flavoured Milk, Can Combo",Tata Coffee Grand,yes,108,yes,2,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:32:22.489Z
+"Yelahanka New Town, 560064",cold coffee,13,"Cavin's Creamy Latte Cold Coffee | Cafe Style, Ready to Drink",Cavin's,no,48,yes,8,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:32:22.489Z
+"Yelahanka New Town, 560064",cold coffee,14,"Tata Coffee Grand Ready To Drink Cold Coffee, French Vanilla, Flavoured Milk | Coffee Can",Tata Coffee Grand,yes,54,yes,5,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:32:22.489Z
+"Yelahanka New Town, 560064",cold coffee,15,Cavin's Cold Coffee|Chilled Latte | Rich & Creamy,Cavin's,no,38,yes,5,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:32:22.489Z
+"Yelahanka New Town, 560064",cold coffee,16,Bru Cold Coffee Caramel,Bru,yes,84,yes,4,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:32:22.489Z
+"Yelahanka New Town, 560064",cold coffee,17,Bru Cold Coffee Hazelnut,Bru,no,84,yes,6,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:32:22.489Z
+"Yelahanka New Town, 560064",cold coffee,18,Tata Coffee Grand Irish Cream Flavoured Cold Coffee,Tata Coffee Grand,yes,55,yes,2,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:32:22.489Z
+"Yelahanka New Town, 560064",cold coffee,19,"Nescafe Ready to Drink Cold Coffee, Intense Cafe, Tetra Pack",Nescafe,no,36,yes,5,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:32:22.489Z
+"Yelahanka New Town, 560064",cold coffee,20,"Tata Coffee Grand Ready To Drink Cold Coffee, Swiss Caramel, Rich & Creamy, Flavoured Milk | Can",Tata Coffee Grand,yes,54,yes,2,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:32:22.489Z
+"Yelahanka New Town, 560064",cold coffee,21,"Nescafe Ready to Drink Cold Coffee Can, Iced Frappe",Nescafe,no,48,yes,3,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:32:22.489Z
+"Yelahanka New Town, 560064",cold coffee,22,"Tata Cold Coffee Belgian Chocolate Iced Coffee, Rich & Creamy, Flavoured Milk, Can Combo ",Tata Coffee Grand,yes,162,yes,1,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:32:22.489Z
+"Yelahanka New Town, 560064",cold coffee,23,"Tata Coffee Grand Ready To Drink Cold Coffee, Belgian Chocolate, Flavoured Milk | Coffee Can",Tata Coffee Grand,no,54,yes,4,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:32:22.489Z
+"Yelahanka New Town, 560064",cold coffee,24,Tata Coffee Grand Vietnamese Flavoured Cold Coffee,Tata Coffee Grand,yes,55,yes,1,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:32:22.489Z
+"Yelahanka New Town, 560064",cold coffee,25,Cold Filter Coffee | Smooth & Slow Brewed,Zepto Cafe,no,81,yes,1,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:32:22.489Z
+"Yelahanka New Town, 560064",cold coffee,26,Avvatar Classic 15g Protein Cold Coffee,Avvatar,yes,99,yes,2,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:32:22.489Z
+"Yelahanka New Town, 560064",cold coffee,27,Bru Cold Coffee Caramel,Bru,no,84,yes,4,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:32:22.489Z
+"Yelahanka New Town, 560064",cold coffee,28,Avvatar Vanilla 15g protein Cold Coffee,Avvatar,yes,99,yes,2,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:32:22.489Z
+"Yelahanka New Town, 560064",cold coffee,29,"Nescafe Ready to Drink Cold Coffee Can, Choco Latte",Nescafe,no,76,yes,1,99949ff5-2335-4704-bbdf-b8f86a90c811,2026-11-26T14:32:22.489Z
