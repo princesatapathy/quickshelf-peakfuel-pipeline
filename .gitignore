@@ -5,3 +5,14 @@ out/
 *.db-journal
 *.log
 GITHUB_GUIDELINES.md
+
+# Private local agent context
+/.agent-context/*
+!/.agent-context/context.py
+!/.agent-context/README.md
+
+# Unrelated local tooling artifacts, never part of this submission
+.env
+/.codex/
+/AGENTS.md
+/CLAUDE.md
