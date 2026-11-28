@@ -72,7 +72,8 @@ function collectProtectedSpans(text: string, vocabulary: EntityVocabulary): Span
     ...matchSpans(text, TOP_N_PATTERN),
   ];
   for (const store of vocabulary.stores) {
-    for (const name of [store.name, ...store.aliases]) {
+    const aliasNames = store.aliases.map((alias) => alias.name).filter((name): name is string => name !== undefined);
+    for (const name of [store.name, ...aliasNames]) {
       if (name.length === 0) continue;
       spans.push(...matchSpans(text, new RegExp(`\\b${escapeRegExp(name)}\\b`, "gi")));
     }
@@ -147,7 +148,10 @@ function mentionedVocabEntities(claimText: string, vocabulary: EntityVocabulary)
     storeCandidates.push({ pattern: store.name, canonicalValue: store.storeId });
     storeCandidates.push({ pattern: store.storeId, canonicalValue: store.storeId });
     for (const alias of store.aliases) {
-      storeCandidates.push({ pattern: alias, canonicalValue: store.storeId });
+      storeCandidates.push({ pattern: alias.id, canonicalValue: store.storeId });
+      if (alias.name !== undefined) {
+        storeCandidates.push({ pattern: alias.name, canonicalValue: store.storeId });
+      }
     }
     cityNames.add(store.city);
   }

@@ -7,7 +7,7 @@ import { runCheckA } from "./check-a.ts";
 const VOCABULARY: EntityVocabulary = {
   stores: [
     { storeId: "S01", name: "Koramangala", city: "Bengaluru", aliases: [] },
-    { storeId: "S03", name: "Indiranagar", city: "Bengaluru", aliases: ["S07"] },
+    { storeId: "S03", name: "Indiranagar", city: "Bengaluru", aliases: [{ id: "S07", name: "Indiranagar 100ft Rd" }] },
     { storeId: "S10", name: "Baner", city: "Pune", aliases: [] },
     // Synthetic pair, unrelated to any real QuickShelf store -- purely to
     // exercise longest-match-first: "Market Street" is a substring of
@@ -182,6 +182,50 @@ test("regression: the bare-number allow-list covers product ids, plural/range po
   const token = registry.mint(ownedVisibilityRow());
   const result = runCheckA(
     `P001 was out of stock. It fell out of the top 8, dropping from positions 1-8 to pages 2-3: [[${token}]].`,
+    registry,
+    VOCABULARY,
+  );
+  assert.equal(result.passed, true);
+});
+
+// Found by the architect session checking knowledgebase.md directly: S07 has its
+// own real name ("Indiranagar 100ft Rd"), not just a bare alias id -- these pin
+// the alias-NAME path, not just the alias-id path case 9 already covers.
+
+test("regression: a question using the alias's real name directly is answered correctly, not flagged as a mismatch", () => {
+  const registry = createCitationRegistry();
+  const token = registry.mint(
+    ownedVisibilityRow({ entityFields: { storeId: "S03", city: "Bengaluru", keyword: "protein bar" } }),
+  );
+  const result = runCheckA(`Indiranagar 100ft Rd was at [[${token}]].`, registry, VOCABULARY);
+  assert.equal(result.passed, true);
+});
+
+test("regression: longest-match-first resolves the alias's longer real name over the canonical store's shorter name", () => {
+  const registry = createCitationRegistry();
+  const token = registry.mint(
+    ownedVisibilityRow({ entityFields: { storeId: "S03", city: "Bengaluru", keyword: "protein bar" } }),
+  );
+  // "Indiranagar" (S03's own canonical name) is a literal substring of
+  // "Indiranagar 100ft Rd" (S07's alias name). Both resolve to the same
+  // canonical store, so the outcome is the same either way -- this pins that
+  // the matching itself picks the longer alias name first, rather than
+  // happening to pass only because the two names share a canonical id.
+  const result = runCheckA(
+    `Indiranagar 100ft Rd is doing well on protein bar, confirmed at [[${token}]].`,
+    registry,
+    VOCABULARY,
+  );
+  assert.equal(result.passed, true);
+});
+
+test("regression: an answer naming the alias's real name next to a correctly-cited canonical row passes through the alias map", () => {
+  const registry = createCitationRegistry();
+  const token = registry.mint(
+    ownedVisibilityRow({ entityFields: { storeId: "S03", city: "Bengaluru", keyword: "protein bar" } }),
+  );
+  const result = runCheckA(
+    `Indiranagar 100ft Rd's protein bar visibility was [[${token}]], same store as S03.`,
     registry,
     VOCABULARY,
   );

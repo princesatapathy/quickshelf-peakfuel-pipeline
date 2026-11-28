@@ -10,7 +10,7 @@ import { resolveVerificationLabel } from "./verification-label.ts";
 
 const VOCABULARY: EntityVocabulary = {
   stores: [
-    { storeId: "S03", name: "Indiranagar", city: "Bengaluru", aliases: ["S07"] },
+    { storeId: "S03", name: "Indiranagar", city: "Bengaluru", aliases: [{ id: "S07", name: "Indiranagar 100ft Rd" }] },
     { storeId: "S04", name: "Whitefield", city: "Bengaluru", aliases: [] },
   ],
   keywords: [{ keyword: "protein bar" }, { keyword: "energy bar" }],
@@ -93,7 +93,7 @@ test("unmeasured-cell fixture: Check B1 catches a not_measured answer figure mat
 // hardcoded b2Passed: true and never exercised this).
 test("s07-s03-alias fixture: a comparative answer runs end-to-end through Check A, B1, and the real Check B2", () => {
   const vocabulary: EntityVocabulary = {
-    stores: [{ storeId: "S03", name: "Indiranagar", city: "Bengaluru", aliases: ["S07"] }],
+    stores: [{ storeId: "S03", name: "Indiranagar", city: "Bengaluru", aliases: [{ id: "S07", name: "Indiranagar 100ft Rd" }] }],
     keywords: [{ keyword: "protein bar" }],
   };
   const registry = createCitationRegistry();

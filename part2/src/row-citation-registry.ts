@@ -35,8 +35,13 @@ export interface CitedRow {
   entityFields: EntityFields;
 }
 
+export interface StoreAlias {
+  id: string;
+  name?: string;
+}
+
 export interface EntityVocabulary {
-  stores: { storeId: string; name: string; city: string; aliases: string[] }[];
+  stores: { storeId: string; name: string; city: string; aliases: StoreAlias[] }[];
   keywords: { keyword: string }[];
 }
 
@@ -57,9 +62,12 @@ export function setsEqual(a: Set<string>, b: Set<string>): boolean {
 // canonical store id. Falls back to the input unchanged if nothing matches -- an
 // unrecognized id is neither corrected nor silently dropped.
 export function canonicalizeStoreId(id: string, vocabulary: EntityVocabulary): string {
+  const lowerId = id.toLowerCase();
   const match = vocabulary.stores.find(
     (store) =>
-      store.storeId === id || store.aliases.includes(id) || store.name.toLowerCase() === id.toLowerCase(),
+      store.storeId === id ||
+      store.name.toLowerCase() === lowerId ||
+      store.aliases.some((alias) => alias.id === id || alias.name?.toLowerCase() === lowerId),
   );
   return match ? match.storeId : id;
 }

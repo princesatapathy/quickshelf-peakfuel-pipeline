@@ -6,7 +6,7 @@ import { runCheckB1, runCheckB2 } from "./check-b.ts";
 
 const VOCABULARY: EntityVocabulary = {
   stores: [
-    { storeId: "S03", name: "Indiranagar", city: "Bengaluru", aliases: ["S07"] },
+    { storeId: "S03", name: "Indiranagar", city: "Bengaluru", aliases: [{ id: "S07", name: "Indiranagar 100ft Rd" }] },
     { storeId: "S10", name: "Baner", city: "Pune", aliases: [] },
   ],
   keywords: [{ keyword: "matcha powder" }],
