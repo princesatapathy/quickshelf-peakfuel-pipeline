@@ -1,50 +1,51 @@
 # Handover — Part 2 piece 4 (the page), worktree `part2-page-a268bb`
 
-Written because usage/context is tight. Read this before re-reading the whole session.
+## Current state (updated — the stub-data phase is over)
 
-## Where things stand right now
+The real shared metric module (`visibility-metrics.ts` + `report-data.ts` + `reference-data.ts`)
+landed via a merge from `origin/part2-crawler` mid-session and has been fully wired in.
+`metrics-stub.ts` is deleted. The page now shows real numbers end to end: real headline,
+real 7-day visibility trend, real ground-lost ranking with real causes (competitor push /
+stockout / unknown), real sustained-competitor-dominance alerts, real persistent-stockout
+alerts. Verified live against the real `captures.db` — see `part2/SS/final-page-top.jpg` and
+`part2/SS/final-page-bottom.jpg`.
 
-- **Scope was cut back deliberately.** This worktree used to have 5 extra pure-function
-  modules (`stock-alerts.ts`, `competitor-onset.ts`, `ground-lost.ts`, `drop-attribution.ts`,
-  `headline.ts`) computing stockout/competitor/ground-lost/headline logic. The orchestrator
-  ruled that the parallel session's shared metric module (`visibility-metrics.ts`, in the main
-  checkout, status "proposed, nothing built yet" as of this writing) owns all of that — so
-  those 5 modules were **deleted** to avoid computing the same thing twice. Don't rebuild them
-  here unless the orchestrator says the other session's module isn't happening.
-- **What's left in this worktree is pure rendering + real Tier B reads for display-day/coverage
-  only.** `page-view-model.ts` reads real `displayDay` and `coverage` from `getAllPageOutcomes()`
-  (page 1 only, S07/S03 canonicalized); everything else (visibility trend, owned/rented split,
-  ground-lost deltas) comes from `metrics-stub.ts`, clearly marked with a `*`/purple style at
-  render time so it's never mistaken for real data. The "competitor activity / stockouts /
-  headline" section is a one-line "pending the shared metric module" placeholder, not
-  duplicated logic.
-- **89/89 tests green** (confidence-meter, tier-b-store, anomaly checks, crawler/storage
-  pieces — all pre-existing, untouched). Committed as `64339d1` and before.
-- **The page runs and renders correctly right now.** `CAPTURES_DB_PATH="D:/Work/Assignment/part2/captures.db" PAGE_PORT=8787 pnpm run page` (from `part2/`), then open `http://127.0.0.1:8787/`.
-  Don't leave the server running after checking it — it holds a read handle on the live
-  `captures.db` the other session may be writing to. Find and kill it: `netstat -ano | grep 8787`
-  then `taskkill //F //PID <pid>`.
+Design: a full single-page site layout (header, status-style headline, stat cards with real
+sparklines, a coverage meter, three content sections), built first in Figma via the
+`design-tool`'s bridge plugin (`part2/SS/figma-layout-v3.png` is the reference), then matched
+in `render-page.ts`'s hand-written CSS. Written in plain English throughout (no "organic"/
+"sponsored" jargon) per an explicit request to write for a non-technical reader.
 
-## Concrete next step
+**Run it:** `CAPTURES_DB_PATH="D:/Work/Assignment/part2/captures.db" pnpm run page` (from
+`part2/`), then open `http://127.0.0.1:8787/`. Takes ~10-20s to respond (see below) — that's
+normal, not a hang. Stop the server when done (`netstat -ano | grep 8787` then
+`taskkill //F //PID <pid>`) since it holds a read handle on the live `captures.db`.
 
-1. Check the main checkout's `Chatlog.md` ("Piece 4 — the page" section) for whether
-   `visibility-metrics.ts` has actually been built yet (it wasn't, last checked).
-2. If it has landed: replace `metrics-stub.ts`'s functions in `page-view-model.ts` with real
-   calls into `visibility-metrics.ts` + its `report-data.ts` wiring. `render-page.ts` shouldn't
-   need to change shape-wise if the stub's field names were aligned correctly
-   (`organicShare`/`sponsoredShare` already match their proposed `VisibilityTrendPoint`).
-3. If it hasn't landed: nothing to do here yet except wait, or ping the orchestrator.
+142/142 tests green.
+
+## Known, disclosed, not acted on
+
+- `buildDailyVisibilityReport` (in `report-data.ts`, not this worktree's file) re-queries Tier B
+  from scratch for every (store, keyword, day) combination it touches, with nested loops —
+  fine at this mock's scale (12 stores × 12 keywords × 14 days), would need memoizing per-day
+  reads to stay fast at the README's "40 stores × 150 keywords × 4×/day" scale. Worth a line in
+  the README, not an urgent fix.
+- The competitor/stock/ground-lost sections are driven entirely by the real shared module now —
+  no more interim logic in this worktree to keep in sync with it.
+
+## If resumed cold
+
+1. Confirm `captures.db` still has the `stores`/`keywords` reference tables populated (`SELECT
+   COUNT(*) FROM stores` / `keywords` — should be 12 each) — if empty, the report will come back
+   with no data, not an error; that's `report-data.ts`'s/the crawler's backfill script's concern,
+   not this file's.
+2. Run `pnpm test` in `part2/` — should be 142/142.
+3. Run the page (command above) and eyeball it before assuming it's still correct — this is a
+   once-a-morning read against live data, not something with its own regression tests.
 
 ## Open/unfinished
 
-- **Figma design-tool** (`D:\Personal\design-tool`, read its own `CLAUDE.md` first): the bridge
-  server is running (confirmed live), but Figma desktop with the "design-tool bridge" plugin
-  open is not connected — that one step needs the user, not something this session can do.
-  Not blocking the rendering work.
-- **Deadline is tonight (2026-11-28) or 2026-11-30 11:59PM at the latest** — confirm with the
-  user/orchestrator which, if that's still unresolved.
 - Piece 5 (ask-box) is entirely separate sessions' work, not touched here.
-- The `README.md` at the repo root (not yet written, as far as this worktree knows) will need:
-  how to run the page (`CAPTURES_DB_PATH` + `pnpm run page`), and the "what I'd change at
-  40 stores × 150 keywords × 4×/day" answer for piece 4 specifically — worth writing once the
-  real metric module is wired in, not before (numbers will change).
+- The repo-root `README.md` (how to run, main choices, what's left out, the 40-stores-scale
+  answer, where the builder disagreed with the AI) hasn't been written yet, as far as this
+  worktree knows — needs the page's run command and the performance note above once written.
