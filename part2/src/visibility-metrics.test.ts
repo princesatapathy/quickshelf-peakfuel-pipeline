@@ -331,9 +331,9 @@ test("two flips in the series emit two events in day order", () => {
 // detectSustainedSponsoredDominance
 test("3 consecutive days of dominance (threshold 3, minShareOfSlots 0.8) -> flagged", () => {
   const observations = [
-    { day: "2026-11-01", dominantBrand: "Brawn", totalSponsoredSlots: 2, dominantBrandSlots: 2 },
-    { day: "2026-11-02", dominantBrand: "Brawn", totalSponsoredSlots: 2, dominantBrandSlots: 2 },
-    { day: "2026-11-03", dominantBrand: "Brawn", totalSponsoredSlots: 2, dominantBrandSlots: 2 },
+    { day: "2026-11-01", measured: true, dominantBrand: "Brawn", totalSponsoredSlots: 2, dominantBrandSlots: 2 },
+    { day: "2026-11-02", measured: true, dominantBrand: "Brawn", totalSponsoredSlots: 2, dominantBrandSlots: 2 },
+    { day: "2026-11-03", measured: true, dominantBrand: "Brawn", totalSponsoredSlots: 2, dominantBrandSlots: 2 },
   ];
   const result = detectSustainedSponsoredDominance(observations, 3, 0.8);
   assert.equal(result.currentlyFlagged, true);
@@ -343,9 +343,9 @@ test("3 consecutive days of dominance (threshold 3, minShareOfSlots 0.8) -> flag
 
 test("2 dominant days then a day below the share threshold -> not flagged, streak resets to 0", () => {
   const observations = [
-    { day: "2026-11-01", dominantBrand: "Brawn", totalSponsoredSlots: 2, dominantBrandSlots: 2 },
-    { day: "2026-11-02", dominantBrand: "Brawn", totalSponsoredSlots: 2, dominantBrandSlots: 2 },
-    { day: "2026-11-03", dominantBrand: "Brawn", totalSponsoredSlots: 2, dominantBrandSlots: 1 },
+    { day: "2026-11-01", measured: true, dominantBrand: "Brawn", totalSponsoredSlots: 2, dominantBrandSlots: 2 },
+    { day: "2026-11-02", measured: true, dominantBrand: "Brawn", totalSponsoredSlots: 2, dominantBrandSlots: 2 },
+    { day: "2026-11-03", measured: true, dominantBrand: "Brawn", totalSponsoredSlots: 2, dominantBrandSlots: 1 },
   ];
   const result = detectSustainedSponsoredDominance(observations, 3, 0.8);
   assert.equal(result.currentlyFlagged, false);
@@ -354,10 +354,10 @@ test("2 dominant days then a day below the share threshold -> not flagged, strea
 
 test("an unmeasured day inside a streak doesn't break it but doesn't extend it either", () => {
   const observations = [
-    { day: "2026-11-01", dominantBrand: "Brawn", totalSponsoredSlots: 2, dominantBrandSlots: 2 },
-    { day: "2026-11-02", dominantBrand: null, totalSponsoredSlots: 0, dominantBrandSlots: 0 },
-    { day: "2026-11-03", dominantBrand: "Brawn", totalSponsoredSlots: 2, dominantBrandSlots: 2 },
-    { day: "2026-11-04", dominantBrand: "Brawn", totalSponsoredSlots: 2, dominantBrandSlots: 2 },
+    { day: "2026-11-01", measured: true, dominantBrand: "Brawn", totalSponsoredSlots: 2, dominantBrandSlots: 2 },
+    { day: "2026-11-02", measured: false, dominantBrand: null, totalSponsoredSlots: 0, dominantBrandSlots: 0 },
+    { day: "2026-11-03", measured: true, dominantBrand: "Brawn", totalSponsoredSlots: 2, dominantBrandSlots: 2 },
+    { day: "2026-11-04", measured: true, dominantBrand: "Brawn", totalSponsoredSlots: 2, dominantBrandSlots: 2 },
   ];
   const result = detectSustainedSponsoredDominance(observations, 3, 0.8);
   assert.equal(result.currentlyFlagged, true);
@@ -366,8 +366,8 @@ test("an unmeasured day inside a streak doesn't break it but doesn't extend it e
 
 test("fewer than the threshold of dominant days at the end -> not flagged", () => {
   const observations = [
-    { day: "2026-11-01", dominantBrand: "Brawn", totalSponsoredSlots: 2, dominantBrandSlots: 2 },
-    { day: "2026-11-02", dominantBrand: "Brawn", totalSponsoredSlots: 2, dominantBrandSlots: 2 },
+    { day: "2026-11-01", measured: true, dominantBrand: "Brawn", totalSponsoredSlots: 2, dominantBrandSlots: 2 },
+    { day: "2026-11-02", measured: true, dominantBrand: "Brawn", totalSponsoredSlots: 2, dominantBrandSlots: 2 },
   ];
   const result = detectSustainedSponsoredDominance(observations, 3, 0.8);
   assert.equal(result.currentlyFlagged, false);
@@ -375,8 +375,20 @@ test("fewer than the threshold of dominant days at the end -> not flagged", () =
 
 test("an entirely-unmeasured series -> not flagged, streak 0", () => {
   const observations = [
-    { day: "2026-11-01", dominantBrand: null, totalSponsoredSlots: 0, dominantBrandSlots: 0 },
-    { day: "2026-11-02", dominantBrand: null, totalSponsoredSlots: 0, dominantBrandSlots: 0 },
+    { day: "2026-11-01", measured: false, dominantBrand: null, totalSponsoredSlots: 0, dominantBrandSlots: 0 },
+    { day: "2026-11-02", measured: false, dominantBrand: null, totalSponsoredSlots: 0, dominantBrandSlots: 0 },
+  ];
+  const result = detectSustainedSponsoredDominance(observations, 3, 0.8);
+  assert.equal(result.currentlyFlagged, false);
+  assert.equal(result.consecutiveDominantDays, 0);
+});
+
+test("a genuinely measured day with zero sponsored activity breaks the streak, unlike an unmeasured day", () => {
+  const observations = [
+    { day: "2026-11-01", measured: true, dominantBrand: "Brawn", totalSponsoredSlots: 2, dominantBrandSlots: 2 },
+    { day: "2026-11-02", measured: true, dominantBrand: null, totalSponsoredSlots: 0, dominantBrandSlots: 0 },
+    { day: "2026-11-03", measured: true, dominantBrand: "Brawn", totalSponsoredSlots: 2, dominantBrandSlots: 2 },
+    { day: "2026-11-04", measured: true, dominantBrand: "Brawn", totalSponsoredSlots: 2, dominantBrandSlots: 2 },
   ];
   const result = detectSustainedSponsoredDominance(observations, 3, 0.8);
   assert.equal(result.currentlyFlagged, false);
@@ -386,9 +398,9 @@ test("an entirely-unmeasured series -> not flagged, streak 0", () => {
 // detectSponsoredDominanceOnsets
 test("streak crosses threshold on day N -> one onset event dated N", () => {
   const observations = [
-    { day: "2026-11-01", dominantBrand: "Brawn", totalSponsoredSlots: 2, dominantBrandSlots: 2 },
-    { day: "2026-11-02", dominantBrand: "Brawn", totalSponsoredSlots: 2, dominantBrandSlots: 2 },
-    { day: "2026-11-03", dominantBrand: "Brawn", totalSponsoredSlots: 2, dominantBrandSlots: 2 },
+    { day: "2026-11-01", measured: true, dominantBrand: "Brawn", totalSponsoredSlots: 2, dominantBrandSlots: 2 },
+    { day: "2026-11-02", measured: true, dominantBrand: "Brawn", totalSponsoredSlots: 2, dominantBrandSlots: 2 },
+    { day: "2026-11-03", measured: true, dominantBrand: "Brawn", totalSponsoredSlots: 2, dominantBrandSlots: 2 },
   ];
   const onsets = detectSponsoredDominanceOnsets(observations, 3, 0.8);
   assert.deepEqual(onsets, [{ day: "2026-11-03", brand: "Brawn" }]);
@@ -396,10 +408,10 @@ test("streak crosses threshold on day N -> one onset event dated N", () => {
 
 test("streak continuing past the threshold day emits no additional onset events", () => {
   const observations = [
-    { day: "2026-11-01", dominantBrand: "Brawn", totalSponsoredSlots: 2, dominantBrandSlots: 2 },
-    { day: "2026-11-02", dominantBrand: "Brawn", totalSponsoredSlots: 2, dominantBrandSlots: 2 },
-    { day: "2026-11-03", dominantBrand: "Brawn", totalSponsoredSlots: 2, dominantBrandSlots: 2 },
-    { day: "2026-11-04", dominantBrand: "Brawn", totalSponsoredSlots: 2, dominantBrandSlots: 2 },
+    { day: "2026-11-01", measured: true, dominantBrand: "Brawn", totalSponsoredSlots: 2, dominantBrandSlots: 2 },
+    { day: "2026-11-02", measured: true, dominantBrand: "Brawn", totalSponsoredSlots: 2, dominantBrandSlots: 2 },
+    { day: "2026-11-03", measured: true, dominantBrand: "Brawn", totalSponsoredSlots: 2, dominantBrandSlots: 2 },
+    { day: "2026-11-04", measured: true, dominantBrand: "Brawn", totalSponsoredSlots: 2, dominantBrandSlots: 2 },
   ];
   const onsets = detectSponsoredDominanceOnsets(observations, 3, 0.8);
   assert.deepEqual(onsets, [{ day: "2026-11-03", brand: "Brawn" }]);
@@ -407,12 +419,12 @@ test("streak continuing past the threshold day emits no additional onset events"
 
 test("a second, different brand's streak starting later emits a second onset event", () => {
   const observations = [
-    { day: "2026-11-01", dominantBrand: "Brawn", totalSponsoredSlots: 2, dominantBrandSlots: 2 },
-    { day: "2026-11-02", dominantBrand: "Brawn", totalSponsoredSlots: 2, dominantBrandSlots: 2 },
-    { day: "2026-11-03", dominantBrand: "Brawn", totalSponsoredSlots: 2, dominantBrandSlots: 2 },
-    { day: "2026-11-04", dominantBrand: "Grainly", totalSponsoredSlots: 2, dominantBrandSlots: 2 },
-    { day: "2026-11-05", dominantBrand: "Grainly", totalSponsoredSlots: 2, dominantBrandSlots: 2 },
-    { day: "2026-11-06", dominantBrand: "Grainly", totalSponsoredSlots: 2, dominantBrandSlots: 2 },
+    { day: "2026-11-01", measured: true, dominantBrand: "Brawn", totalSponsoredSlots: 2, dominantBrandSlots: 2 },
+    { day: "2026-11-02", measured: true, dominantBrand: "Brawn", totalSponsoredSlots: 2, dominantBrandSlots: 2 },
+    { day: "2026-11-03", measured: true, dominantBrand: "Brawn", totalSponsoredSlots: 2, dominantBrandSlots: 2 },
+    { day: "2026-11-04", measured: true, dominantBrand: "Grainly", totalSponsoredSlots: 2, dominantBrandSlots: 2 },
+    { day: "2026-11-05", measured: true, dominantBrand: "Grainly", totalSponsoredSlots: 2, dominantBrandSlots: 2 },
+    { day: "2026-11-06", measured: true, dominantBrand: "Grainly", totalSponsoredSlots: 2, dominantBrandSlots: 2 },
   ];
   const onsets = detectSponsoredDominanceOnsets(observations, 3, 0.8);
   assert.deepEqual(onsets, [

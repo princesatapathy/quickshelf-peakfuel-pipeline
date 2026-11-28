@@ -8,6 +8,7 @@ export type MetricKey = {
   storeId?: string;
   city?: string;
   keyword?: string;
+  productId?: string;
   day?: string;
   dayRange?: { from: string; to: string };
   channel?: "organic" | "sponsored";
@@ -25,6 +26,7 @@ export interface EntityFields {
   storeId?: string;
   city?: string;
   keyword?: string;
+  productId?: string;
 }
 
 export interface CitedRow {

@@ -389,6 +389,38 @@ computeHeadline(input: HeadlineInput): string
   // one tested pure function producing the single "one clear message" BACKGROUND.md asks for.
 ```
 
+## Session wrap-up: all 6 tools built, 4 blocking bugs fixed via a second advisor pass, stopping per the user's "write and log things and stop" instruction
+
+All 6 tools (`describeDataset`, `getVisibilityTrend`, `getGroundLostBreakdown`, `getStockEvents`, `getAnomalyEvents`, `getFilteredRows`) built from scratch, 218/218 tests green. 4 real bugs found before reporting:
+1. **`getVisibilityTrend`'s city-scoped branch had no keyword filter** — `getRollup`/`pointsForDay` ignored it entirely, so a "Bengaluru, protein bar" call silently returned Bengaluru's all-keyword share. Fixed by adding an optional `keyword` param to both.
+2. **3 of the 6 weren't real tools** (`mintStockEvents`/`mintAnomalyEvents`/`getGroundLostBreakdownFromDrops` needed a caller to pre-compute their inputs, breaking "compute in tools, never in the model"). Rebuilt as self-contained DB-backed functions: new `report-data.ts` method `getTrackedBrandProducts()` discovers which products a store carries without the caller needing to know a product id; `getAnomalyEvents` mints the dominant brand as its own citable field (`metric: "dominant_brand"`) since `EntityFields` has no brand slot; `getGroundLostBreakdown` calls `getAnomalyEvents` internally on the same registry to build its `relatedEventRowId` cross-reference, mapping a city-level onset to every store in that city.
+3. **`getFilteredRows` ignored store aliasing and dedup** — a `store: "S07"` filter returned S07's literal duplicate rows labeled S07 instead of resolving to S03; a no-store call listed Indiranagar twice. Fixed via `resolveStore()` on an explicit filter, restricted to physical (deduped) stores otherwise.
+4. **`getAnomalyEvents`' stockout events initially surfaced every single-day OOS flicker** across every tracked-brand product, not just real sustained stockouts — found by running the eval-fixtures acceptance check advisor specifically asked for, not assumed clean. Fixed: a transition only mints a stockout anomaly if it starts a run sustained for the same 3-day threshold `detectSustainedStockout` uses.
+
+Acceptance check against all 4 real `scripted_scenario` eval fixtures, run read-only (no LLM): `brawn-push` and `matcha-pune-empty` pass cleanly; `p001-stockout` passes after fix #4 removed the noise (exactly 2 events, S04/S05, both 2026-11-11); `bad-day-page-gt1` surfaced a possible stale assumption in the fixture itself (flagged, not fixed — see `SS/piece5-tools-live-proof.txt`).
+
+Also fixed, synced in from the main `part2-crawler` checkout: 4 real bugs a Codex review found on PR #1 (`promote-capture.ts`'s sibling-revalidation gap, `computeHeadline`'s unfiltered ground-lost input, the dominance detectors' measured/unmeasured conflation, `tsconfig.json`'s missing flag) — full detail in the main checkout's `Chatlog.md`, not duplicated here.
+
+**Disclosed, not built:** period-summary confidence/mixed (via `summarizeCellConfidence`) from the frozen contract. **Flagged, not resolved:** `detectSponsoredDominanceOnsets` dates an onset on the day the streak crosses threshold, not the day the push actually started — differs by 2 real days on this data; propose an additive streak-start-day field.
+
+**Stopping here per the user's direct instruction.** Full handover in `part2/handover.md` (main checkout) — the two branches (`part2-crawler` and this one) now diverge and need reconciling by whoever merges them; the files copied in here (not git-merged, since PR #2 is still open) are listed there.
+
+## Resumed: ask-box answer cache — new requirement, described before building per standing rule
+
+**Problem:** the same question asked twice shouldn't re-invoke Gemini/Groq — same question against unchanged Tier B data produces the same cited rows and the same answer, so the second call is pure waste. User's own framing: simple exact-match-on-question-text cache, keyed per crawl-run/day so it naturally invalidates when new data lands.
+
+**Design:** a new table `ask_box_answer_cache(question_text, data_version, answer_json, cached_at)`, primary key `(question_text, data_version)` — deliberately exact-match on both, no fuzzy matching, no normalization beyond what the caller already does. `data_version = COUNT(*) FROM tier_b_pages`, computed fresh on every lookup. This is cheap (one `COUNT(*)`) and correct for this specific invalidation need: `tier_b_store.ts`'s `promotePage()` uses `INSERT OR IGNORE`, which never updates an existing row in place — it only ever adds a new row once a page's decision is final (including under the deferred-promotion fix from this session, where a page simply has no row at all until every sibling's been attempted). So the row count only changes when genuinely new data lands in Tier B, never on a no-op rerun of `promote-capture.ts` — exactly "keyed per crawl-run," without needing a separate run-id or timestamp column to track it. A question cached against an old `data_version` is simply never looked up again once the version changes — no active invalidation/eviction logic needed, stale entries just sit unread (acceptable for this table's expected size: one row per distinct question ever asked, never more than a few hundred for a take-home).
+
+**Test list (6 cases), building directly per the user's explicit go-ahead to use my own judgment on self-contained new modules, not waiting for a separate approval round:**
+1. `get()` on an empty cache returns `null` (a clean miss, not an error).
+2. `set()` then `get()` with the exact same `(questionText, dataVersion)` returns the cached answer.
+3. `set()` then `get()` with the same `questionText` but a different `dataVersion` returns `null` — the stale-version miss this whole design exists for.
+4. A different `questionText` (even a close variant) with the same `dataVersion` returns `null` — exact-match only, never fuzzy.
+5. `computeDataVersion()` changes after a new `tier_b_pages` row is inserted, and stays identical across repeated calls with no new data — the actual invalidation signal, verified directly rather than assumed.
+6. `set()` called twice for the same key is idempotent — the second call overwrites cleanly, no duplicate-row error from the primary key.
+
+**Built and verified.** `ask-box-cache.ts`, 6/6 tests green (224/224 total). One implementation fix made while writing it: `computeDataVersion()`'s `COUNT(*) FROM tier_b_pages` query is prepared lazily (inside the method call, not eagerly at `openAskBoxCache()` open time) — eager preparation failed immediately on a fresh/test database where `tier_b_pages` doesn't exist yet, even for tests that never call `computeDataVersion()` at all, since `tier_b_pages` belongs to `tier-b-store.ts`'s own schema, not this module's. Verified live against the real `captures.db`: current `data_version` is `"5602"` (the real promoted+rejected row count); a cache set/get round-trip under that version hits correctly, and a lookup under any other version string misses, as designed.
+
 ## Full test lists proposed (sent for approval, nothing written yet)
 
 `dedupeStoresByLocation` (3 cases): two stores sharing identical `(lat,lng)` map to the same canonical id (first-seen wins); a store with unique coordinates maps to itself; three-plus stores sharing coordinates all map to the same single canonical id.
@@ -436,3 +468,44 @@ All 12 `visibility-metrics.ts` functions built exactly as proposed (dedupeStores
 **S03/S07 divergence:** checked all 476 real cells where either has a Tier B outcome — 0 divergences in this dataset. Not a guarantee going forward: the two are fetched as independent HTTP requests under the mock's unseeded chaos (`CHAOS = random.Random()`, no shared seed), so one could in principle fail while the other succeeds; it just didn't happen here, plausibly because retries absorb most transient chaos and neither store is in the deterministic bad-day list. Proposing a deterministic tie-break regardless — when the two disagree, prefer S03's row (the real id; S07 is the alias) — as a `report-data.ts` decision, since `dedupeStoresByLocation` only resolves which id is canonical, not which data wins when two rows conflict.
 
 **composition-anomaly double-count, found in my OWN prior measurement, not in wired code (nothing's wired yet):** the 262/1499 (17.5%) figure reported earlier counted both S03 and S07 as if 7 distinct Bengaluru stores, double-counting Indiranagar. Corrected: 248/1499 (16.5%), 244/248 (98.4%) still outside the push window — same conclusion (noise-dominated), the double-count only inflated the original number by ~5% relative. Doesn't change the recommendation (don't wire `composition-anomaly.ts` as-is; use `detectSustainedSponsoredDominance` instead) — but if it's ever wired anyway, flagging that its city-level aggregation would need the same dedup as everything else.
+
+# Piece 5 real tool implementations (new assignment, after shared-metric-module track 1 was confirmed stable)
+
+## Correction before anything else: the 6 tools are not "synthetic-fixture-backed stubs needing their fixtures swapped out" — they don't exist as code at all yet
+Checked directly, not assumed: `grep -rl "describeDataset\|getVisibilityTrend\|getGroundLostBreakdown\|getFilteredRows" . --include=*.ts` in this worktree returns nothing. Only `check-a.ts`/`check-b.ts` (post-answer verification), `row-citation-registry.ts` (the minting substrate), `verification-label.ts`, and `eval-fixtures.ts` (question/ground-truth pairs, no tool calls) exist. The 6 tools were frozen as a **contract** (names, per-field minting rules, the `getVisibilityTrend` two-branch/period-summary design — all in this file's earlier entries) and everything AROUND them was built against that contract, but the tool functions themselves were never written. This is a build-from-scratch task, not a fixture swap — correcting the orchestrator's framing before starting, not silently building around the mismatch.
+
+## Design, before any test code — test lists proposed below, approval requested
+
+All 6 tools call `report-data.ts`/`visibility-metrics.ts` (already built, 142/142 tests, advisor-reviewed) for every number, and mint every citable scalar into the existing `row-citation-registry.ts` as a `CitedRow`, per the per-field-minting rule already decided in this file: one `rowId` per scalar figure, never one per multi-field row object.
+
+**`describeDataset(): EntityVocabulary`** — reads `reference-data.ts`'s stores/keywords, runs stores through `dedupeStoresByLocation` (already built), returns one entry per physical store with `aliases: string[]` holding any non-canonical ids that resolved to it (e.g. S03's entry carries `aliases: ["S07"]`). This is the single source both `check-a.ts` and `check-b.ts` already read their entity vocabulary from — no new alias table.
+
+**`getVisibilityTrend(params, trackedBrand, registry)`** — two branches, both already specified in this file:
+- `store` given: `resolveStore()` to canonical, then a direct per-day `getCellVisibility()` read, no aggregation. Mints `owned_visibility`/`rented_visibility` per day (kind `not_measured` when null).
+- no `store` (city/dataset scope): `getRollup()` per day (already deduped/weighted inside `report-data.ts`) — never a raw per-store array. Mints `owned_visibility`/`rented_visibility`/`measured_weight_fraction` per day, plus a period-summary block: first-to-last delta (its own citable field), `contributingStores`/`notMeasuredStores` lists, and confidence via `summarizeCellConfidence` (min + mixed, already built in `confidence-meter.ts`) — never invents a second confidence mechanism.
+
+**`getGroundLostBreakdown(params, trackedBrand, registry)`** — reads `buildDailyVisibilityReport`'s `ownedDrops`/`rentedDrops`, mints `drop_magnitude` (number) + `drop_cause` (categorical) per drop. A drop whose cause is `competitor_push` or `stockout` carries `relatedEventRowId` pointing at the matching `getAnomalyEvents` row that justified it (cross-reference, not a value needing its own citation check, per this file's earlier note). A drop with cause `unknown` carries no `relatedEventRowId`.
+
+**`getStockEvents(params, registry)`** — reads `report-data.ts`'s `getStockEvents()`, mints `stock_transition` (categorical) per event.
+
+**`getAnomalyEvents(params, registry)`** — combines `getDominanceOnsets()` (`type: "sponsored_push"`) and `getStockEvents()`'s `in_stock_to_out` transitions specifically (`type: "stockout"`) into one day-ordered event list, mints `anomaly_type` (categorical) per event.
+
+**`getFilteredRows(params, registry)`** — the bounded escape hatch. Requires at least one of `store`/`keyword`/`day` to narrow the query (refuses/returns empty on a fully unbounded call — this is the one tool with no natural ceiling otherwise). Mints `price`/`in_stock`/`sponsored` as three separate `CitedRow`s per matching Tier B item, capped at a fixed row limit (proposing 100, open to the user's number).
+
+## Test lists proposed, none written yet
+
+**`describeDataset`** (3 cases): dedupes S07/S03 into one entry with `aliases: ["S07"]`; returns every real keyword; store order is deterministic (matches `reference-data.ts`'s `ORDER BY store_id`).
+
+**`getVisibilityTrend`, store-given branch** (3 cases): per-day owned/rented `CitedRow` pair for a single resolved store; a day with no promoted page-1 data mints `not_measured`; multiple days return pairs in day order.
+
+**`getVisibilityTrend`, city/dataset branch + period summary** (4 cases): city scope returns ONE deduped figure per day, never a raw per-store array (direct regression guard for the double-count risk already flagged in this file); period-summary's first-to-last delta is correct; `contributingStores`/`notMeasuredStores` correctly split; every contributor `null` for a day → that day's aggregate is `null` (`not_measured`), never `0`.
+
+**`getGroundLostBreakdown`** (3 cases): mints `drop_magnitude`+`drop_cause` pair per drop; a `competitor_push`/`stockout` cause carries `relatedEventRowId` pointing at the matching anomaly-event row; an `unknown`-cause drop carries no `relatedEventRowId`.
+
+**`getStockEvents`** (2 cases): mints `stock_transition` per event; a product with no transitions returns an empty list, not an error.
+
+**`getAnomalyEvents`** (3 cases): a dominance onset mints `type: "sponsored_push"`; an `in_stock_to_out` transition mints `type: "stockout"`; both kinds appear together, day-ordered, when both occur in the same window.
+
+**`getFilteredRows`** (3 cases): mints 3 separate `CitedRow`s per matching item; a call with no `store`/`keyword`/`day` filter is refused/empty, not an unbounded dump; result count respects the cap.
+
+21 test cases across 7 function-shapes (describeDataset + both getVisibilityTrend branches + 4 more tools). Sent to the orchestrator for approval before any test code, same as every other piece.

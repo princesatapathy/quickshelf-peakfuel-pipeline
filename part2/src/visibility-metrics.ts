@@ -148,6 +148,10 @@ export function detectStockTransitions(observations: StockObservation[]): StockT
 
 export type SponsoredDominanceObservation = {
   day: string;
+  // Carried separately from `dominantBrand` so a genuinely measured day with zero
+  // sponsored activity (dominantBrand null, but real data) correctly breaks a streak,
+  // while a day with no capture at all (also dominantBrand null) does not.
+  measured: boolean;
   dominantBrand: string | null;
   totalSponsoredSlots: number;
   dominantBrandSlots: number;
@@ -166,7 +170,7 @@ export function detectSustainedSponsoredDominance(
   let streakBrand: string | null = null;
 
   for (const obs of observations) {
-    if (obs.dominantBrand === null) continue;
+    if (!obs.measured) continue;
     if (isDominant(obs, minShareOfSlots) && obs.dominantBrand === streakBrand) {
       streak += 1;
     } else if (isDominant(obs, minShareOfSlots)) {
@@ -195,7 +199,7 @@ export function detectSponsoredDominanceOnsets(
   let streakBrand: string | null = null;
 
   for (const obs of observations) {
-    if (obs.dominantBrand === null) continue;
+    if (!obs.measured) continue;
     if (isDominant(obs, minShareOfSlots) && obs.dominantBrand === streakBrand) {
       streak += 1;
     } else if (isDominant(obs, minShareOfSlots)) {
@@ -207,7 +211,7 @@ export function detectSponsoredDominanceOnsets(
       continue;
     }
 
-    if (streak === minConsecutiveDays) onsets.push({ day: obs.day, brand: streakBrand });
+    if (streak === minConsecutiveDays && obs.dominantBrand !== null) onsets.push({ day: obs.day, brand: obs.dominantBrand });
   }
 
   return onsets;

@@ -29,7 +29,7 @@ export function openReferenceDataStore(dbPath: string) {
     INSERT INTO keywords (keyword, monthly_searches) VALUES (?, ?)
     ON CONFLICT(keyword) DO UPDATE SET monthly_searches = excluded.monthly_searches
   `);
-  const allStoresStatement = db.prepare(`SELECT store_id, name, city, lat, lng FROM stores`);
+  const allStoresStatement = db.prepare(`SELECT store_id, name, city, lat, lng FROM stores ORDER BY store_id`);
   const allKeywordsStatement = db.prepare(`SELECT keyword, monthly_searches FROM keywords`);
 
   return {
