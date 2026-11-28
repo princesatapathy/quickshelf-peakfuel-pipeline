@@ -6,6 +6,7 @@ import { isBatchCorrupted } from "./batch-anomaly.ts";
 import { isPriceAnomalous, isPriceOutOfMrpBounds } from "./price-anomaly.ts";
 import { parseQuickshelfSearchResponse, type ParsedSearchResultItem } from "./quickshelf-parser.ts";
 import type { TierBItem, TierBPageOutcome } from "./tier-b-store.ts";
+import { derivePageCountFromTotal } from "./work-queue.ts";
 
 export type CaptureStoreReader = {
   getAllSuccessRowsOrderedByDay(): CaptureOutcome[];
@@ -99,8 +100,17 @@ export function promoteAllPendingCaptures(
     const parsed = parseQuickshelfSearchResponse(JSON.parse(row.rawResponse ?? "{}"));
     const items = parsed.isSoftFailure ? [] : parsed.results;
 
-    if (tierBStore.getPageOutcome(cell) === null) {
-      const siblingRows = captureStore.getSiblingRows(row.storeId, row.keyword, row.day).map(toSiblingPageRow);
+    const rawSiblingRows = captureStore.getSiblingRows(row.storeId, row.keyword, row.day);
+    const expectedPageCount = Math.max(1, derivePageCountFromTotal(row.total ?? 0));
+    // A sibling page that has no Tier A row at all yet is still coming, not permanently
+    // resolved -- deciding this page now could pass a total-mismatch check that a sibling
+    // arriving later would have failed, with no later run ever revisiting the decision.
+    // Deferring here (not just skipping the sibling in computeAssembledItemCount) is what
+    // lets a later run reconsider once every expected page has at least been attempted.
+    const allSiblingsAttempted = rawSiblingRows.length >= expectedPageCount;
+
+    if (tierBStore.getPageOutcome(cell) === null && allSiblingsAttempted) {
+      const siblingRows = rawSiblingRows.map(toSiblingPageRow);
       const assembledCount = computeAssembledItemCount(siblingRows, row.total ?? 0);
 
       const gateResult = assessPageQuality(parsed, assembledCount);

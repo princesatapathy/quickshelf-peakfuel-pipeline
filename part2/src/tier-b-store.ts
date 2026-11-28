@@ -98,6 +98,15 @@ export function openTierBStore(dbPath: string) {
     SELECT store_id, keyword, day, page, outcome FROM tier_b_pages ORDER BY day ASC
   `);
 
+  const allPromotedPagesStatement = db.prepare(`
+    SELECT store_id, keyword, day, page FROM tier_b_pages WHERE outcome = 'promoted' ORDER BY store_id, keyword, day, page
+  `);
+
+  const allItemsStatement = db.prepare(`
+    SELECT store_id, keyword, day, page, position, product_id, title, brand, price, mrp, in_stock, sponsored
+    FROM tier_b_items ORDER BY store_id, keyword, day, page, position
+  `);
+
   function readItemsForDay(storeId: string, keyword: string, day: string, page: number): TierBItem[] {
     const rows = itemsForPageStatement.all(storeId, keyword, day, page) as {
       position: number;
@@ -182,6 +191,51 @@ export function openTierBStore(dbPath: string) {
     getAllPageOutcomes(): { storeId: string; keyword: string; day: string; page: number; outcome: TierBPageOutcome }[] {
       const rows = allPageOutcomesStatement.all() as { store_id: string; keyword: string; day: string; page: number; outcome: TierBPageOutcome }[];
       return rows.map((row) => ({ storeId: row.store_id, keyword: row.keyword, day: row.day, page: row.page, outcome: row.outcome }));
+    },
+
+    // Bulk read for callers (report-data.ts) that would otherwise re-query per cell in nested
+    // loops -- one query for every promoted page, one for every item, joined in memory.
+    getAllPromotedPages(): { storeId: string; keyword: string; day: string; page: number; items: TierBItem[] }[] {
+      const pageRows = allPromotedPagesStatement.all() as { store_id: string; keyword: string; day: string; page: number }[];
+      const itemRows = allItemsStatement.all() as {
+        store_id: string;
+        keyword: string;
+        day: string;
+        page: number;
+        position: number;
+        product_id: string;
+        title: string;
+        brand: string;
+        price: number;
+        mrp: number;
+        in_stock: number;
+        sponsored: number;
+      }[];
+
+      const itemsByPageKey = new Map<string, TierBItem[]>();
+      for (const row of itemRows) {
+        const key = `${row.store_id}|${row.keyword}|${row.day}|${row.page}`;
+        const items = itemsByPageKey.get(key) ?? [];
+        items.push({
+          position: row.position,
+          productId: row.product_id,
+          title: row.title,
+          brand: row.brand,
+          price: row.price,
+          mrp: row.mrp,
+          inStock: row.in_stock === 1,
+          sponsored: row.sponsored === 1,
+        });
+        itemsByPageKey.set(key, items);
+      }
+
+      return pageRows.map((row) => ({
+        storeId: row.store_id,
+        keyword: row.keyword,
+        day: row.day,
+        page: row.page,
+        items: itemsByPageKey.get(`${row.store_id}|${row.keyword}|${row.day}|${row.page}`) ?? [],
+      }));
     },
 
     close(): void {

@@ -140,6 +140,26 @@ Standing rules unchanged: test lists shown and approved before test code, descri
 94. (approving item 4, the test lists) "yes ok good"
 95. (approving item 2, the composition-anomaly replacement, after the wolf-cry explanation) "yes"
 
+(entries 96-98 logged late, by the part2-crawler build session, for its own user-role turns that were missed in real time — the user messaged this session directly, not through the orchestrator)
+96. (after being shown the linked-sessions list) "name the each session with the work they are doing so its less confusion"
+97. (after the duplication question was raised about piece 4) "ok just make a prompt for it so i can feed it to maIN BODY"
+98. "Is work completed for this part?"
+99. "leave it for now" (deferring both the stockout-vs-competitor priority flip and the branch-rename decision)
+100. "hey im posting some issues in the github by my own pr github bot aka by me check them and look into it"
+101. "what was you asking?"
+102. "yes approve the test list" (the 21-case piece-5 tool-implementation test list)
+103. "keep eye on github and complete the rest of task relay that to ur childrens"
+104. "yes i approve" (PR #3's auto-fix monitor)
+105. (pasted content, the original brief email from Jai) "Start with the brief, \"Founding Engineer take-home — brief\"... Please send your work by Monday 30 Nov, 11:59 pm... Best, Jai" — confirms the deadline precisely: 2026-11-30 23:59 IST.
+106. "AND FOR THE AI USE COLD Caching when the user asks for same ans again and again to save the tokens"
+107. "Try again" (after both the crawler/storage and piece-4 UI sessions hit the 5-hour usage cap again)
+108. "I don't my self in loop complete the project" (asking for less check-in, more autonomous push to completion)
+109. "write and log things and stop it for now i need to have some convo"
+
+(entries 110-111 logged late, by the part2-crawler build session, for its own user-role turns that were missed in real time — the user messaged this session directly)
+110. (after seeing the architect-piece-5 session listed as idle) "why are we idle?"
+111. (approving the piece-5 real-tool-implementation 21-case test list) "yes, go ahead"
+
 ---
 
 **Separate continuation, logged by the `part2-page-a268bb` worktree session (forked from `part2-crawler`), own numbering restarting here. Entries above this line are the main project's log, carried over unchanged from the branch point.**
