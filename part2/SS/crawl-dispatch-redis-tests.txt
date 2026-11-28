@@ -1,0 +1,13 @@
+$ node --import tsx --test "**/*.redis-test.ts"
+✔ duplicate enqueue of the same cell (same jobId) does not create a second job (148.9719ms)
+✔ a job whose processor always reports retry is retried up to the attempts cap, then lands in failed (37.7364ms)
+✔ a job that reports retry twice then done on the third attempt completes normally (43.6478ms)
+✔ obliterateQueue empties a queue carrying leftover jobs from a prior run (22.5358ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 790.0617

@@ -67,3 +67,14 @@ Steps, in order:
 Do not modify `decision.md`, `architecture.md`, `BACKLOG.md`, `knowledgebase.md`, or `Goal.md` without describing the change in chat first and getting a yes — reading them is expected, editing them isn't part of this task unless something you find directly contradicts them.
 
 Out of scope for this task (don't start it): `BACKLOG.md` flags an unresolved question on whether `serp()` can ever produce mismatched-but-200 content at all, which affects piece 3 (Checks) — not piece 1. Piece 3's checks (price-anomaly, batch-anomaly, composition-anomaly, the integrity/re-fetch check, the drift detector, stock-flip tracking) all still need their test lists shown and approved in the main conversation before any code gets written — don't start any of them here."
+
+47. (after a BullMQ/Redis dispatch-tier report from the build session, two blocking test lists pasted for approval) "Yes, go ahead"
+48. "check build session progress and work and report it to me in this chat"
+49. "and every time something is write a file makemeunderstand.md file and write down what you build so i can follow it you write and keep eye on it not the other session and keep log of my prompt"
+50. (reply to the "not this one tho" clarifying question) "not this one tho"
+51. (AskUserQuestion answer, clarifying question got no real answer) "[No preference]"
+
+(entries 52-54 logged late, by the part2-crawler build session, for its own user-role turns that were missed in real time)
+52. (approving the two resumability-gap fixes found via advisor for work-queue.ts/capture-store.ts — follow-up-page loss on kill, failed-row-locks-forever bug) "Yes, both fixes"
+53. (approving the BullMQ/Redis dispatch-tier test list and implementation plan) "Yes, write it"
+54. (approving the rate-limiter.ts/quickshelf-client.ts test lists and the crawler-main.ts wiring plan, and confirming quickshelf_mock.py should be started) "Yes, proceed"

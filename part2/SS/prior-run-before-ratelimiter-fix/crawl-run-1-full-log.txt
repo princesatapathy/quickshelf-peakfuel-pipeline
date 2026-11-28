@@ -1,0 +1,1071 @@
+$ node --import tsx src/crawler-main.ts
+[2026-11-28T05:02:47.569Z] crawler-main starting, pid=396
+[2026-11-28T05:02:47.645Z] health check passed
+[2026-11-28T05:02:47.655Z] grid dimensions: 12 stores x 12 keywords x 14 days
+[2026-11-28T05:02:47.660Z] getSkipSet(): 0 cells already done (resuming fresh from SQLite, never from Redis)
+[2026-11-28T05:02:47.663Z] work queue: 2016 cells to enqueue (2016 in grid so far, more follow-up pages discovered as page-1 fetches complete)
+[2026-11-28T05:02:47.795Z] obliterated queue (startup state wipe — Redis is disposable dispatch, SQLite is the only source of truth)
+[2026-11-28T05:02:47.842Z] S01|protein bar|2026-11-05|p1 success total=20
+[2026-11-28T05:02:47.846Z] S01|protein bar|2026-11-01|p1 success total=20
+[2026-11-28T05:02:47.849Z] S01|protein bar|2026-11-02|p1 success total=20
+[2026-11-28T05:02:47.854Z] S01|protein bar|2026-11-06|p1 success total=20
+[2026-11-28T05:02:47.857Z] S01|protein bar|2026-11-03|p1 success total=20
+[2026-11-28T05:02:47.860Z] S01|protein bar|2026-11-04|p1 success total=20
+[2026-11-28T05:02:47.864Z] S01|protein bar|2026-11-07|p1 success total=20
+[2026-11-28T05:02:47.867Z] S01|protein bar|2026-11-08|p1 success total=20
+[2026-11-28T05:02:47.880Z] S01|protein bar|2026-11-11|p1 success total=20
+[2026-11-28T05:02:47.883Z] S01|protein bar|2026-11-09|p1 success total=20
+[2026-11-28T05:02:47.887Z] S01|protein bar|2026-11-10|p1 success total=20
+[2026-11-28T05:02:47.891Z] S01|protein bar|2026-11-12|p1 success total=20
+[2026-11-28T05:02:47.919Z] S01|protein bar|2026-11-13|p1 success total=20
+[2026-11-28T05:02:47.920Z] S01|protein bar|2026-11-14|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:02:47.922Z] S01|protein bar|2026-11-05|p2 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:02:47.922Z] S01|protein bar|2026-11-01|p2 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:02:47.923Z] S01|protein bar|2026-11-01|p3 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:02:47.924Z] S01|protein bar|2026-11-02|p2 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:02:47.924Z] S01|peanut butter|2026-11-01|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:02:47.925Z] S01|protein bar|2026-11-05|p3 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:02:48.019Z] S01|protein bar|2026-11-06|p2 success total=20
+[2026-11-28T05:02:48.091Z] S01|protein bar|2026-11-03|p2 success total=20
+[2026-11-28T05:02:48.175Z] S01|protein bar|2026-11-04|p2 soft_failure attemptsMade=0
+[2026-11-28T05:02:48.270Z] S01|protein bar|2026-11-07|p2 success total=20
+[2026-11-28T05:02:48.354Z] S01|protein bar|2026-11-08|p2 success total=20
+[2026-11-28T05:02:48.437Z] S01|protein bar|2026-11-02|p3 success total=20
+[2026-11-28T05:02:48.523Z] S01|peanut butter|2026-11-02|p1 success total=20
+[2026-11-28T05:02:48.604Z] S01|protein bar|2026-11-06|p3 success total=20
+[2026-11-28T05:02:48.685Z] S01|protein bar|2026-11-03|p3 success total=20
+[2026-11-28T05:02:48.769Z] S01|protein bar|2026-11-04|p3 success total=20
+[2026-11-28T05:02:48.852Z] S01|protein bar|2026-11-07|p3 success total=20
+[2026-11-28T05:02:48.940Z] S01|protein bar|2026-11-08|p3 success total=20
+[2026-11-28T05:02:48.942Z] S01|protein bar|2026-11-14|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:02:48.943Z] S01|protein bar|2026-11-01|p2 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:02:48.944Z] S01|protein bar|2026-11-01|p3 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:02:48.945Z] S01|protein bar|2026-11-05|p3 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:02:49.029Z] S01|peanut butter|2026-11-03|p1 success total=20
+[2026-11-28T05:02:49.112Z] S01|peanut butter|2026-11-04|p1 success total=20
+[2026-11-28T05:02:49.195Z] S01|peanut butter|2026-11-05|p1 success total=20
+[2026-11-28T05:02:49.279Z] S01|peanut butter|2026-11-06|p1 success total=20
+[2026-11-28T05:02:49.361Z] S01|protein bar|2026-11-11|p2 success total=20
+[2026-11-28T05:02:49.445Z] S01|protein bar|2026-11-09|p2 dead http=502
+[2026-11-28T05:02:49.525Z] S01|protein bar|2026-11-10|p2 success total=20
+[2026-11-28T05:02:49.614Z] S01|protein bar|2026-11-12|p2 success total=20
+[2026-11-28T05:02:49.701Z] S01|peanut butter|2026-11-07|p1 retry http=500 attemptsMade=0
+[2026-11-28T05:02:49.782Z] S01|protein bar|2026-11-11|p3 success total=20
+[2026-11-28T05:02:49.861Z] S01|protein bar|2026-11-09|p3 dead http=502
+[2026-11-28T05:02:49.942Z] S01|protein bar|2026-11-02|p2 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:02:49.946Z] S01|protein bar|2026-11-10|p3 success total=20
+[2026-11-28T05:02:50.031Z] S01|protein bar|2026-11-01|p2 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:02:50.037Z] S01|protein bar|2026-11-14|p1 success total=20
+[2026-11-28T05:02:50.038Z] S01|protein bar|2026-11-12|p3 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:02:50.038Z] S01|protein bar|2026-11-01|p3 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:02:50.115Z] S01|peanut butter|2026-11-08|p1 success total=20
+[2026-11-28T05:02:50.202Z] S01|peanut butter|2026-11-09|p1 success total=20
+[2026-11-28T05:02:50.285Z] S01|peanut butter|2026-11-10|p1 success total=20
+[2026-11-28T05:02:50.368Z] S01|peanut butter|2026-11-11|p1 success total=20
+[2026-11-28T05:02:50.453Z] S01|peanut butter|2026-11-12|p1 success total=20
+[2026-11-28T05:02:50.535Z] S01|peanut butter|2026-11-13|p1 success total=20
+[2026-11-28T05:02:50.618Z] S01|peanut butter|2026-11-14|p1 success total=20
+[2026-11-28T05:02:50.701Z] S01|oats|2026-11-01|p1 success total=20
+[2026-11-28T05:02:50.784Z] S01|oats|2026-11-02|p1 success total=20
+[2026-11-28T05:02:50.868Z] S01|oats|2026-11-03|p1 success total=20
+[2026-11-28T05:02:50.949Z] S01|oats|2026-11-04|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:02:50.953Z] S01|peanut butter|2026-11-01|p1 success total=20
+[2026-11-28T05:02:50.954Z] S01|protein bar|2026-11-05|p2 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:02:51.041Z] S01|oats|2026-11-05|p1 success total=20
+[2026-11-28T05:02:51.118Z] S01|protein bar|2026-11-01|p3 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:02:51.123Z] S01|protein bar|2026-11-12|p3 soft_failure attemptsMade=0
+[2026-11-28T05:02:51.126Z] S01|oats|2026-11-06|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:02:51.208Z] S01|oats|2026-11-07|p1 success total=20
+[2026-11-28T05:02:51.266Z] enqueued 2016 initial cells (follow-up pages are enqueued dynamically as page-1 totals are discovered)
+[2026-11-28T05:02:51.300Z] S01|oats|2026-11-08|p1 success total=20
+[2026-11-28T05:02:51.393Z] S01|oats|2026-11-09|p1 success total=20
+[2026-11-28T05:02:51.485Z] S01|oats|2026-11-10|p1 success total=20
+[2026-11-28T05:02:51.576Z] S01|oats|2026-11-11|p1 retry http=500 attemptsMade=0
+[2026-11-28T05:02:51.669Z] S01|oats|2026-11-12|p1 success total=20
+[2026-11-28T05:02:51.766Z] S01|oats|2026-11-13|p1 success total=20
+[2026-11-28T05:02:51.858Z] S01|oats|2026-11-14|p1 success total=20
+[2026-11-28T05:02:51.948Z] S01|muesli|2026-11-01|p1 success total=24
+[2026-11-28T05:02:52.047Z] S01|protein bar|2026-11-02|p2 success total=20
+[2026-11-28T05:02:52.054Z] S01|protein bar|2026-11-05|p3 success total=20
+[2026-11-28T05:02:52.056Z] S01|protein bar|2026-11-13|p2 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:02:52.139Z] S01|protein bar|2026-11-13|p3 success total=20
+[2026-11-28T05:02:52.140Z] S01|muesli|2026-11-02|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:02:52.231Z] S01|muesli|2026-11-03|p1 soft_failure attemptsMade=0
+[2026-11-28T05:02:52.234Z] S01|oats|2026-11-06|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:02:52.325Z] S01|muesli|2026-11-04|p1 success total=24
+[2026-11-28T05:02:52.417Z] S01|muesli|2026-11-05|p1 success total=24
+[2026-11-28T05:02:52.511Z] S01|muesli|2026-11-06|p1 success total=24
+[2026-11-28T05:02:52.605Z] S01|muesli|2026-11-07|p1 success total=24
+[2026-11-28T05:02:52.697Z] S01|muesli|2026-11-08|p1 success total=24
+[2026-11-28T05:02:52.791Z] S01|muesli|2026-11-09|p1 success total=24
+[2026-11-28T05:02:52.883Z] S01|muesli|2026-11-10|p1 success total=24
+[2026-11-28T05:02:52.975Z] S01|muesli|2026-11-11|p1 success total=24
+[2026-11-28T05:02:52.981Z] S01|oats|2026-11-04|p1 success total=20
+[2026-11-28T05:02:53.074Z] S01|muesli|2026-11-12|p1 success total=24
+[2026-11-28T05:02:53.075Z] S01|protein bar|2026-11-01|p2 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:02:53.076Z] S01|muesli|2026-11-13|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:02:53.167Z] S01|muesli|2026-11-02|p1 success total=24
+[2026-11-28T05:02:53.168Z] S01|protein bar|2026-11-13|p2 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:02:53.169Z] S01|muesli|2026-11-14|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:02:53.259Z] S01|oats|2026-11-06|p1 success total=20
+[2026-11-28T05:02:53.265Z] S01|whey protein|2026-11-01|p1 success total=20
+[2026-11-28T05:02:53.354Z] S01|whey protein|2026-11-02|p1 success total=20
+[2026-11-28T05:02:53.355Z] S01|whey protein|2026-11-03|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:02:53.445Z] S01|whey protein|2026-11-04|p1 soft_failure attemptsMade=0
+[2026-11-28T05:02:53.538Z] S01|whey protein|2026-11-05|p1 success total=20
+[2026-11-28T05:02:53.631Z] S01|whey protein|2026-11-06|p1 success total=20
+[2026-11-28T05:02:53.726Z] S01|whey protein|2026-11-07|p1 success total=20
+[2026-11-28T05:02:53.819Z] S01|whey protein|2026-11-08|p1 success total=20
+[2026-11-28T05:02:53.909Z] S01|whey protein|2026-11-09|p1 success total=20
+[2026-11-28T05:02:54.004Z] S01|whey protein|2026-11-10|p1 success total=20
+[2026-11-28T05:02:54.009Z] S01|protein bar|2026-11-05|p2 success total=20
+[2026-11-28T05:02:54.099Z] S01|protein bar|2026-11-01|p2 success total=20
+[2026-11-28T05:02:54.101Z] S01|whey protein|2026-11-12|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:02:54.102Z] S01|whey protein|2026-11-11|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:02:54.187Z] S01|protein bar|2026-11-13|p2 retry http=500 attemptsMade=0
+[2026-11-28T05:02:54.189Z] S01|protein bar|2026-11-01|p3 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:02:54.189Z] S01|whey protein|2026-11-13|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:02:54.281Z] S01|whey protein|2026-11-14|p1 success total=20
+[2026-11-28T05:02:54.377Z] S01|whey protein|2026-11-03|p1 success total=20
+[2026-11-28T05:02:54.379Z] S01|dark chocolate|2026-11-01|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:02:54.469Z] S01|dark chocolate|2026-11-02|p1 success total=20
+[2026-11-28T05:02:54.562Z] S01|dark chocolate|2026-11-03|p1 success total=20
+[2026-11-28T05:02:54.657Z] S01|dark chocolate|2026-11-04|p1 success total=20
+[2026-11-28T05:02:54.745Z] S01|dark chocolate|2026-11-05|p1 success total=20
+[2026-11-28T05:02:54.841Z] S01|dark chocolate|2026-11-06|p1 success total=20
+[2026-11-28T05:02:54.934Z] S01|dark chocolate|2026-11-07|p1 success total=20
+[2026-11-28T05:02:55.029Z] S01|dark chocolate|2026-11-08|p1 success total=20
+[2026-11-28T05:02:55.122Z] S01|dark chocolate|2026-11-09|p1 success total=20
+[2026-11-28T05:02:55.130Z] S01|muesli|2026-11-13|p1 success total=24
+[2026-11-28T05:02:55.211Z] S01|dark chocolate|2026-11-11|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:02:55.212Z] S01|muesli|2026-11-14|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:02:55.216Z] S01|whey protein|2026-11-11|p1 success total=20
+[2026-11-28T05:02:55.217Z] S01|dark chocolate|2026-11-10|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:02:55.301Z] S01|dark chocolate|2026-11-12|p1 success total=20
+[2026-11-28T05:02:55.397Z] S01|dark chocolate|2026-11-13|p1 success total=20
+[2026-11-28T05:02:55.493Z] S01|dark chocolate|2026-11-01|p1 success total=20
+[2026-11-28T05:02:55.494Z] S01|dark chocolate|2026-11-14|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:02:55.585Z] S01|granola|2026-11-01|p1 success total=24
+[2026-11-28T05:02:55.676Z] S01|granola|2026-11-02|p1 success total=24
+[2026-11-28T05:02:55.767Z] S01|granola|2026-11-03|p1 success total=24
+[2026-11-28T05:02:55.862Z] S01|granola|2026-11-04|p1 success total=24
+[2026-11-28T05:02:55.952Z] S01|granola|2026-11-05|p1 success total=24
+[2026-11-28T05:02:56.045Z] S01|granola|2026-11-06|p1 success total=24
+[2026-11-28T05:02:56.142Z] S01|granola|2026-11-07|p1 success total=24
+[2026-11-28T05:02:56.239Z] S01|granola|2026-11-08|p1 success total=24
+[2026-11-28T05:02:56.241Z] S01|muesli|2026-11-14|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:02:56.241Z] S01|whey protein|2026-11-13|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:02:56.247Z] S01|protein bar|2026-11-01|p3 success total=20
+[2026-11-28T05:02:56.329Z] S01|granola|2026-11-10|p1 success total=24
+[2026-11-28T05:02:56.335Z] S01|granola|2026-11-09|p1 success total=24
+[2026-11-28T05:02:56.416Z] S01|granola|2026-11-11|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:02:56.423Z] S01|granola|2026-11-12|p1 success total=24
+[2026-11-28T05:02:56.512Z] S01|granola|2026-11-13|p1 success total=24
+[2026-11-28T05:02:56.605Z] S01|granola|2026-11-14|p1 success total=24
+[2026-11-28T05:02:56.695Z] S01|energy bar|2026-11-01|p1 success total=24
+[2026-11-28T05:02:56.789Z] S01|energy bar|2026-11-02|p1 success total=24
+[2026-11-28T05:02:56.882Z] S01|energy bar|2026-11-03|p1 success total=24
+[2026-11-28T05:02:56.975Z] S01|energy bar|2026-11-04|p1 success total=24
+[2026-11-28T05:02:57.069Z] S01|energy bar|2026-11-05|p1 success total=24
+[2026-11-28T05:02:57.165Z] S01|energy bar|2026-11-06|p1 success total=24
+[2026-11-28T05:02:57.166Z] S01|whey protein|2026-11-12|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:02:57.254Z] S01|energy bar|2026-11-07|p1 success total=24
+[2026-11-28T05:02:57.259Z] S01|dark chocolate|2026-11-10|p1 success total=20
+[2026-11-28T05:02:57.349Z] S01|energy bar|2026-11-08|p1 success total=24
+[2026-11-28T05:02:57.350Z] S01|energy bar|2026-11-09|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:02:57.444Z] S01|energy bar|2026-11-10|p1 success total=24
+[2026-11-28T05:02:57.446Z] S01|granola|2026-11-11|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:02:57.536Z] S01|energy bar|2026-11-11|p1 retry http=500 attemptsMade=0
+[2026-11-28T05:02:57.538Z] S01|dark chocolate|2026-11-14|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:02:57.629Z] S01|energy bar|2026-11-12|p1 success total=24
+[2026-11-28T05:02:57.720Z] S01|energy bar|2026-11-13|p1 retry http=500 attemptsMade=0
+[2026-11-28T05:02:57.814Z] S01|energy bar|2026-11-14|p1 success total=24
+[2026-11-28T05:02:57.907Z] S01|protein cookies|2026-11-01|p1 success total=20
+[2026-11-28T05:02:58.002Z] S01|protein cookies|2026-11-02|p1 success total=20
+[2026-11-28T05:02:58.097Z] S01|protein cookies|2026-11-03|p1 success total=20
+[2026-11-28T05:02:58.191Z] S01|protein cookies|2026-11-04|p1 success total=20
+[2026-11-28T05:02:58.285Z] S01|protein cookies|2026-11-05|p1 success total=20
+[2026-11-28T05:02:58.291Z] S01|dark chocolate|2026-11-11|p1 success total=20
+[2026-11-28T05:02:58.293Z] S01|muesli|2026-11-14|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:02:58.377Z] S01|protein cookies|2026-11-06|p1 success total=20
+[2026-11-28T05:02:58.379Z] S01|protein cookies|2026-11-07|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:02:58.468Z] S01|granola|2026-11-11|p1 soft_failure attemptsMade=0
+[2026-11-28T05:02:58.470Z] S01|protein cookies|2026-11-08|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:02:58.562Z] S01|dark chocolate|2026-11-14|p1 success total=20
+[2026-11-28T05:02:58.564Z] S01|protein cookies|2026-11-09|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:02:58.653Z] S01|protein cookies|2026-11-10|p1 success total=20
+[2026-11-28T05:02:58.743Z] S01|protein cookies|2026-11-11|p1 success total=20
+[2026-11-28T05:02:58.839Z] S01|protein cookies|2026-11-12|p1 soft_failure attemptsMade=0
+[2026-11-28T05:02:58.931Z] S01|protein cookies|2026-11-13|p1 success total=20
+[2026-11-28T05:02:59.025Z] S01|protein cookies|2026-11-14|p1 success total=20
+[2026-11-28T05:02:59.117Z] S01|trail mix|2026-11-01|p1 soft_failure attemptsMade=0
+[2026-11-28T05:02:59.211Z] S01|trail mix|2026-11-02|p1 success total=20
+[2026-11-28T05:02:59.217Z] S01|whey protein|2026-11-12|p1 success total=20
+[2026-11-28T05:02:59.306Z] S01|trail mix|2026-11-04|p1 success total=20
+[2026-11-28T05:02:59.307Z] S01|whey protein|2026-11-13|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:02:59.308Z] S01|trail mix|2026-11-03|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:02:59.395Z] S01|protein cookies|2026-11-07|p1 success total=20
+[2026-11-28T05:02:59.397Z] S01|muesli|2026-11-14|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:02:59.398Z] S01|trail mix|2026-11-05|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:02:59.485Z] S01|trail mix|2026-11-06|p1 success total=20
+[2026-11-28T05:02:59.580Z] S01|trail mix|2026-11-07|p1 retry http=500 attemptsMade=0
+[2026-11-28T05:02:59.673Z] S01|trail mix|2026-11-08|p1 retry http=500 attemptsMade=0
+[2026-11-28T05:02:59.768Z] S01|trail mix|2026-11-09|p1 success total=20
+[2026-11-28T05:02:59.858Z] S01|trail mix|2026-11-10|p1 success total=20
+[2026-11-28T05:02:59.954Z] S01|trail mix|2026-11-11|p1 success total=20
+[2026-11-28T05:03:00.047Z] S01|trail mix|2026-11-12|p1 success total=20
+[2026-11-28T05:03:00.140Z] S01|trail mix|2026-11-13|p1 success total=20
+[2026-11-28T05:03:00.234Z] S01|trail mix|2026-11-14|p1 success total=20
+[2026-11-28T05:03:00.328Z] S01|whey protein|2026-11-13|p1 success total=20
+[2026-11-28T05:03:00.334Z] S01|protein shake|2026-11-01|p1 success total=24
+[2026-11-28T05:03:00.403Z] S01|trail mix|2026-11-03|p1 success total=20
+[2026-11-28T05:03:00.409Z] S01|protein shake|2026-11-03|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:00.409Z] S01|protein shake|2026-11-02|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:00.411Z] S01|energy bar|2026-11-09|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:00.498Z] S01|trail mix|2026-11-05|p1 success total=20
+[2026-11-28T05:03:00.499Z] S01|protein shake|2026-11-04|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:00.592Z] S01|protein cookies|2026-11-09|p1 success total=20
+[2026-11-28T05:03:00.599Z] S01|protein shake|2026-11-05|p1 retry http=500 attemptsMade=0
+[2026-11-28T05:03:00.686Z] S01|protein shake|2026-11-06|p1 success total=24
+[2026-11-28T05:03:00.689Z] S01|protein shake|2026-11-07|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:00.777Z] S01|protein shake|2026-11-08|p1 success total=24
+[2026-11-28T05:03:00.872Z] S01|protein shake|2026-11-09|p1 success total=24
+[2026-11-28T05:03:00.966Z] S01|protein shake|2026-11-10|p1 success total=24
+[2026-11-28T05:03:01.057Z] S01|protein shake|2026-11-11|p1 success total=24
+[2026-11-28T05:03:01.151Z] S01|protein shake|2026-11-12|p1 success total=24
+[2026-11-28T05:03:01.243Z] S01|protein shake|2026-11-13|p1 success total=24
+[2026-11-28T05:03:01.337Z] S01|protein shake|2026-11-14|p1 success total=24
+[2026-11-28T05:03:01.431Z] S01|protein shake|2026-11-02|p1 success total=24
+[2026-11-28T05:03:01.438Z] S01|matcha powder|2026-11-01|p1 success total=6
+[2026-11-28T05:03:01.439Z] S01|muesli|2026-11-14|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:01.523Z] S01|matcha powder|2026-11-02|p1 success total=6
+[2026-11-28T05:03:01.525Z] S01|matcha powder|2026-11-03|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:01.526Z] S01|protein cookies|2026-11-08|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:01.610Z] S01|matcha powder|2026-11-04|p1 success total=6
+[2026-11-28T05:03:01.704Z] S01|matcha powder|2026-11-05|p1 success total=6
+[2026-11-28T05:03:01.802Z] S01|matcha powder|2026-11-06|p1 success total=6
+[2026-11-28T05:03:01.894Z] S01|matcha powder|2026-11-07|p1 success total=6
+[2026-11-28T05:03:01.987Z] S01|matcha powder|2026-11-08|p1 retry http=500 attemptsMade=0
+[2026-11-28T05:03:02.080Z] S01|matcha powder|2026-11-09|p1 success total=6
+[2026-11-28T05:03:02.172Z] S01|matcha powder|2026-11-10|p1 success total=6
+[2026-11-28T05:03:02.268Z] S01|matcha powder|2026-11-11|p1 success total=6
+[2026-11-28T05:03:02.363Z] S01|matcha powder|2026-11-12|p1 success total=6
+[2026-11-28T05:03:02.454Z] S01|matcha powder|2026-11-13|p1 success total=6
+[2026-11-28T05:03:02.461Z] S01|protein shake|2026-11-03|p1 soft_failure attemptsMade=0
+[2026-11-28T05:03:02.548Z] S01|protein cookies|2026-11-08|p1 soft_failure attemptsMade=0
+[2026-11-28T05:03:02.550Z] S01|muesli|2026-11-14|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:02.550Z] S01|protein shake|2026-11-04|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:02.552Z] S01|matcha powder|2026-11-14|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:02.552Z] S02|protein bar|2026-11-01|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:02.639Z] S02|protein bar|2026-11-02|p1 soft_failure attemptsMade=0
+[2026-11-28T05:03:02.731Z] S02|protein bar|2026-11-03|p1 success total=20
+[2026-11-28T05:03:02.825Z] S02|protein bar|2026-11-04|p1 success total=20
+[2026-11-28T05:03:02.922Z] S02|protein bar|2026-11-05|p1 success total=20
+[2026-11-28T05:03:03.015Z] S02|protein bar|2026-11-06|p1 success total=20
+[2026-11-28T05:03:03.109Z] S02|protein bar|2026-11-07|p1 success total=20
+[2026-11-28T05:03:03.202Z] S02|protein bar|2026-11-08|p1 success total=20
+[2026-11-28T05:03:03.296Z] S02|protein bar|2026-11-09|p1 success total=20
+[2026-11-28T05:03:03.388Z] S02|protein bar|2026-11-10|p1 success total=20
+[2026-11-28T05:03:03.483Z] S02|protein bar|2026-11-11|p1 success total=20
+[2026-11-28T05:03:03.490Z] S01|energy bar|2026-11-09|p1 success total=24
+[2026-11-28T05:03:03.576Z] S01|protein shake|2026-11-04|p1 success total=24
+[2026-11-28T05:03:03.578Z] S02|protein bar|2026-11-12|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:03.584Z] S02|protein bar|2026-11-13|p1 success total=20
+[2026-11-28T05:03:03.647Z] S01|matcha powder|2026-11-14|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:03.648Z] S02|protein bar|2026-11-01|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:03.662Z] S02|protein bar|2026-11-14|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:03.663Z] S02|peanut butter|2026-11-01|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:03.759Z] S01|protein shake|2026-11-07|p1 retry http=500 attemptsMade=0
+[2026-11-28T05:03:03.854Z] S02|peanut butter|2026-11-02|p1 success total=20
+[2026-11-28T05:03:03.944Z] S02|peanut butter|2026-11-03|p1 success total=20
+[2026-11-28T05:03:04.040Z] S02|peanut butter|2026-11-04|p1 success total=20
+[2026-11-28T05:03:04.133Z] S02|peanut butter|2026-11-05|p1 success total=20
+[2026-11-28T05:03:04.225Z] S02|peanut butter|2026-11-06|p1 success total=20
+[2026-11-28T05:03:04.319Z] S02|peanut butter|2026-11-07|p1 success total=20
+[2026-11-28T05:03:04.413Z] S02|peanut butter|2026-11-08|p1 success total=20
+[2026-11-28T05:03:04.505Z] S02|peanut butter|2026-11-09|p1 success total=20
+[2026-11-28T05:03:04.596Z] S02|peanut butter|2026-11-10|p1 success total=20
+[2026-11-28T05:03:04.603Z] S01|matcha powder|2026-11-03|p1 soft_failure attemptsMade=0
+[2026-11-28T05:03:04.693Z] S02|peanut butter|2026-11-01|p1 success total=20
+[2026-11-28T05:03:04.698Z] S02|peanut butter|2026-11-11|p1 soft_failure attemptsMade=0
+[2026-11-28T05:03:04.700Z] S02|peanut butter|2026-11-12|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:04.701Z] S02|protein bar|2026-11-01|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:04.782Z] S02|peanut butter|2026-11-13|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:04.793Z] S02|peanut butter|2026-11-14|p1 success total=20
+[2026-11-28T05:03:04.879Z] S02|oats|2026-11-01|p1 success total=20
+[2026-11-28T05:03:04.971Z] S02|oats|2026-11-02|p1 success total=20
+[2026-11-28T05:03:05.067Z] S02|oats|2026-11-03|p1 success total=20
+[2026-11-28T05:03:05.158Z] S02|oats|2026-11-04|p1 soft_failure attemptsMade=0
+[2026-11-28T05:03:05.251Z] S02|oats|2026-11-05|p1 success total=20
+[2026-11-28T05:03:05.344Z] S02|oats|2026-11-06|p1 success total=20
+[2026-11-28T05:03:05.436Z] S02|oats|2026-11-07|p1 soft_failure attemptsMade=0
+[2026-11-28T05:03:05.531Z] S02|oats|2026-11-08|p1 success total=20
+[2026-11-28T05:03:05.621Z] S02|oats|2026-11-09|p1 retry http=500 attemptsMade=0
+[2026-11-28T05:03:05.627Z] S01|muesli|2026-11-14|p1 success total=24
+[2026-11-28T05:03:05.629Z] S02|protein bar|2026-11-12|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:05.717Z] S02|oats|2026-11-10|p1 success total=20
+[2026-11-28T05:03:05.719Z] S02|oats|2026-11-11|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:05.719Z] S01|matcha powder|2026-11-14|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:05.808Z] S02|oats|2026-11-12|p1 success total=20
+[2026-11-28T05:03:05.901Z] S02|oats|2026-11-13|p1 success total=20
+[2026-11-28T05:03:05.995Z] S02|oats|2026-11-14|p1 success total=20
+[2026-11-28T05:03:06.089Z] S02|muesli|2026-11-01|p1 success total=24
+[2026-11-28T05:03:06.179Z] S02|muesli|2026-11-02|p1 success total=24
+[2026-11-28T05:03:06.274Z] S02|muesli|2026-11-03|p1 success total=24
+[2026-11-28T05:03:06.372Z] S02|muesli|2026-11-04|p1 success total=24
+[2026-11-28T05:03:06.459Z] S02|muesli|2026-11-05|p1 retry http=500 attemptsMade=0
+[2026-11-28T05:03:06.556Z] S02|muesli|2026-11-06|p1 success total=24
+[2026-11-28T05:03:06.650Z] S02|muesli|2026-11-07|p1 success total=24
+[2026-11-28T05:03:06.655Z] S02|protein bar|2026-11-12|p1 success total=20
+[2026-11-28T05:03:06.745Z] S02|muesli|2026-11-08|p1 success total=24
+[2026-11-28T05:03:06.746Z] S02|protein bar|2026-11-14|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:06.746Z] S02|muesli|2026-11-09|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:06.746Z] S02|protein bar|2026-11-01|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:06.837Z] S02|muesli|2026-11-10|p1 success total=24
+[2026-11-28T05:03:06.843Z] S02|peanut butter|2026-11-13|p1 retry http=500 attemptsMade=0
+[2026-11-28T05:03:06.927Z] S02|muesli|2026-11-12|p1 success total=24
+[2026-11-28T05:03:06.929Z] S02|muesli|2026-11-11|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:07.021Z] S02|muesli|2026-11-13|p1 success total=24
+[2026-11-28T05:03:07.117Z] S02|muesli|2026-11-14|p1 success total=24
+[2026-11-28T05:03:07.206Z] S02|whey protein|2026-11-01|p1 success total=20
+[2026-11-28T05:03:07.298Z] S02|whey protein|2026-11-02|p1 success total=20
+[2026-11-28T05:03:07.392Z] S02|whey protein|2026-11-03|p1 success total=20
+[2026-11-28T05:03:07.484Z] S02|whey protein|2026-11-04|p1 success total=20
+[2026-11-28T05:03:07.577Z] S02|whey protein|2026-11-05|p1 success total=20
+[2026-11-28T05:03:07.669Z] S02|whey protein|2026-11-06|p1 success total=20
+[2026-11-28T05:03:07.765Z] S02|whey protein|2026-11-07|p1 success total=20
+[2026-11-28T05:03:07.770Z] S02|peanut butter|2026-11-12|p1 success total=20
+[2026-11-28T05:03:07.770Z] S02|oats|2026-11-11|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:07.860Z] S02|protein bar|2026-11-01|p1 success total=20
+[2026-11-28T05:03:07.862Z] S02|whey protein|2026-11-08|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:07.863Z] S02|whey protein|2026-11-09|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:07.954Z] S02|muesli|2026-11-11|p1 success total=24
+[2026-11-28T05:03:07.956Z] S02|whey protein|2026-11-10|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:08.047Z] S02|whey protein|2026-11-11|p1 success total=20
+[2026-11-28T05:03:08.140Z] S02|whey protein|2026-11-12|p1 success total=20
+[2026-11-28T05:03:08.233Z] S02|whey protein|2026-11-13|p1 success total=20
+[2026-11-28T05:03:08.325Z] S02|whey protein|2026-11-14|p1 retry http=500 attemptsMade=0
+[2026-11-28T05:03:08.418Z] S02|dark chocolate|2026-11-01|p1 success total=20
+[2026-11-28T05:03:08.509Z] S02|dark chocolate|2026-11-02|p1 success total=20
+[2026-11-28T05:03:08.606Z] S02|dark chocolate|2026-11-03|p1 success total=20
+[2026-11-28T05:03:08.697Z] S02|dark chocolate|2026-11-04|p1 success total=20
+[2026-11-28T05:03:08.784Z] S02|muesli|2026-11-09|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:08.787Z] S01|matcha powder|2026-11-14|p1 success total=6
+[2026-11-28T05:03:08.790Z] S02|dark chocolate|2026-11-05|p1 success total=20
+[2026-11-28T05:03:08.886Z] S02|dark chocolate|2026-11-06|p1 success total=20
+[2026-11-28T05:03:08.887Z] S02|dark chocolate|2026-11-07|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:08.977Z] S02|dark chocolate|2026-11-08|p1 success total=20
+[2026-11-28T05:03:09.071Z] S02|dark chocolate|2026-11-09|p1 success total=20
+[2026-11-28T05:03:09.163Z] S02|dark chocolate|2026-11-10|p1 success total=20
+[2026-11-28T05:03:09.257Z] S02|dark chocolate|2026-11-11|p1 success total=20
+[2026-11-28T05:03:09.348Z] S02|dark chocolate|2026-11-12|p1 success total=20
+[2026-11-28T05:03:09.446Z] S02|dark chocolate|2026-11-13|p1 retry http=500 attemptsMade=0
+[2026-11-28T05:03:09.540Z] S02|dark chocolate|2026-11-14|p1 success total=20
+[2026-11-28T05:03:09.634Z] S02|granola|2026-11-01|p1 success total=24
+[2026-11-28T05:03:09.725Z] S02|granola|2026-11-02|p1 success total=24
+[2026-11-28T05:03:09.814Z] S02|granola|2026-11-03|p1 soft_failure attemptsMade=0
+[2026-11-28T05:03:09.819Z] S02|protein bar|2026-11-14|p1 success total=20
+[2026-11-28T05:03:09.907Z] S02|granola|2026-11-04|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:09.907Z] S02|whey protein|2026-11-09|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:09.913Z] S02|dark chocolate|2026-11-07|p1 success total=20
+[2026-11-28T05:03:09.915Z] S01|protein bar|2026-11-04|p2 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:10.005Z] S02|whey protein|2026-11-10|p1 success total=20
+[2026-11-28T05:03:10.010Z] S02|granola|2026-11-05|p1 success total=24
+[2026-11-28T05:03:10.097Z] S02|granola|2026-11-06|p1 success total=24
+[2026-11-28T05:03:10.099Z] S02|granola|2026-11-07|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:10.189Z] S02|granola|2026-11-08|p1 success total=24
+[2026-11-28T05:03:10.280Z] S02|granola|2026-11-09|p1 retry http=500 attemptsMade=0
+[2026-11-28T05:03:10.375Z] S02|granola|2026-11-10|p1 success total=24
+[2026-11-28T05:03:10.469Z] S02|granola|2026-11-11|p1 soft_failure attemptsMade=0
+[2026-11-28T05:03:10.562Z] S02|granola|2026-11-12|p1 success total=24
+[2026-11-28T05:03:10.657Z] S02|granola|2026-11-13|p1 success total=24
+[2026-11-28T05:03:10.749Z] S02|granola|2026-11-14|p1 success total=24
+[2026-11-28T05:03:10.833Z] S02|energy bar|2026-11-01|p1 success total=24
+[2026-11-28T05:03:10.836Z] S02|muesli|2026-11-09|p1 success total=24
+[2026-11-28T05:03:10.837Z] S02|oats|2026-11-11|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:10.935Z] S02|energy bar|2026-11-02|p1 retry http=500 attemptsMade=0
+[2026-11-28T05:03:10.936Z] S02|granola|2026-11-04|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:10.937Z] S02|energy bar|2026-11-03|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:10.938Z] S02|whey protein|2026-11-08|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:10.938Z] S02|whey protein|2026-11-09|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:11.027Z] S02|energy bar|2026-11-04|p1 success total=24
+[2026-11-28T05:03:11.122Z] S02|energy bar|2026-11-05|p1 success total=24
+[2026-11-28T05:03:11.214Z] S02|energy bar|2026-11-06|p1 success total=24
+[2026-11-28T05:03:11.308Z] S02|energy bar|2026-11-07|p1 success total=24
+[2026-11-28T05:03:11.402Z] S02|energy bar|2026-11-08|p1 success total=24
+[2026-11-28T05:03:11.492Z] S02|energy bar|2026-11-09|p1 success total=24
+[2026-11-28T05:03:11.589Z] S02|energy bar|2026-11-10|p1 success total=24
+[2026-11-28T05:03:11.680Z] S02|energy bar|2026-11-11|p1 success total=24
+[2026-11-28T05:03:11.772Z] S02|energy bar|2026-11-12|p1 success total=24
+[2026-11-28T05:03:11.871Z] S02|energy bar|2026-11-13|p1 success total=24
+[2026-11-28T05:03:11.875Z] S02|oats|2026-11-11|p1 success total=20
+[2026-11-28T05:03:11.961Z] S02|energy bar|2026-11-03|p1 success total=24
+[2026-11-28T05:03:11.962Z] S02|energy bar|2026-11-14|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:11.962Z] S01|protein bar|2026-11-04|p2 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:11.963Z] S02|granola|2026-11-04|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:11.963Z] S02|protein cookies|2026-11-01|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:12.036Z] S02|whey protein|2026-11-09|p1 success total=20
+[2026-11-28T05:03:12.039Z] S02|protein cookies|2026-11-02|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:12.128Z] S02|protein cookies|2026-11-03|p1 soft_failure attemptsMade=0
+[2026-11-28T05:03:12.227Z] S02|protein cookies|2026-11-04|p1 success total=20
+[2026-11-28T05:03:12.319Z] S02|protein cookies|2026-11-05|p1 success total=20
+[2026-11-28T05:03:12.409Z] S02|protein cookies|2026-11-06|p1 success total=20
+[2026-11-28T05:03:12.504Z] S02|protein cookies|2026-11-07|p1 success total=20
+[2026-11-28T05:03:12.595Z] S02|protein cookies|2026-11-08|p1 success total=20
+[2026-11-28T05:03:12.692Z] S02|protein cookies|2026-11-09|p1 success total=20
+[2026-11-28T05:03:12.786Z] S02|protein cookies|2026-11-10|p1 success total=20
+[2026-11-28T05:03:12.876Z] S02|protein cookies|2026-11-11|p1 success total=20
+[2026-11-28T05:03:12.971Z] S02|protein cookies|2026-11-12|p1 success total=20
+[2026-11-28T05:03:13.067Z] S02|protein cookies|2026-11-13|p1 success total=20
+[2026-11-28T05:03:13.072Z] S02|protein cookies|2026-11-02|p1 success total=20
+[2026-11-28T05:03:13.161Z] S02|protein cookies|2026-11-14|p1 success total=20
+[2026-11-28T05:03:13.162Z] S02|trail mix|2026-11-01|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:13.162Z] S02|granola|2026-11-07|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:13.254Z] S02|trail mix|2026-11-02|p1 success total=20
+[2026-11-28T05:03:13.344Z] S02|trail mix|2026-11-03|p1 success total=20
+[2026-11-28T05:03:13.440Z] S02|trail mix|2026-11-04|p1 success total=20
+[2026-11-28T05:03:13.534Z] S02|trail mix|2026-11-05|p1 success total=20
+[2026-11-28T05:03:13.630Z] S02|trail mix|2026-11-06|p1 success total=20
+[2026-11-28T05:03:13.719Z] S02|trail mix|2026-11-07|p1 success total=20
+[2026-11-28T05:03:13.811Z] S02|trail mix|2026-11-08|p1 success total=20
+[2026-11-28T05:03:13.904Z] S02|trail mix|2026-11-09|p1 retry http=500 attemptsMade=0
+[2026-11-28T05:03:14.004Z] S01|protein bar|2026-11-04|p2 success total=20
+[2026-11-28T05:03:14.011Z] S02|trail mix|2026-11-10|p1 success total=20
+[2026-11-28T05:03:14.017Z] S02|protein cookies|2026-11-01|p1 success total=20
+[2026-11-28T05:03:14.019Z] S02|granola|2026-11-04|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:14.020Z] S02|whey protein|2026-11-08|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:14.095Z] S02|trail mix|2026-11-13|p1 success total=20
+[2026-11-28T05:03:14.096Z] S02|trail mix|2026-11-11|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:14.097Z] S02|trail mix|2026-11-12|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:14.186Z] S02|granola|2026-11-07|p1 success total=24
+[2026-11-28T05:03:14.188Z] S02|trail mix|2026-11-14|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:14.278Z] S02|protein shake|2026-11-01|p1 success total=24
+[2026-11-28T05:03:14.370Z] S02|protein shake|2026-11-02|p1 success total=24
+[2026-11-28T05:03:14.463Z] S02|protein shake|2026-11-03|p1 success total=24
+[2026-11-28T05:03:14.558Z] S02|protein shake|2026-11-04|p1 success total=24
+[2026-11-28T05:03:14.648Z] S02|protein shake|2026-11-05|p1 soft_failure attemptsMade=0
+[2026-11-28T05:03:14.740Z] S02|protein shake|2026-11-06|p1 success total=24
+[2026-11-28T05:03:14.831Z] S02|protein shake|2026-11-07|p1 success total=24
+[2026-11-28T05:03:14.927Z] S02|protein shake|2026-11-08|p1 success total=24
+[2026-11-28T05:03:15.022Z] S02|energy bar|2026-11-14|p1 success total=24
+[2026-11-28T05:03:15.029Z] S02|protein shake|2026-11-09|p1 success total=24
+[2026-11-28T05:03:15.119Z] S02|protein shake|2026-11-10|p1 success total=24
+[2026-11-28T05:03:15.121Z] S02|granola|2026-11-04|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:15.122Z] S02|protein shake|2026-11-11|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:15.213Z] S02|protein shake|2026-11-12|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:15.216Z] S02|trail mix|2026-11-01|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:15.226Z] S02|trail mix|2026-11-12|p1 success total=20
+[2026-11-28T05:03:15.301Z] S02|protein shake|2026-11-13|p1 success total=24
+[2026-11-28T05:03:15.395Z] S02|protein shake|2026-11-14|p1 success total=24
+[2026-11-28T05:03:15.488Z] S02|matcha powder|2026-11-01|p1 success total=6
+[2026-11-28T05:03:15.580Z] S02|matcha powder|2026-11-02|p1 success total=6
+[2026-11-28T05:03:15.672Z] S02|matcha powder|2026-11-03|p1 success total=6
+[2026-11-28T05:03:15.763Z] S02|matcha powder|2026-11-04|p1 success total=6
+[2026-11-28T05:03:15.858Z] S02|matcha powder|2026-11-05|p1 success total=6
+[2026-11-28T05:03:15.955Z] S02|matcha powder|2026-11-06|p1 success total=6
+[2026-11-28T05:03:16.046Z] S02|matcha powder|2026-11-07|p1 success total=6
+[2026-11-28T05:03:16.052Z] S02|whey protein|2026-11-08|p1 success total=20
+[2026-11-28T05:03:16.141Z] S02|matcha powder|2026-11-09|p1 success total=6
+[2026-11-28T05:03:16.143Z] S02|trail mix|2026-11-11|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:16.144Z] S02|granola|2026-11-04|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:16.144Z] S02|matcha powder|2026-11-08|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:16.233Z] S02|protein shake|2026-11-12|p1 success total=24
+[2026-11-28T05:03:16.235Z] S02|trail mix|2026-11-14|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:16.236Z] S02|matcha powder|2026-11-10|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:16.324Z] S02|matcha powder|2026-11-11|p1 success total=6
+[2026-11-28T05:03:16.416Z] S02|matcha powder|2026-11-12|p1 success total=6
+[2026-11-28T05:03:16.510Z] S02|matcha powder|2026-11-13|p1 success total=6
+[2026-11-28T05:03:16.602Z] S02|matcha powder|2026-11-14|p1 success total=6
+[2026-11-28T05:03:16.695Z] S03|protein bar|2026-11-01|p1 soft_failure attemptsMade=0
+[2026-11-28T05:03:16.788Z] S03|protein bar|2026-11-02|p1 success total=20
+[2026-11-28T05:03:16.881Z] S03|protein bar|2026-11-03|p1 success total=20
+[2026-11-28T05:03:16.975Z] S03|protein bar|2026-11-04|p1 success total=20
+[2026-11-28T05:03:17.066Z] S03|protein bar|2026-11-05|p1 success total=20
+[2026-11-28T05:03:17.160Z] S03|protein bar|2026-11-06|p1 success total=20
+[2026-11-28T05:03:17.252Z] S02|granola|2026-11-04|p1 success total=24
+[2026-11-28T05:03:17.257Z] S02|trail mix|2026-11-11|p1 success total=20
+[2026-11-28T05:03:17.263Z] S03|protein bar|2026-11-07|p1 success total=20
+[2026-11-28T05:03:17.344Z] S02|trail mix|2026-11-14|p1 success total=20
+[2026-11-28T05:03:17.344Z] S03|protein bar|2026-11-09|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:17.345Z] S03|protein bar|2026-11-08|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:17.345Z] S03|protein bar|2026-11-10|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:17.440Z] S03|protein bar|2026-11-11|p1 success total=20
+[2026-11-28T05:03:17.533Z] S03|protein bar|2026-11-12|p1 success total=20
+[2026-11-28T05:03:17.626Z] S03|protein bar|2026-11-13|p1 success total=20
+[2026-11-28T05:03:17.724Z] S03|protein bar|2026-11-14|p1 success total=20
+[2026-11-28T05:03:17.811Z] S03|peanut butter|2026-11-01|p1 success total=20
+[2026-11-28T05:03:17.904Z] S03|peanut butter|2026-11-02|p1 success total=20
+[2026-11-28T05:03:18.000Z] S03|peanut butter|2026-11-03|p1 success total=20
+[2026-11-28T05:03:18.094Z] S03|peanut butter|2026-11-04|p1 success total=20
+[2026-11-28T05:03:18.187Z] S02|protein shake|2026-11-11|p1 success total=24
+[2026-11-28T05:03:18.193Z] S03|peanut butter|2026-11-05|p1 success total=20
+[2026-11-28T05:03:18.282Z] S02|trail mix|2026-11-01|p1 success total=20
+[2026-11-28T05:03:18.284Z] S02|matcha powder|2026-11-10|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:18.284Z] S03|peanut butter|2026-11-07|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:18.285Z] S03|peanut butter|2026-11-06|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:18.379Z] S03|protein bar|2026-11-08|p1 success total=20
+[2026-11-28T05:03:18.382Z] S03|protein bar|2026-11-10|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:18.388Z] S03|peanut butter|2026-11-08|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:18.469Z] S03|peanut butter|2026-11-09|p1 success total=20
+[2026-11-28T05:03:18.562Z] S03|peanut butter|2026-11-10|p1 success total=20
+[2026-11-28T05:03:18.655Z] S03|peanut butter|2026-11-11|p1 success total=20
+[2026-11-28T05:03:18.746Z] S03|peanut butter|2026-11-12|p1 success total=20
+[2026-11-28T05:03:18.841Z] S03|peanut butter|2026-11-13|p1 success total=20
+[2026-11-28T05:03:18.932Z] S03|peanut butter|2026-11-14|p1 success total=20
+[2026-11-28T05:03:19.028Z] S03|oats|2026-11-01|p1 success total=20
+[2026-11-28T05:03:19.123Z] S03|oats|2026-11-02|p1 success total=20
+[2026-11-28T05:03:19.214Z] S03|oats|2026-11-03|p1 success total=20
+[2026-11-28T05:03:19.219Z] S02|matcha powder|2026-11-08|p1 success total=6
+[2026-11-28T05:03:19.302Z] S03|oats|2026-11-04|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:19.304Z] S03|oats|2026-11-05|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:19.309Z] S03|peanut butter|2026-11-06|p1 success total=20
+[2026-11-28T05:03:19.403Z] S03|oats|2026-11-06|p1 success total=20
+[2026-11-28T05:03:19.405Z] S03|protein bar|2026-11-09|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:19.492Z] S03|oats|2026-11-07|p1 success total=20
+[2026-11-28T05:03:19.587Z] S03|oats|2026-11-08|p1 success total=20
+[2026-11-28T05:03:19.679Z] S03|oats|2026-11-09|p1 success total=20
+[2026-11-28T05:03:19.772Z] S03|oats|2026-11-10|p1 success total=20
+[2026-11-28T05:03:19.866Z] S03|oats|2026-11-11|p1 success total=20
+[2026-11-28T05:03:19.956Z] S03|oats|2026-11-12|p1 success total=20
+[2026-11-28T05:03:20.048Z] S03|oats|2026-11-13|p1 success total=20
+[2026-11-28T05:03:20.143Z] S03|oats|2026-11-14|p1 success total=20
+[2026-11-28T05:03:20.235Z] S03|muesli|2026-11-01|p1 success total=24
+[2026-11-28T05:03:20.331Z] S02|matcha powder|2026-11-10|p1 success total=6
+[2026-11-28T05:03:20.337Z] S03|muesli|2026-11-02|p1 success total=24
+[2026-11-28T05:03:20.424Z] S03|muesli|2026-11-03|p1 success total=24
+[2026-11-28T05:03:20.432Z] S03|protein bar|2026-11-10|p1 success total=20
+[2026-11-28T05:03:20.433Z] S03|muesli|2026-11-04|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:20.513Z] S03|muesli|2026-11-06|p1 success total=24
+[2026-11-28T05:03:20.514Z] S03|muesli|2026-11-05|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:20.604Z] S03|muesli|2026-11-07|p1 success total=24
+[2026-11-28T05:03:20.700Z] S03|muesli|2026-11-08|p1 success total=24
+[2026-11-28T05:03:20.792Z] S03|muesli|2026-11-09|p1 success total=24
+[2026-11-28T05:03:20.884Z] S03|muesli|2026-11-10|p1 success total=24
+[2026-11-28T05:03:20.980Z] S03|muesli|2026-11-11|p1 success total=24
+[2026-11-28T05:03:21.072Z] S03|muesli|2026-11-12|p1 success total=24
+[2026-11-28T05:03:21.166Z] S03|muesli|2026-11-13|p1 success total=24
+[2026-11-28T05:03:21.257Z] S03|muesli|2026-11-14|p1 soft_failure attemptsMade=0
+[2026-11-28T05:03:21.352Z] S03|oats|2026-11-05|p1 success total=20
+[2026-11-28T05:03:21.359Z] S03|whey protein|2026-11-01|p1 success total=20
+[2026-11-28T05:03:21.361Z] S03|peanut butter|2026-11-07|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:21.448Z] S03|whey protein|2026-11-03|p1 success total=20
+[2026-11-28T05:03:21.450Z] S03|whey protein|2026-11-02|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:21.451Z] S03|peanut butter|2026-11-08|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:21.539Z] S03|muesli|2026-11-04|p1 success total=24
+[2026-11-28T05:03:21.540Z] S03|whey protein|2026-11-04|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:21.633Z] S03|whey protein|2026-11-05|p1 success total=20
+[2026-11-28T05:03:21.727Z] S03|whey protein|2026-11-06|p1 success total=20
+[2026-11-28T05:03:21.820Z] S03|whey protein|2026-11-07|p1 success total=20
+[2026-11-28T05:03:21.909Z] S03|whey protein|2026-11-08|p1 success total=20
+[2026-11-28T05:03:22.006Z] S03|whey protein|2026-11-09|p1 success total=20
+[2026-11-28T05:03:22.101Z] S03|whey protein|2026-11-10|p1 success total=20
+[2026-11-28T05:03:22.194Z] S03|whey protein|2026-11-11|p1 success total=20
+[2026-11-28T05:03:22.286Z] S03|whey protein|2026-11-12|p1 success total=20
+[2026-11-28T05:03:22.379Z] S03|whey protein|2026-11-13|p1 success total=20
+[2026-11-28T05:03:22.386Z] S03|oats|2026-11-04|p1 success total=20
+[2026-11-28T05:03:22.477Z] S03|peanut butter|2026-11-07|p1 success total=20
+[2026-11-28T05:03:22.479Z] S03|peanut butter|2026-11-08|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:22.480Z] S03|whey protein|2026-11-14|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:22.480Z] S03|protein bar|2026-11-09|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:22.481Z] S03|dark chocolate|2026-11-01|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:22.567Z] S03|whey protein|2026-11-04|p1 success total=20
+[2026-11-28T05:03:22.569Z] S03|dark chocolate|2026-11-02|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:22.570Z] S03|muesli|2026-11-05|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:22.657Z] S03|dark chocolate|2026-11-03|p1 success total=20
+[2026-11-28T05:03:22.753Z] S03|dark chocolate|2026-11-04|p1 success total=20
+[2026-11-28T05:03:22.844Z] S03|dark chocolate|2026-11-05|p1 success total=20
+[2026-11-28T05:03:22.939Z] S03|dark chocolate|2026-11-06|p1 success total=20
+[2026-11-28T05:03:23.032Z] S03|dark chocolate|2026-11-07|p1 success total=20
+[2026-11-28T05:03:23.126Z] S03|dark chocolate|2026-11-08|p1 success total=20
+[2026-11-28T05:03:23.218Z] S03|dark chocolate|2026-11-09|p1 success total=20
+[2026-11-28T05:03:23.312Z] S03|dark chocolate|2026-11-10|p1 success total=20
+[2026-11-28T05:03:23.405Z] S03|dark chocolate|2026-11-11|p1 success total=20
+[2026-11-28T05:03:23.500Z] S03|peanut butter|2026-11-08|p1 success total=20
+[2026-11-28T05:03:23.504Z] S03|dark chocolate|2026-11-12|p1 success total=20
+[2026-11-28T05:03:23.509Z] S03|whey protein|2026-11-02|p1 success total=20
+[2026-11-28T05:03:23.571Z] S03|dark chocolate|2026-11-01|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:23.594Z] S03|dark chocolate|2026-11-13|p1 success total=20
+[2026-11-28T05:03:23.596Z] S03|granola|2026-11-01|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:23.597Z] S03|dark chocolate|2026-11-14|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:23.666Z] S03|muesli|2026-11-05|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:23.687Z] S01|peanut butter|2026-11-02|p2 success total=20
+[2026-11-28T05:03:23.781Z] S03|granola|2026-11-02|p1 success total=24
+[2026-11-28T05:03:23.873Z] S01|peanut butter|2026-11-02|p3 success total=20
+[2026-11-28T05:03:23.967Z] S03|granola|2026-11-03|p1 success total=24
+[2026-11-28T05:03:24.060Z] S03|granola|2026-11-04|p1 success total=24
+[2026-11-28T05:03:24.155Z] S03|granola|2026-11-05|p1 success total=24
+[2026-11-28T05:03:24.244Z] S03|granola|2026-11-06|p1 success total=24
+[2026-11-28T05:03:24.338Z] S03|granola|2026-11-07|p1 success total=24
+[2026-11-28T05:03:24.432Z] S03|granola|2026-11-08|p1 success total=24
+[2026-11-28T05:03:24.526Z] S03|protein bar|2026-11-09|p1 success total=20
+[2026-11-28T05:03:24.533Z] S03|granola|2026-11-09|p1 success total=24
+[2026-11-28T05:03:24.620Z] S03|dark chocolate|2026-11-14|p1 success total=20
+[2026-11-28T05:03:24.621Z] S03|granola|2026-11-10|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:24.622Z] S03|granola|2026-11-11|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:24.711Z] S03|granola|2026-11-12|p1 retry http=500 attemptsMade=0
+[2026-11-28T05:03:24.713Z] S03|muesli|2026-11-05|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:24.809Z] S03|granola|2026-11-13|p1 success total=24
+[2026-11-28T05:03:24.897Z] S03|granola|2026-11-14|p1 success total=24
+[2026-11-28T05:03:24.991Z] S03|energy bar|2026-11-01|p1 success total=24
+[2026-11-28T05:03:25.081Z] S03|energy bar|2026-11-02|p1 success total=24
+[2026-11-28T05:03:25.176Z] S03|energy bar|2026-11-03|p1 success total=24
+[2026-11-28T05:03:25.269Z] S03|energy bar|2026-11-04|p1 success total=24
+[2026-11-28T05:03:25.364Z] S03|energy bar|2026-11-05|p1 success total=24
+[2026-11-28T05:03:25.451Z] S03|energy bar|2026-11-06|p1 success total=24
+[2026-11-28T05:03:25.549Z] S03|energy bar|2026-11-07|p1 success total=24
+[2026-11-28T05:03:25.556Z] S03|whey protein|2026-11-14|p1 soft_failure attemptsMade=0
+[2026-11-28T05:03:25.643Z] S03|granola|2026-11-11|p1 success total=24
+[2026-11-28T05:03:25.645Z] S03|energy bar|2026-11-08|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:25.646Z] S03|energy bar|2026-11-09|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:25.647Z] S03|granola|2026-11-01|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:25.647Z] S03|dark chocolate|2026-11-02|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:25.734Z] S03|energy bar|2026-11-10|p1 success total=24
+[2026-11-28T05:03:25.827Z] S03|energy bar|2026-11-11|p1 success total=24
+[2026-11-28T05:03:25.920Z] S03|energy bar|2026-11-12|p1 success total=24
+[2026-11-28T05:03:26.016Z] S03|energy bar|2026-11-13|p1 success total=24
+[2026-11-28T05:03:26.110Z] S03|energy bar|2026-11-14|p1 success total=24
+[2026-11-28T05:03:26.202Z] S03|protein cookies|2026-11-01|p1 success total=20
+[2026-11-28T05:03:26.296Z] S03|protein cookies|2026-11-02|p1 success total=20
+[2026-11-28T05:03:26.389Z] S03|protein cookies|2026-11-03|p1 success total=20
+[2026-11-28T05:03:26.489Z] S03|protein cookies|2026-11-04|p1 success total=20
+[2026-11-28T05:03:26.576Z] S03|protein cookies|2026-11-05|p1 success total=20
+[2026-11-28T05:03:26.670Z] S03|dark chocolate|2026-11-01|p1 success total=20
+[2026-11-28T05:03:26.676Z] S03|protein cookies|2026-11-06|p1 success total=20
+[2026-11-28T05:03:26.765Z] S03|protein cookies|2026-11-07|p1 success total=20
+[2026-11-28T05:03:26.766Z] S03|muesli|2026-11-05|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:26.771Z] S03|protein cookies|2026-11-08|p1 soft_failure attemptsMade=0
+[2026-11-28T05:03:26.851Z] S03|protein cookies|2026-11-10|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:26.857Z] S03|protein cookies|2026-11-09|p1 success total=20
+[2026-11-28T05:03:26.948Z] S03|protein cookies|2026-11-11|p1 success total=20
+[2026-11-28T05:03:27.043Z] S03|protein cookies|2026-11-12|p1 success total=20
+[2026-11-28T05:03:27.134Z] S03|protein cookies|2026-11-13|p1 success total=20
+[2026-11-28T05:03:27.226Z] S03|protein cookies|2026-11-14|p1 success total=20
+[2026-11-28T05:03:27.319Z] S03|trail mix|2026-11-01|p1 success total=20
+[2026-11-28T05:03:27.413Z] S03|trail mix|2026-11-02|p1 soft_failure attemptsMade=0
+[2026-11-28T05:03:27.509Z] S03|trail mix|2026-11-03|p1 success total=20
+[2026-11-28T05:03:27.601Z] S03|trail mix|2026-11-04|p1 success total=20
+[2026-11-28T05:03:27.693Z] S03|trail mix|2026-11-05|p1 success total=20
+[2026-11-28T05:03:27.697Z] S03|granola|2026-11-10|p1 retry http=500 attemptsMade=0
+[2026-11-28T05:03:27.698Z] S03|granola|2026-11-01|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:27.698Z] S03|dark chocolate|2026-11-02|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:27.785Z] S03|muesli|2026-11-05|p1 success total=24
+[2026-11-28T05:03:27.786Z] S03|trail mix|2026-11-06|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:27.786Z] S03|trail mix|2026-11-07|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:27.874Z] S03|trail mix|2026-11-08|p1 success total=20
+[2026-11-28T05:03:27.875Z] S03|protein cookies|2026-11-10|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:27.969Z] S03|trail mix|2026-11-09|p1 success total=20
+[2026-11-28T05:03:28.061Z] S03|trail mix|2026-11-10|p1 success total=20
+[2026-11-28T05:03:28.177Z] S03|trail mix|2026-11-11|p1 success total=20
+[2026-11-28T05:03:28.247Z] S03|trail mix|2026-11-12|p1 success total=20
+[2026-11-28T05:03:28.341Z] S03|trail mix|2026-11-13|p1 success total=20
+[2026-11-28T05:03:28.438Z] S03|trail mix|2026-11-14|p1 success total=20
+[2026-11-28T05:03:28.532Z] S03|protein shake|2026-11-01|p1 success total=24
+[2026-11-28T05:03:28.626Z] S03|protein shake|2026-11-02|p1 success total=24
+[2026-11-28T05:03:28.718Z] S03|protein shake|2026-11-03|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:28.725Z] S03|granola|2026-11-01|p1 success total=24
+[2026-11-28T05:03:28.732Z] S03|energy bar|2026-11-09|p1 success total=24
+[2026-11-28T05:03:28.733Z] S03|energy bar|2026-11-08|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:28.793Z] S03|dark chocolate|2026-11-02|p1 success total=20
+[2026-11-28T05:03:28.799Z] S03|protein shake|2026-11-04|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:28.800Z] S03|protein shake|2026-11-05|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:28.887Z] S03|protein shake|2026-11-06|p1 success total=24
+[2026-11-28T05:03:28.889Z] S03|protein cookies|2026-11-10|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:28.984Z] S03|protein shake|2026-11-07|p1 success total=24
+[2026-11-28T05:03:29.077Z] S03|protein shake|2026-11-08|p1 success total=24
+[2026-11-28T05:03:29.170Z] S03|protein shake|2026-11-09|p1 soft_failure attemptsMade=0
+[2026-11-28T05:03:29.263Z] S03|protein shake|2026-11-10|p1 success total=24
+[2026-11-28T05:03:29.356Z] S03|protein shake|2026-11-11|p1 success total=24
+[2026-11-28T05:03:29.452Z] S03|protein shake|2026-11-12|p1 success total=24
+[2026-11-28T05:03:29.543Z] S03|protein shake|2026-11-13|p1 success total=24
+[2026-11-28T05:03:29.635Z] S03|protein shake|2026-11-14|p1 success total=24
+[2026-11-28T05:03:29.726Z] S03|matcha powder|2026-11-01|p1 success total=6
+[2026-11-28T05:03:29.830Z] S03|trail mix|2026-11-06|p1 success total=20
+[2026-11-28T05:03:29.836Z] S03|matcha powder|2026-11-02|p1 success total=6
+[2026-11-28T05:03:29.910Z] S03|matcha powder|2026-11-03|p1 success total=6
+[2026-11-28T05:03:29.911Z] S03|matcha powder|2026-11-04|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:30.005Z] S03|matcha powder|2026-11-05|p1 success total=6
+[2026-11-28T05:03:30.099Z] S03|matcha powder|2026-11-06|p1 success total=6
+[2026-11-28T05:03:30.194Z] S03|matcha powder|2026-11-07|p1 success total=6
+[2026-11-28T05:03:30.286Z] S03|matcha powder|2026-11-08|p1 success total=6
+[2026-11-28T05:03:30.380Z] S03|matcha powder|2026-11-09|p1 success total=6
+[2026-11-28T05:03:30.473Z] S03|matcha powder|2026-11-10|p1 success total=6
+[2026-11-28T05:03:30.566Z] S03|matcha powder|2026-11-11|p1 success total=6
+[2026-11-28T05:03:30.661Z] S03|matcha powder|2026-11-12|p1 success total=6
+[2026-11-28T05:03:30.756Z] S03|matcha powder|2026-11-13|p1 success total=6
+[2026-11-28T05:03:30.853Z] S03|trail mix|2026-11-07|p1 soft_failure attemptsMade=0
+[2026-11-28T05:03:30.870Z] S03|protein shake|2026-11-05|p1 success total=24
+[2026-11-28T05:03:30.884Z] S03|matcha powder|2026-11-14|p1 success total=6
+[2026-11-28T05:03:30.944Z] S04|protein bar|2026-11-01|p1 success total=20
+[2026-11-28T05:03:30.946Z] S04|protein bar|2026-11-02|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:30.947Z] S04|protein bar|2026-11-03|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:31.032Z] S04|protein bar|2026-11-04|p1 success total=20
+[2026-11-28T05:03:31.126Z] S04|protein bar|2026-11-05|p1 success total=20
+[2026-11-28T05:03:31.221Z] S04|protein bar|2026-11-06|p1 success total=20
+[2026-11-28T05:03:31.316Z] S04|protein bar|2026-11-07|p1 success total=20
+[2026-11-28T05:03:31.408Z] S04|protein bar|2026-11-08|p1 soft_failure attemptsMade=0
+[2026-11-28T05:03:31.501Z] S04|protein bar|2026-11-09|p1 success total=20
+[2026-11-28T05:03:31.596Z] S04|protein bar|2026-11-10|p1 success total=20
+[2026-11-28T05:03:31.689Z] S04|protein bar|2026-11-11|p1 success total=20
+[2026-11-28T05:03:31.786Z] S03|protein shake|2026-11-03|p1 success total=24
+[2026-11-28T05:03:31.791Z] S04|protein bar|2026-11-12|p1 success total=20
+[2026-11-28T05:03:31.792Z] S03|energy bar|2026-11-08|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:31.871Z] S04|protein bar|2026-11-14|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:31.875Z] S03|protein shake|2026-11-04|p1 success total=24
+[2026-11-28T05:03:31.876Z] S04|protein bar|2026-11-13|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:31.973Z] S03|protein cookies|2026-11-10|p1 soft_failure attemptsMade=0
+[2026-11-28T05:03:31.975Z] S04|peanut butter|2026-11-01|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:31.976Z] S04|protein bar|2026-11-02|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:31.977Z] S03|matcha powder|2026-11-04|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:32.061Z] S04|peanut butter|2026-11-02|p1 success total=20
+[2026-11-28T05:03:32.154Z] S04|peanut butter|2026-11-03|p1 success total=20
+[2026-11-28T05:03:32.250Z] S04|peanut butter|2026-11-04|p1 success total=20
+[2026-11-28T05:03:32.341Z] S04|peanut butter|2026-11-05|p1 success total=20
+[2026-11-28T05:03:32.434Z] S04|peanut butter|2026-11-06|p1 success total=20
+[2026-11-28T05:03:32.528Z] S04|peanut butter|2026-11-07|p1 success total=20
+[2026-11-28T05:03:32.621Z] S04|peanut butter|2026-11-08|p1 success total=20
+[2026-11-28T05:03:32.713Z] S04|peanut butter|2026-11-09|p1 success total=20
+[2026-11-28T05:03:32.807Z] S04|peanut butter|2026-11-10|p1 soft_failure attemptsMade=0
+[2026-11-28T05:03:32.903Z] S03|energy bar|2026-11-08|p1 success total=24
+[2026-11-28T05:03:32.909Z] S04|peanut butter|2026-11-11|p1 success total=20
+[2026-11-28T05:03:32.990Z] S04|peanut butter|2026-11-12|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:32.997Z] S04|peanut butter|2026-11-01|p1 success total=20
+[2026-11-28T05:03:32.999Z] S04|peanut butter|2026-11-13|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:33.070Z] S03|matcha powder|2026-11-04|p1 soft_failure attemptsMade=0
+[2026-11-28T05:03:33.082Z] S04|peanut butter|2026-11-14|p1 success total=20
+[2026-11-28T05:03:33.158Z] S04|oats|2026-11-01|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:33.160Z] S04|oats|2026-11-02|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:33.880Z] S04|protein bar|2026-11-14|p1 success total=20
+[2026-11-28T05:03:33.893Z] S04|oats|2026-11-03|p1 success total=20
+[2026-11-28T05:03:33.907Z] S04|oats|2026-11-04|p1 success total=20
+[2026-11-28T05:03:33.922Z] S04|oats|2026-11-05|p1 success total=20
+[2026-11-28T05:03:33.932Z] S04|oats|2026-11-06|p1 success total=20
+[2026-11-28T05:03:33.943Z] S04|oats|2026-11-07|p1 success total=20
+[2026-11-28T05:03:33.954Z] S04|oats|2026-11-08|p1 success total=20
+[2026-11-28T05:03:33.959Z] S04|protein bar|2026-11-03|p1 success total=20
+[2026-11-28T05:03:33.969Z] S04|oats|2026-11-09|p1 soft_failure attemptsMade=0
+[2026-11-28T05:03:34.003Z] S04|oats|2026-11-11|p1 retry http=500 attemptsMade=0
+[2026-11-28T05:03:34.005Z] S04|protein bar|2026-11-02|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:34.007Z] S04|oats|2026-11-10|p1 success total=20
+[2026-11-28T05:03:34.099Z] S04|oats|2026-11-13|p1 success total=20
+[2026-11-28T05:03:34.100Z] S04|peanut butter|2026-11-12|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:34.101Z] S04|oats|2026-11-12|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:34.189Z] S04|oats|2026-11-14|p1 success total=20
+[2026-11-28T05:03:34.280Z] S04|muesli|2026-11-01|p1 success total=24
+[2026-11-28T05:03:34.378Z] S04|muesli|2026-11-02|p1 success total=24
+[2026-11-28T05:03:34.472Z] S04|muesli|2026-11-03|p1 success total=24
+[2026-11-28T05:03:34.566Z] S04|muesli|2026-11-04|p1 success total=24
+[2026-11-28T05:03:34.659Z] S04|muesli|2026-11-05|p1 success total=24
+[2026-11-28T05:03:34.750Z] S04|muesli|2026-11-06|p1 success total=24
+[2026-11-28T05:03:34.846Z] S04|muesli|2026-11-07|p1 success total=24
+[2026-11-28T05:03:34.938Z] S04|muesli|2026-11-08|p1 success total=24
+[2026-11-28T05:03:34.944Z] S04|protein bar|2026-11-13|p1 success total=20
+[2026-11-28T05:03:35.029Z] S04|peanut butter|2026-11-13|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:35.030Z] S04|protein bar|2026-11-02|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:35.037Z] S04|muesli|2026-11-09|p1 success total=24
+[2026-11-28T05:03:35.039Z] S04|muesli|2026-11-10|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:35.120Z] S04|muesli|2026-11-11|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:35.125Z] S04|peanut butter|2026-11-12|p1 success total=20
+[2026-11-28T05:03:35.220Z] S04|muesli|2026-11-12|p1 success total=24
+[2026-11-28T05:03:35.223Z] S04|oats|2026-11-01|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:35.224Z] S04|oats|2026-11-02|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:35.310Z] S04|muesli|2026-11-13|p1 success total=24
+[2026-11-28T05:03:35.406Z] S04|muesli|2026-11-14|p1 success total=24
+[2026-11-28T05:03:35.499Z] S04|whey protein|2026-11-01|p1 success total=20
+[2026-11-28T05:03:35.591Z] S04|whey protein|2026-11-02|p1 success total=20
+[2026-11-28T05:03:35.684Z] S04|whey protein|2026-11-03|p1 success total=20
+[2026-11-28T05:03:35.775Z] S04|whey protein|2026-11-04|p1 soft_failure attemptsMade=0
+[2026-11-28T05:03:35.868Z] S04|whey protein|2026-11-05|p1 success total=20
+[2026-11-28T05:03:35.963Z] S04|whey protein|2026-11-06|p1 success total=20
+[2026-11-28T05:03:36.059Z] S04|whey protein|2026-11-07|p1 success total=20
+[2026-11-28T05:03:36.066Z] S04|peanut butter|2026-11-13|p1 success total=20
+[2026-11-28T05:03:36.153Z] S04|whey protein|2026-11-08|p1 success total=20
+[2026-11-28T05:03:36.155Z] S04|whey protein|2026-11-09|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:36.243Z] S04|whey protein|2026-11-10|p1 success total=20
+[2026-11-28T05:03:36.335Z] S04|whey protein|2026-11-11|p1 success total=20
+[2026-11-28T05:03:36.429Z] S04|whey protein|2026-11-12|p1 success total=20
+[2026-11-28T05:03:36.523Z] S04|whey protein|2026-11-13|p1 success total=20
+[2026-11-28T05:03:36.615Z] S04|whey protein|2026-11-14|p1 success total=20
+[2026-11-28T05:03:36.710Z] S04|dark chocolate|2026-11-01|p1 success total=20
+[2026-11-28T05:03:36.804Z] S04|dark chocolate|2026-11-02|p1 success total=20
+[2026-11-28T05:03:36.926Z] S04|dark chocolate|2026-11-03|p1 success total=20
+[2026-11-28T05:03:36.985Z] S04|dark chocolate|2026-11-04|p1 retry http=500 attemptsMade=0
+[2026-11-28T05:03:37.082Z] S04|dark chocolate|2026-11-05|p1 success total=20
+[2026-11-28T05:03:37.088Z] S04|muesli|2026-11-10|p1 soft_failure attemptsMade=0
+[2026-11-28T05:03:37.179Z] S04|dark chocolate|2026-11-07|p1 success total=20
+[2026-11-28T05:03:37.180Z] S04|oats|2026-11-12|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:37.185Z] S04|dark chocolate|2026-11-06|p1 success total=20
+[2026-11-28T05:03:37.187Z] S04|muesli|2026-11-11|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:37.271Z] S04|dark chocolate|2026-11-08|p1 success total=20
+[2026-11-28T05:03:37.272Z] S04|dark chocolate|2026-11-09|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:37.273Z] S04|oats|2026-11-01|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:37.274Z] S04|oats|2026-11-02|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:37.361Z] S04|dark chocolate|2026-11-10|p1 success total=20
+[2026-11-28T05:03:37.455Z] S04|dark chocolate|2026-11-11|p1 retry http=500 attemptsMade=0
+[2026-11-28T05:03:37.548Z] S04|dark chocolate|2026-11-12|p1 success total=20
+[2026-11-28T05:03:37.643Z] S04|dark chocolate|2026-11-13|p1 success total=20
+[2026-11-28T05:03:37.737Z] S04|dark chocolate|2026-11-14|p1 success total=20
+[2026-11-28T05:03:37.829Z] S04|granola|2026-11-01|p1 success total=24
+[2026-11-28T05:03:37.923Z] S04|granola|2026-11-02|p1 success total=24
+[2026-11-28T05:03:38.016Z] S04|granola|2026-11-03|p1 success total=24
+[2026-11-28T05:03:38.111Z] S04|granola|2026-11-04|p1 success total=24
+[2026-11-28T05:03:38.117Z] S04|protein bar|2026-11-02|p1 success total=20
+[2026-11-28T05:03:38.205Z] S04|granola|2026-11-05|p1 retry http=500 attemptsMade=0
+[2026-11-28T05:03:38.207Z] S04|oats|2026-11-12|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:38.208Z] S04|granola|2026-11-06|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:38.296Z] S04|dark chocolate|2026-11-09|p1 success total=20
+[2026-11-28T05:03:38.297Z] S04|granola|2026-11-07|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:38.375Z] S04|oats|2026-11-01|p1 success total=20
+[2026-11-28T05:03:38.380Z] S04|granola|2026-11-08|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:38.467Z] S04|granola|2026-11-09|p1 success total=24
+[2026-11-28T05:03:38.559Z] S04|granola|2026-11-10|p1 success total=24
+[2026-11-28T05:03:38.651Z] S04|granola|2026-11-11|p1 success total=24
+[2026-11-28T05:03:38.746Z] S04|granola|2026-11-12|p1 success total=24
+[2026-11-28T05:03:38.842Z] S04|granola|2026-11-13|p1 success total=24
+[2026-11-28T05:03:38.934Z] S04|granola|2026-11-14|p1 success total=24
+[2026-11-28T05:03:39.028Z] S04|energy bar|2026-11-01|p1 success total=24
+[2026-11-28T05:03:39.120Z] S04|energy bar|2026-11-02|p1 retry http=500 attemptsMade=0
+[2026-11-28T05:03:39.216Z] S04|energy bar|2026-11-03|p1 success total=24
+[2026-11-28T05:03:39.223Z] S04|muesli|2026-11-11|p1 success total=24
+[2026-11-28T05:03:39.224Z] S04|whey protein|2026-11-09|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:39.309Z] S04|energy bar|2026-11-04|p1 success total=24
+[2026-11-28T05:03:39.311Z] S04|energy bar|2026-11-05|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:39.396Z] S04|energy bar|2026-11-06|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:39.403Z] S04|granola|2026-11-08|p1 success total=24
+[2026-11-28T05:03:39.404Z] S04|granola|2026-11-07|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:39.494Z] S04|energy bar|2026-11-07|p1 success total=24
+[2026-11-28T05:03:39.586Z] S04|energy bar|2026-11-08|p1 success total=24
+[2026-11-28T05:03:39.679Z] S04|energy bar|2026-11-09|p1 success total=24
+[2026-11-28T05:03:39.773Z] S04|energy bar|2026-11-10|p1 success total=24
+[2026-11-28T05:03:39.866Z] S04|energy bar|2026-11-11|p1 soft_failure attemptsMade=0
+[2026-11-28T05:03:39.958Z] S04|energy bar|2026-11-12|p1 success total=24
+[2026-11-28T05:03:40.053Z] S04|energy bar|2026-11-13|p1 success total=24
+[2026-11-28T05:03:40.145Z] S04|energy bar|2026-11-14|p1 success total=24
+[2026-11-28T05:03:40.243Z] S04|protein cookies|2026-11-01|p1 success total=20
+[2026-11-28T05:03:40.250Z] S04|granola|2026-11-06|p1 success total=24
+[2026-11-28T05:03:40.338Z] S04|protein cookies|2026-11-02|p1 success total=20
+[2026-11-28T05:03:40.344Z] S04|whey protein|2026-11-09|p1 success total=20
+[2026-11-28T05:03:40.346Z] S04|protein cookies|2026-11-03|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:40.347Z] S04|oats|2026-11-02|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:40.433Z] S04|protein cookies|2026-11-05|p1 success total=20
+[2026-11-28T05:03:40.435Z] S04|protein cookies|2026-11-04|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:40.436Z] S04|energy bar|2026-11-06|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:40.523Z] S04|protein cookies|2026-11-06|p1 success total=20
+[2026-11-28T05:03:40.617Z] S04|protein cookies|2026-11-07|p1 success total=20
+[2026-11-28T05:03:40.706Z] S04|protein cookies|2026-11-08|p1 success total=20
+[2026-11-28T05:03:40.796Z] S04|protein cookies|2026-11-09|p1 success total=20
+[2026-11-28T05:03:40.897Z] S04|protein cookies|2026-11-10|p1 success total=20
+[2026-11-28T05:03:40.986Z] S04|protein cookies|2026-11-11|p1 success total=20
+[2026-11-28T05:03:41.079Z] S04|protein cookies|2026-11-12|p1 success total=20
+[2026-11-28T05:03:41.173Z] S04|protein cookies|2026-11-13|p1 success total=20
+[2026-11-28T05:03:41.268Z] S04|oats|2026-11-12|p1 success total=20
+[2026-11-28T05:03:41.274Z] S04|protein cookies|2026-11-14|p1 success total=20
+[2026-11-28T05:03:41.361Z] S04|trail mix|2026-11-02|p1 success total=20
+[2026-11-28T05:03:41.363Z] S04|trail mix|2026-11-01|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:41.448Z] S04|granola|2026-11-07|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:41.454Z] S04|trail mix|2026-11-03|p1 soft_failure attemptsMade=0
+[2026-11-28T05:03:41.548Z] S04|protein cookies|2026-11-04|p1 success total=20
+[2026-11-28T05:03:41.549Z] S04|trail mix|2026-11-04|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:41.642Z] S04|trail mix|2026-11-05|p1 success total=20
+[2026-11-28T05:03:41.733Z] S04|trail mix|2026-11-06|p1 success total=20
+[2026-11-28T05:03:41.827Z] S04|trail mix|2026-11-07|p1 success total=20
+[2026-11-28T05:03:41.919Z] S04|trail mix|2026-11-08|p1 success total=20
+[2026-11-28T05:03:42.010Z] S04|trail mix|2026-11-09|p1 success total=20
+[2026-11-28T05:03:42.102Z] S04|trail mix|2026-11-10|p1 success total=20
+[2026-11-28T05:03:42.196Z] S04|trail mix|2026-11-11|p1 success total=20
+[2026-11-28T05:03:42.290Z] S04|trail mix|2026-11-12|p1 retry http=500 attemptsMade=0
+[2026-11-28T05:03:42.381Z] S04|energy bar|2026-11-05|p1 success total=24
+[2026-11-28T05:03:42.386Z] S04|trail mix|2026-11-13|p1 soft_failure attemptsMade=0
+[2026-11-28T05:03:42.388Z] S04|oats|2026-11-02|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:42.472Z] S04|protein shake|2026-11-01|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:42.478Z] S04|trail mix|2026-11-14|p1 success total=20
+[2026-11-28T05:03:42.480Z] S04|energy bar|2026-11-06|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:42.565Z] S04|protein shake|2026-11-02|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:42.572Z] S04|trail mix|2026-11-04|p1 success total=20
+[2026-11-28T05:03:42.665Z] S04|protein shake|2026-11-03|p1 success total=24
+[2026-11-28T05:03:42.755Z] S04|protein shake|2026-11-04|p1 success total=24
+[2026-11-28T05:03:42.847Z] S04|protein shake|2026-11-05|p1 success total=24
+[2026-11-28T05:03:42.938Z] S04|protein shake|2026-11-06|p1 success total=24
+[2026-11-28T05:03:43.032Z] S04|protein shake|2026-11-07|p1 success total=24
+[2026-11-28T05:03:43.126Z] S04|protein shake|2026-11-08|p1 success total=24
+[2026-11-28T05:03:43.217Z] S04|protein shake|2026-11-09|p1 success total=24
+[2026-11-28T05:03:43.310Z] S04|protein shake|2026-11-10|p1 success total=24
+[2026-11-28T05:03:43.405Z] S04|protein shake|2026-11-11|p1 success total=24
+[2026-11-28T05:03:43.411Z] S04|protein cookies|2026-11-03|p1 success total=20
+[2026-11-28T05:03:43.492Z] S04|protein shake|2026-11-12|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:43.492Z] S04|oats|2026-11-02|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:43.497Z] S04|protein shake|2026-11-01|p1 success total=24
+[2026-11-28T05:03:43.499Z] S04|granola|2026-11-07|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:43.503Z] S04|protein shake|2026-11-13|p1 success total=24
+[2026-11-28T05:03:43.566Z] S04|energy bar|2026-11-06|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:43.588Z] S04|matcha powder|2026-11-01|p1 success total=6
+[2026-11-28T05:03:43.590Z] S04|protein shake|2026-11-14|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:43.680Z] S04|matcha powder|2026-11-02|p1 success total=6
+[2026-11-28T05:03:43.772Z] S04|matcha powder|2026-11-03|p1 success total=6
+[2026-11-28T05:03:43.868Z] S04|matcha powder|2026-11-04|p1 success total=6
+[2026-11-28T05:03:43.960Z] S04|matcha powder|2026-11-05|p1 success total=6
+[2026-11-28T05:03:44.049Z] S04|matcha powder|2026-11-06|p1 success total=6
+[2026-11-28T05:03:44.143Z] S04|matcha powder|2026-11-07|p1 success total=6
+[2026-11-28T05:03:44.237Z] S04|matcha powder|2026-11-08|p1 success total=6
+[2026-11-28T05:03:44.328Z] S04|matcha powder|2026-11-09|p1 retry http=500 attemptsMade=0
+[2026-11-28T05:03:44.422Z] S04|matcha powder|2026-11-10|p1 success total=6
+[2026-11-28T05:03:44.428Z] S04|trail mix|2026-11-01|p1 soft_failure attemptsMade=0
+[2026-11-28T05:03:44.518Z] S04|oats|2026-11-02|p1 success total=20
+[2026-11-28T05:03:44.519Z] S04|matcha powder|2026-11-11|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:44.519Z] S04|matcha powder|2026-11-12|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:44.594Z] S04|granola|2026-11-07|p1 success total=24
+[2026-11-28T05:03:44.599Z] S04|matcha powder|2026-11-13|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:44.600Z] S04|protein shake|2026-11-02|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:44.600Z] S04|energy bar|2026-11-06|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:44.689Z] S04|matcha powder|2026-11-14|p1 success total=6
+[2026-11-28T05:03:44.782Z] S05|protein bar|2026-11-01|p1 soft_failure attemptsMade=0
+[2026-11-28T05:03:44.873Z] S05|protein bar|2026-11-02|p1 success total=20
+[2026-11-28T05:03:44.965Z] S05|protein bar|2026-11-03|p1 success total=20
+[2026-11-28T05:03:45.056Z] S05|protein bar|2026-11-04|p1 success total=20
+[2026-11-28T05:03:45.148Z] S05|protein bar|2026-11-05|p1 success total=20
+[2026-11-28T05:03:45.241Z] S05|protein bar|2026-11-06|p1 success total=20
+[2026-11-28T05:03:45.338Z] S05|protein bar|2026-11-07|p1 success total=20
+[2026-11-28T05:03:45.428Z] S05|protein bar|2026-11-08|p1 success total=20
+[2026-11-28T05:03:45.521Z] S05|protein bar|2026-11-09|p1 success total=20
+[2026-11-28T05:03:45.614Z] S04|matcha powder|2026-11-12|p1 success total=6
+[2026-11-28T05:03:45.619Z] S05|protein bar|2026-11-10|p1 success total=20
+[2026-11-28T05:03:45.703Z] S04|matcha powder|2026-11-13|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:45.704Z] S05|protein bar|2026-11-12|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:45.710Z] S05|protein bar|2026-11-11|p1 success total=20
+[2026-11-28T05:03:45.711Z] S04|protein shake|2026-11-02|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:45.799Z] S05|protein bar|2026-11-13|p1 success total=20
+[2026-11-28T05:03:45.892Z] S05|protein bar|2026-11-14|p1 success total=20
+[2026-11-28T05:03:45.983Z] S05|peanut butter|2026-11-01|p1 success total=20
+[2026-11-28T05:03:46.073Z] S05|peanut butter|2026-11-02|p1 success total=20
+[2026-11-28T05:03:46.170Z] S05|peanut butter|2026-11-03|p1 success total=20
+[2026-11-28T05:03:46.264Z] S05|peanut butter|2026-11-04|p1 success total=20
+[2026-11-28T05:03:46.357Z] S05|peanut butter|2026-11-05|p1 success total=20
+[2026-11-28T05:03:46.448Z] S01|peanut butter|2026-11-03|p2 success total=20
+[2026-11-28T05:03:46.548Z] S04|protein shake|2026-11-12|p1 success total=24
+[2026-11-28T05:03:46.554Z] S05|peanut butter|2026-11-06|p1 success total=20
+[2026-11-28T05:03:46.633Z] S01|peanut butter|2026-11-03|p3 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:46.634Z] S04|protein shake|2026-11-14|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:46.639Z] S05|peanut butter|2026-11-07|p1 soft_failure attemptsMade=0
+[2026-11-28T05:03:46.731Z] S04|protein shake|2026-11-02|p1 success total=24
+[2026-11-28T05:03:46.733Z] S05|peanut butter|2026-11-08|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:46.734Z] S04|matcha powder|2026-11-13|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:46.821Z] S05|peanut butter|2026-11-09|p1 success total=20
+[2026-11-28T05:03:46.915Z] S05|peanut butter|2026-11-10|p1 success total=20
+[2026-11-28T05:03:47.006Z] S05|peanut butter|2026-11-11|p1 success total=20
+[2026-11-28T05:03:47.102Z] S05|peanut butter|2026-11-12|p1 success total=20
+[2026-11-28T05:03:47.193Z] S05|peanut butter|2026-11-13|p1 success total=20
+[2026-11-28T05:03:47.282Z] S05|peanut butter|2026-11-14|p1 success total=20
+[2026-11-28T05:03:47.377Z] S05|oats|2026-11-01|p1 success total=20
+[2026-11-28T05:03:47.472Z] S05|oats|2026-11-02|p1 success total=20
+[2026-11-28T05:03:47.567Z] S04|matcha powder|2026-11-11|p1 success total=6
+[2026-11-28T05:03:47.574Z] S05|oats|2026-11-03|p1 success total=20
+[2026-11-28T05:03:47.654Z] S05|oats|2026-11-04|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:47.655Z] S05|oats|2026-11-05|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:47.663Z] S04|protein shake|2026-11-14|p1 success total=24
+[2026-11-28T05:03:47.664Z] S04|energy bar|2026-11-06|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:47.753Z] S05|protein bar|2026-11-12|p1 success total=20
+[2026-11-28T05:03:47.759Z] S05|oats|2026-11-06|p1 success total=20
+[2026-11-28T05:03:47.838Z] S05|oats|2026-11-08|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:47.843Z] S05|oats|2026-11-07|p1 success total=20
+[2026-11-28T05:03:47.934Z] S05|oats|2026-11-09|p1 success total=20
+[2026-11-28T05:03:48.025Z] S05|oats|2026-11-10|p1 success total=20
+[2026-11-28T05:03:48.120Z] S05|oats|2026-11-11|p1 success total=20
+[2026-11-28T05:03:48.213Z] S05|oats|2026-11-12|p1 success total=20
+[2026-11-28T05:03:48.304Z] S05|oats|2026-11-13|p1 success total=20
+[2026-11-28T05:03:48.398Z] S01|peanut butter|2026-11-04|p2 success total=20
+[2026-11-28T05:03:48.491Z] S05|oats|2026-11-14|p1 success total=20
+[2026-11-28T05:03:48.583Z] S01|peanut butter|2026-11-04|p3 success total=20
+[2026-11-28T05:03:48.670Z] S05|muesli|2026-11-01|p1 success total=24
+[2026-11-28T05:03:48.674Z] S01|peanut butter|2026-11-03|p3 success total=20
+[2026-11-28T05:03:48.764Z] S05|muesli|2026-11-02|p1 success total=24
+[2026-11-28T05:03:48.765Z] S05|muesli|2026-11-03|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:48.858Z] S05|muesli|2026-11-04|p1 success total=24
+[2026-11-28T05:03:48.953Z] S05|muesli|2026-11-05|p1 success total=24
+[2026-11-28T05:03:49.043Z] S05|muesli|2026-11-06|p1 success total=24
+[2026-11-28T05:03:49.139Z] S05|muesli|2026-11-07|p1 success total=24
+[2026-11-28T05:03:49.294Z] S05|muesli|2026-11-08|p1 success total=24
+[2026-11-28T05:03:49.360Z] S05|muesli|2026-11-09|p1 success total=24
+[2026-11-28T05:03:49.403Z] S05|muesli|2026-11-10|p1 success total=24
+[2026-11-28T05:03:49.496Z] S05|muesli|2026-11-11|p1 success total=24
+[2026-11-28T05:03:49.594Z] S05|muesli|2026-11-12|p1 success total=24
+[2026-11-28T05:03:49.690Z] S05|muesli|2026-11-13|p1 success total=24
+[2026-11-28T05:03:49.698Z] S05|oats|2026-11-04|p1 success total=20
+[2026-11-28T05:03:49.779Z] S05|muesli|2026-11-14|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:49.780Z] S04|matcha powder|2026-11-13|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:49.787Z] S05|whey protein|2026-11-01|p1 success total=20
+[2026-11-28T05:03:49.789Z] S05|peanut butter|2026-11-08|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:49.876Z] S05|whey protein|2026-11-02|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:49.885Z] S05|muesli|2026-11-03|p1 success total=24
+[2026-11-28T05:03:49.967Z] S05|whey protein|2026-11-03|p1 success total=20
+[2026-11-28T05:03:50.059Z] S05|whey protein|2026-11-04|p1 success total=20
+[2026-11-28T05:03:50.149Z] S05|whey protein|2026-11-05|p1 success total=20
+[2026-11-28T05:03:50.243Z] S05|whey protein|2026-11-06|p1 success total=20
+[2026-11-28T05:03:50.335Z] S05|whey protein|2026-11-07|p1 success total=20
+[2026-11-28T05:03:50.431Z] S05|whey protein|2026-11-08|p1 success total=20
+[2026-11-28T05:03:50.525Z] S05|whey protein|2026-11-09|p1 success total=20
+[2026-11-28T05:03:50.619Z] S05|whey protein|2026-11-10|p1 success total=20
+[2026-11-28T05:03:50.712Z] S04|energy bar|2026-11-06|p1 success total=24
+[2026-11-28T05:03:50.718Z] S05|whey protein|2026-11-11|p1 success total=20
+[2026-11-28T05:03:50.720Z] S05|oats|2026-11-05|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:50.802Z] S04|matcha powder|2026-11-13|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:50.807Z] S05|whey protein|2026-11-13|p1 success total=20
+[2026-11-28T05:03:50.809Z] S05|whey protein|2026-11-12|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:50.883Z] S05|peanut butter|2026-11-08|p1 success total=20
+[2026-11-28T05:03:50.888Z] S05|oats|2026-11-08|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:50.889Z] S05|whey protein|2026-11-14|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:50.975Z] S05|whey protein|2026-11-02|p1 success total=20
+[2026-11-28T05:03:50.980Z] S05|dark chocolate|2026-11-01|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:51.068Z] S05|dark chocolate|2026-11-02|p1 success total=20
+[2026-11-28T05:03:51.160Z] S05|dark chocolate|2026-11-03|p1 success total=20
+[2026-11-28T05:03:51.256Z] S05|dark chocolate|2026-11-04|p1 success total=20
+[2026-11-28T05:03:51.349Z] S05|dark chocolate|2026-11-05|p1 success total=20
+[2026-11-28T05:03:51.440Z] S05|dark chocolate|2026-11-06|p1 success total=20
+[2026-11-28T05:03:51.533Z] S05|dark chocolate|2026-11-07|p1 success total=20
+[2026-11-28T05:03:51.625Z] S05|dark chocolate|2026-11-08|p1 success total=20
+[2026-11-28T05:03:51.723Z] S05|dark chocolate|2026-11-09|p1 success total=20
+[2026-11-28T05:03:51.818Z] S05|muesli|2026-11-14|p1 success total=24
+[2026-11-28T05:03:51.825Z] S05|dark chocolate|2026-11-10|p1 success total=20
+[2026-11-28T05:03:51.906Z] S05|oats|2026-11-08|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:51.912Z] S05|dark chocolate|2026-11-11|p1 success total=20
+[2026-11-28T05:03:51.913Z] S05|dark chocolate|2026-11-12|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:52.006Z] S05|dark chocolate|2026-11-01|p1 success total=20
+[2026-11-28T05:03:52.013Z] S05|dark chocolate|2026-11-13|p1 success total=20
+[2026-11-28T05:03:52.098Z] S05|dark chocolate|2026-11-14|p1 success total=20
+[2026-11-28T05:03:52.100Z] S05|granola|2026-11-01|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:52.194Z] S05|granola|2026-11-02|p1 success total=24
+[2026-11-28T05:03:52.285Z] S05|granola|2026-11-03|p1 success total=24
+[2026-11-28T05:03:52.381Z] S05|granola|2026-11-04|p1 success total=24
+[2026-11-28T05:03:52.474Z] S05|granola|2026-11-05|p1 success total=24
+[2026-11-28T05:03:52.568Z] S05|granola|2026-11-06|p1 soft_failure attemptsMade=0
+[2026-11-28T05:03:52.659Z] S05|granola|2026-11-07|p1 success total=24
+[2026-11-28T05:03:52.755Z] S05|granola|2026-11-08|p1 success total=24
+[2026-11-28T05:03:52.762Z] S05|oats|2026-11-05|p1 success total=20
+[2026-11-28T05:03:52.847Z] S05|granola|2026-11-09|p1 success total=24
+[2026-11-28T05:03:52.849Z] S01|peanut butter|2026-11-05|p2 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:52.850Z] S05|whey protein|2026-11-12|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:52.943Z] S05|granola|2026-11-10|p1 success total=24
+[2026-11-28T05:03:52.944Z] S05|dark chocolate|2026-11-12|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:52.945Z] S05|whey protein|2026-11-14|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:53.035Z] S01|peanut butter|2026-11-05|p3 success total=20
+[2026-11-28T05:03:53.129Z] S05|granola|2026-11-01|p1 soft_failure attemptsMade=0
+[2026-11-28T05:03:53.131Z] S05|granola|2026-11-11|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:53.223Z] S05|granola|2026-11-12|p1 success total=24
+[2026-11-28T05:03:53.315Z] S05|granola|2026-11-13|p1 success total=24
+[2026-11-28T05:03:53.408Z] S05|granola|2026-11-14|p1 success total=24
+[2026-11-28T05:03:53.502Z] S05|energy bar|2026-11-01|p1 success total=24
+[2026-11-28T05:03:53.595Z] S05|energy bar|2026-11-02|p1 soft_failure attemptsMade=0
+[2026-11-28T05:03:53.691Z] S05|energy bar|2026-11-03|p1 success total=24
+[2026-11-28T05:03:53.784Z] S05|energy bar|2026-11-04|p1 success total=24
+[2026-11-28T05:03:53.875Z] S04|matcha powder|2026-11-13|p1 success total=6
+[2026-11-28T05:03:53.878Z] S05|energy bar|2026-11-05|p1 success total=24
+[2026-11-28T05:03:53.966Z] S05|energy bar|2026-11-07|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:53.967Z] S05|oats|2026-11-08|p1 rate_limited sleeping 3s (not counted as an attempt)
+[2026-11-28T05:03:53.968Z] S05|dark chocolate|2026-11-12|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-28T05:03:53.974Z] S05|energy bar|2026-11-06|p1 success total=24
+[2026-11-28T05:03:54.061Z] S05|energy bar|2026-11-08|p1 success total=24
+[2026-11-28T05:03:54.147Z] S05|energy bar|2026-11-09|p1 rate_limited sleeping 2s (not counted as an attempt)
+[2026-11-28T05:03:54.151Z] S05|granola|2026-11-11|p1 success total=24
+[2026-11-28T05:03:54.243Z] S05|energy bar|2026-11-10|p1 success total=24
+[2026-11-28T05:03:54.341Z] S05|energy bar|2026-11-11|p1 success total=24
+[2026-11-28T05:03:54.436Z] S05|energy bar|2026-11-12|p1 success total=24
+[2026-11-28T05:03:54.529Z] S05|energy bar|2026-11-13|p1 success total=24
+[ELIFECYCLE] Command failed with exit code 1.
