@@ -36,6 +36,11 @@ Rules established during this session, on top of the global `~/.claude/CLAUDE.md
 ## Logging
 
 - **Every user prompt gets logged to `PROMPT_LOG.md`, verbatim, in order, as it's received** — standing instruction from 2026-11-27. Append, don't rewrite. This feeds the brief's "send us your AI chat logs" requirement; for a guaranteed byte-exact full copy, also export the session transcript through the app rather than relying solely on this hand-maintained log.
+- **When a session's context/usage is running low, write a `handover.md`** (in that session's own working directory — the main checkout or its own worktree) **before stopping**, so a different agent picking up cold knows: exactly where to start, what "done" looks like for the remaining work, and the concrete next step — not just a status dump. Standing instruction from 2026-11-28, applies to every session on this project, not just the main one.
+
+## Git workflow
+
+- **Every branch that gets pushed gets a pull request opened for it** — standing instruction from 2026-11-28. Sub-branches (e.g. `claude/part2-askbox-*`, `claude/part2-page-*`) PR into the branch they were cut from (`part2-crawler`), not straight to `main`; `part2-crawler` itself PRs into `main`.
 
 ## Attribution (for any future commits/PRs in this project)
 
