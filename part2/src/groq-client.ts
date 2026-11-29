@@ -13,9 +13,11 @@ const DEFAULT_MODEL_ID = "openai/gpt-oss-120b";
 // the real SDK ever surfaces once a key is available to test against.
 type ChatMessage = { role: string; content?: string | null; tool_calls?: Array<{ id: string; function: { name: string; arguments: string } }>; tool_call_id?: string };
 
-export function createGroqModelClient(): ModelClient {
+// modelId lets two roles (answerer, judge) share this one factory with two
+// different models -- falls back to GROQ_MODEL_ID, then the hardcoded
+// default, so existing standalone usage is unaffected.
+export function createGroqModelClient(modelId: string = process.env.GROQ_MODEL_ID ?? DEFAULT_MODEL_ID): ModelClient {
   const apiKey = requireEnv("GROQ_API_KEY");
-  const modelId = process.env.GROQ_MODEL_ID ?? DEFAULT_MODEL_ID;
   const client = new Groq({ apiKey });
 
   let messages: ChatMessage[] = [];
