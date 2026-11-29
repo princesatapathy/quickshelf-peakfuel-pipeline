@@ -7,9 +7,21 @@ export type GetFilteredRowsParams = { store?: string; keyword?: string; day?: st
 
 export type MintedRow = CitedRow & { rowId: string };
 
-const DEFAULT_ROW_CAP = 100;
+export interface GetFilteredRowsResult {
+  rows: MintedRow[];
+  totalMatchingItems: number;
+  truncated: boolean;
+}
 
-export function getFilteredRows(dbPath: string, params: GetFilteredRowsParams, registry: CitationRegistry, rowCap = DEFAULT_ROW_CAP): MintedRow[] {
+// Lowered from 100: a live call with the old cap produced a single request of
+// 26,845 tokens against Groq's free-tier 8,000 TPM limit -- 100 rows of
+// citable data, each with its own metricKey/entityFields, was always going
+// to be too many tokens once the system prompt and tool schemas are added on
+// top. totalMatchingItems/truncated make the cap visible to the model
+// instead of a silent data loss.
+const DEFAULT_ITEM_CAP = 15;
+
+export function getFilteredRows(dbPath: string, params: GetFilteredRowsParams, registry: CitationRegistry, itemCap = DEFAULT_ITEM_CAP): GetFilteredRowsResult {
   if (!params.store && !params.keyword && !params.day) {
     throw new Error("getFilteredRows requires at least one of store, keyword, or day to narrow the query");
   }
@@ -38,12 +50,12 @@ export function getFilteredRows(dbPath: string, params: GetFilteredRowsParams, r
   tierBStore.close();
 
   const rows: MintedRow[] = [];
-  let itemsMinted = 0;
+  let totalMatchingItems = 0;
 
   for (const page of pages) {
     for (const item of page.items) {
-      if (itemsMinted >= rowCap) return rows;
-      itemsMinted += 1;
+      totalMatchingItems += 1;
+      if (totalMatchingItems > itemCap) continue;
 
       const entityFields: EntityFields = { storeId: page.storeId, keyword: page.keyword, productId: item.productId };
       const baseKey = { day: page.day, productId: item.productId, ...entityFields };
@@ -54,7 +66,7 @@ export function getFilteredRows(dbPath: string, params: GetFilteredRowsParams, r
     }
   }
 
-  return rows;
+  return { rows, totalMatchingItems, truncated: totalMatchingItems > itemCap };
 }
 
 function mintField(

@@ -40,7 +40,12 @@ const METRIC_LABEL_CANDIDATES: Candidate[] = [
 const TOKEN_PATTERN = /\[\[(r_\d+)\]\]/g;
 const STORE_ID_PATTERN = /\bS\d+\b/g;
 const PRODUCT_ID_PATTERN = /\bP\d+\b/g;
-const ISO_DATE_PATTERN = /\b\d{4}-\d{2}-\d{2}\b/g;
+// Found live: a real model rendered dates in a markdown table using a Unicode
+// non-breaking hyphen (U+2011), not an ASCII "-" -- the character class below
+// covers that and the other common dash lookalikes, so a correctly-formed
+// date doesn't get split into 3 separate "bare numbers."
+const DASH_CHARS = "\\-\\u2010\\u2011\\u2012\\u2013";
+const ISO_DATE_PATTERN = new RegExp(`\\b\\d{4}[${DASH_CHARS}]\\d{2}[${DASH_CHARS}]\\d{2}\\b`, "g");
 // Slot/rank positions and page numbers are naturally numeral-shaped but aren't
 // citable figures -- exempted the same way store/product ids and dates are.
 // Covers the plural and range forms BACKGROUND.md's own language uses
@@ -222,7 +227,11 @@ export function runCheckA(
 
     const mentionedLabels = mentionedMetricLabels(claim);
     if (mentionedLabels.size > 0) {
-      const citedLabels = new Set(citedRowsInClaim.map((row) => row.label));
+      // Lowercased on both sides -- found live: real tool output capitalizes
+      // labels ("Owned visibility"), but the closed METRIC_LABEL_CANDIDATES
+      // vocabulary (and therefore every mentionedLabels value) is lowercase,
+      // so an exact-case comparison here always mismatched in practice.
+      const citedLabels = new Set(citedRowsInClaim.map((row) => row.label.toLowerCase()));
       if (!setsEqual(mentionedLabels, citedLabels)) {
         failures.push({
           type: "metric_label_mismatch",
