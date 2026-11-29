@@ -8,6 +8,19 @@ import { requireEnv } from "./model-client.ts";
 
 const DEFAULT_MODEL_ID = "openai/gpt-oss-120b";
 
+// Same defensive timeout as gemini-client.ts -- a hung provider call must become a real
+// rejection so ask-box.ts's existing failure-handling actually runs, not a request that
+// never settles. Groq itself responded correctly in live testing; this is a safety net
+// for the same class of problem, not a confirmed Groq bug.
+const REQUEST_TIMEOUT_MS = 25_000;
+
+function withTimeout<T>(promise: Promise<T>, label: string): Promise<T> {
+  return Promise.race([
+    promise,
+    new Promise<T>((_, reject) => setTimeout(() => reject(new Error(`Groq request timed out after ${REQUEST_TIMEOUT_MS}ms (${label})`)), REQUEST_TIMEOUT_MS)),
+  ]);
+}
+
 // shortcut: typed loosely against groq-sdk's own message shape rather than
 // importing its exact generated types -- upgrade if a type-level mismatch with
 // the real SDK ever surfaces once a key is available to test against.
@@ -32,12 +45,15 @@ export function createGroqModelClient(): ModelClient {
   }
 
   async function runCompletion(): Promise<ChatMessage> {
-    const completion = await client.chat.completions.create({
-      model: modelId,
-      messages: messages as never,
-      tools: tools as never,
-      tool_choice: "auto",
-    });
+    const completion = await withTimeout(
+      client.chat.completions.create({
+        model: modelId,
+        messages: messages as never,
+        tools: tools as never,
+        tool_choice: "auto",
+      }),
+      "chat.completions.create",
+    );
     const message = completion.choices[0].message as ChatMessage;
     messages.push(message);
     return message;

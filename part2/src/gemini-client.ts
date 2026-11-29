@@ -17,6 +17,22 @@ import { requireEnv } from "./model-client.ts";
 
 const DEFAULT_MODEL_ID = "gemini-3.8-flash";
 
+// Real bug, found live: a quota-exhausted free-tier key doesn't make this SDK call reject --
+// it hangs forever (confirmed directly: a bare generateContent() call never resolved or
+// rejected in 20s+ of waiting, while the equivalent Groq call returned in under a second).
+// ask-box.ts's own try/catch around the answerer call exists specifically to degrade to
+// "assistant unavailable" on failure, but a promise that never settles never reaches that
+// catch -- the whole request just hangs. A client-side timeout is what turns "hang forever"
+// into "a real rejection," letting the existing fallback logic actually run.
+const REQUEST_TIMEOUT_MS = 25_000;
+
+function withTimeout<T>(promise: Promise<T>, label: string): Promise<T> {
+  return Promise.race([
+    promise,
+    new Promise<T>((_, reject) => setTimeout(() => reject(new Error(`Gemini request timed out after ${REQUEST_TIMEOUT_MS}ms (${label})`)), REQUEST_TIMEOUT_MS)),
+  ]);
+}
+
 type GeminiContent = { role: "user" | "model"; parts: Array<Record<string, unknown>> };
 
 export function createGeminiModelClient(): ModelClient {
@@ -43,7 +59,7 @@ export function createGeminiModelClient(): ModelClient {
       throw new Error("send called before startConversation");
     }
     history.push(newContent);
-    const result = await model.generateContent({ contents: history });
+    const result = await withTimeout(model.generateContent({ contents: history }), "generateContent");
     const candidateParts = result.response.candidates?.[0]?.content?.parts ?? [];
     history.push({ role: "model", parts: candidateParts as Array<Record<string, unknown>> });
     return toModelTurnResult(result.response);
