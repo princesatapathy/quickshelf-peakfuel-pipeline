@@ -8,6 +8,11 @@ import { requireEnv } from "./model-client.ts";
 
 const DEFAULT_MODEL_ID = "openai/gpt-oss-120b";
 
+// Same reasoning as gemini-client.ts's REQUEST_TIMEOUT_MS: Groq is both the
+// fallback answerer AND the always-used judge, so a stalled call here has no
+// further fallback -- it must fail fast on its own.
+const REQUEST_TIMEOUT_MS = 25_000;
+
 // shortcut: typed loosely against groq-sdk's own message shape rather than
 // importing its exact generated types -- upgrade if a type-level mismatch with
 // the real SDK ever surfaces once a key is available to test against.
@@ -57,13 +62,20 @@ export function createGroqModelClient(modelId: string = process.env.GROQ_MODEL_I
 
   async function runCompletion(): Promise<ChatMessage> {
     messages = compactOlderToolMessages(messages);
-    const completion = await client.chat.completions.create({
-      model: modelId,
-      messages: messages as never,
-      tools: tools as never,
-      tool_choice: "auto",
+    let timeoutHandle: ReturnType<typeof setTimeout>;
+    const timeout = new Promise<never>((_, reject) => {
+      timeoutHandle = setTimeout(() => reject(new Error(`Groq chat completion timed out after ${REQUEST_TIMEOUT_MS}ms`)), REQUEST_TIMEOUT_MS);
     });
-    const message = completion.choices[0].message as ChatMessage;
+    let completion: Awaited<ReturnType<typeof client.chat.completions.create>>;
+    try {
+      completion = await Promise.race([
+        client.chat.completions.create({ model: modelId, messages: messages as never, tools: tools as never, tool_choice: "auto" }),
+        timeout,
+      ]);
+    } finally {
+      clearTimeout(timeoutHandle!);
+    }
+    const message = (completion as { choices: { message: ChatMessage }[] }).choices[0].message;
     messages.push(message);
     return message;
   }

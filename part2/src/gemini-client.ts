@@ -17,6 +17,13 @@ import { requireEnv } from "./model-client.ts";
 
 const DEFAULT_MODEL_ID = "gemini-3.8-flash";
 
+// Real, live-reproduced bug: Gemini returning a 503 ("high demand") is fast
+// (1-3s) when called directly, but model.generateContent() itself has no
+// timeout -- and createFallbackAnswerClient only switches to Groq when the
+// primary call THROWS. A stalled call that never settles means the fallback
+// never fires either, so the whole ask-box hangs instead of failing over.
+const REQUEST_TIMEOUT_MS = 25_000;
+
 export type GeminiContent = { role: "user" | "model"; parts: Array<Record<string, unknown>> };
 
 const COMPACTED_PLACEHOLDER = "[earlier tool result omitted to save tokens]";
@@ -75,7 +82,16 @@ export function createGeminiModelClient(): ModelClient {
     }
     history.push(newContent);
     history = compactOlderFunctionResponses(history);
-    const result = await model.generateContent({ contents: history });
+    let timeoutHandle: ReturnType<typeof setTimeout>;
+    const timeout = new Promise<never>((_, reject) => {
+      timeoutHandle = setTimeout(() => reject(new Error(`Gemini generateContent timed out after ${REQUEST_TIMEOUT_MS}ms`)), REQUEST_TIMEOUT_MS);
+    });
+    let result: Awaited<ReturnType<typeof model.generateContent>>;
+    try {
+      result = await Promise.race([model.generateContent({ contents: history }), timeout]);
+    } finally {
+      clearTimeout(timeoutHandle!);
+    }
     const candidateParts = result.response.candidates?.[0]?.content?.parts ?? [];
     history.push({ role: "model", parts: candidateParts as Array<Record<string, unknown>> });
     return toModelTurnResult(result.response);
