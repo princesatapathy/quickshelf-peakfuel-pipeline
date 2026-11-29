@@ -158,20 +158,29 @@ function dispatchTool(name: string, rawArgs: Record<string, unknown>, dbPath: st
   }
 }
 
+export interface ToolCallingLoopResult {
+  text: string;
+  // true only when the loop hit MAX_TOOL_CALLS -- a server-generated give-up,
+  // never something the model wrote as a considered refusal. Marked here, at
+  // the exact structural point it happens, rather than inferred later from
+  // the text itself (which would be fragile against prompt/model changes).
+  gaveUp: boolean;
+}
+
 async function runToolCallingLoop(
   client: ModelClient,
   systemPrompt: string,
   userMessage: string,
   dbPath: string,
   registry: CitationRegistry,
-): Promise<string> {
+): Promise<ToolCallingLoopResult> {
   let result = await client.startConversation(systemPrompt, userMessage, TOOL_DEFINITIONS);
   let toolCallCount = 0;
 
   while (result.kind === "tool_call") {
     toolCallCount += 1;
     if (toolCallCount > MAX_TOOL_CALLS) {
-      return "I wasn't able to find a clear answer within the allowed number of lookups.";
+      return { text: "I wasn't able to find a clear answer within the allowed number of lookups.", gaveUp: true };
     }
 
     let toolResult: unknown;
@@ -184,7 +193,7 @@ async function runToolCallingLoop(
     result = await client.continueWithToolResult(result.call, toolResult);
   }
 
-  return result.text;
+  return { text: result.text, gaveUp: false };
 }
 
 function extractCitedRows(answerText: string, registry: CitationRegistry): CitedRow[] {
@@ -209,11 +218,11 @@ export async function answerAskBoxQuestion(questionText: string, deps: AskBoxDep
   const registry = createCitationRegistry();
   const vocabulary = describeDataset(deps.dbPath);
 
-  let answerText: string;
+  let loopResult: ToolCallingLoopResult;
   let answerClient: ReturnType<AskBoxDependencies["createAnswerClient"]> | undefined;
   try {
     answerClient = deps.createAnswerClient();
-    answerText = await runToolCallingLoop(
+    loopResult = await runToolCallingLoop(
       answerClient,
       ANSWER_SYSTEM_PROMPT,
       questionText,
@@ -237,6 +246,21 @@ export async function answerAskBoxQuestion(questionText: string, deps: AskBoxDep
     return { answerText: "The assistant is temporarily unavailable, please try again.", citedRowIds: [], verificationLabel: "assistant_unavailable" };
   }
 
+  if (loopResult.gaveUp) {
+    // Distinct from a considered refusal (e.g. "chips isn't tracked" -- a
+    // real, trustworthy answer that just happens to cite nothing). This is
+    // the opposite: no real claim was made at all, so it must never carry
+    // the same label as a fully-checked answer. Still cached, unlike
+    // assistant_unavailable -- giving up is deterministic given the same
+    // data (the same number of tool calls will be needed next time too), so
+    // caching avoids repeating a doomed-to-fail loop on the identical question.
+    const answer: CachedAnswer = { answerText: loopResult.text, citedRowIds: [], verificationLabel: "inconclusive" };
+    cache.set(questionText, dataVersion, answer);
+    cache.close();
+    return answer;
+  }
+
+  const answerText = loopResult.text;
   const checkAResult = runCheckA(answerText, registry, vocabulary);
 
   let verificationLabel: VerificationLabel;
@@ -248,14 +272,14 @@ export async function answerAskBoxQuestion(questionText: string, deps: AskBoxDep
     let checkBOutcome: CheckBOutcome;
     try {
       const judgeRegistry = createCitationRegistry();
-      const judgeText = await runToolCallingLoop(
+      const judgeLoopResult = await runToolCallingLoop(
         deps.createJudgeClient(),
         JUDGE_SYSTEM_PROMPT,
         questionText,
         deps.dbPath,
         judgeRegistry,
       );
-      const judgeOutput = JSON.parse(judgeText) as { figures?: JudgeFigure[]; entities?: DeclaredEntities };
+      const judgeOutput = JSON.parse(judgeLoopResult.text) as { figures?: JudgeFigure[]; entities?: DeclaredEntities };
       const b1 = runCheckB1(citedRows, judgeOutput.figures ?? []);
       const b2 = runCheckB2(citedRows, judgeOutput.entities ?? {}, vocabulary);
       if (!b1.passed) console.error("ask-box: Check B1 disagreed:", JSON.stringify(b1.mismatches));
