@@ -2,8 +2,7 @@ import { createServer } from "node:http";
 import { buildPageViewModel } from "./page-view-model.ts";
 import { renderPage } from "./render-page.ts";
 import { answerAskBoxQuestion } from "./ask-box.ts";
-import { createGeminiModelClient } from "./gemini-client.ts";
-import { createGroqModelClient } from "./groq-client.ts";
+import { createLiveAskBoxDependencies } from "./ask-box-deps.ts";
 
 const PORT = Number(process.env.PAGE_PORT ?? 8787);
 const dbPath = process.env.CAPTURES_DB_PATH;
@@ -47,11 +46,7 @@ createServer((req, res) => {
           res.writeHead(400, { "content-type": "application/json" }).end(JSON.stringify({ error: "question is required" }));
           return;
         }
-        const answer = await answerAskBoxQuestion(question, {
-          dbPath,
-          createAnswerClient: createGeminiModelClient,
-          createJudgeClient: createGroqModelClient,
-        });
+        const answer = await answerAskBoxQuestion(question, createLiveAskBoxDependencies(dbPath));
         res.writeHead(200, { "content-type": "application/json" }).end(JSON.stringify(answer));
       })
       .catch((error) => {

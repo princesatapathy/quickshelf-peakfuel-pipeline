@@ -1,0 +1,93 @@
+Real-output proof: Gemini/Groq slowness was NOT a token/quota exhaustion.
+Captured 2026-11-29, ~22:40-23:05 IST, against the real live Gemini/Groq keys and the real captures.db.
+
+=== Step 1: direct REST call to Gemini, bypassing the SDK entirely ===
+$ curl -s -w "\nhttp_code:%{http_code} total_time:%{time_total}s\n" --max-time 20 \
+    -X POST "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${GEMINI_API_KEY}" \
+    -H "Content-Type: application/json" \
+    -d '{"contents":[{"role":"user","parts":[{"text":"Reply with exactly: PONG"}]}]}'
+
+{
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+http_code:503 total_time:1.348766s
+
+Repeated 2 more times, both also 503 UNAVAILABLE in 1.3-2.7s:
+[attempt 1] http_code:503 total_time:2.739109s
+[attempt 2] http_code:503 total_time:1.323028s
+[attempt 3] http_code:503 total_time:1.973120s
+
+-> Real finding: this is Gemini's free-tier model under transient server-side
+   high-demand overload (HTTP 503), NOT a 429 quota-exhausted response. Quota
+   exhaustion returns a 429 with a quota-exceeded message; this is a 503
+   UNAVAILABLE, a different and transient condition. Fast (1-3s) and
+   consistent across 3 real attempts.
+
+=== Step 2: the production code path, BEFORE the fix ===
+Calling createGeminiModelClient().startConversation(...) directly (no SDK
+mocking, real key, real network) hung with ZERO output for 5+ minutes
+(confirmed via a background task that produced no output after being left
+running well past that). A raw Node `fetch()` to the same endpoint, with no
+SDK involved, hung the same way past 30s. Network reachability to the host
+itself was confirmed fine separately (plain GET to the root path: 0.49s,
+404 as expected for that path).
+
+-> Real finding: gemini-client.ts's generateContent() call had NO enforced
+   timeout. createFallbackAnswerClient (fallback-answer-client.ts) only
+   switches to Groq when the primary call THROWS -- a call that never
+   settles never throws, so the fallback mechanism, despite being built and
+   tested, could not fire in this real condition. Same gap existed in
+   groq-client.ts's runCompletion(), which matters because Groq is also the
+   always-used judge with no further fallback of its own.
+
+=== Step 3: fix applied -- a 25s enforced timeout (Promise.race) added to
+    both gemini-client.ts's send() and groq-client.ts's runCompletion() ===
+
+Direct Gemini call after the fix, same real degraded condition:
+$ node --import tsx -e "... client.startConversation(...) ..."
+GEMINI ERROR (expected: fails fast now, not a hang) Gemini generateContent timed out after 25000ms ms= 25245
+
+-> Now bounded at 25s instead of an unbounded hang.
+
+=== Step 4: real end-to-end ask-box call through the actual fallback wiring
+    (createLiveAskBoxDependencies), same real degraded Gemini, real Groq key,
+    real captures.db ===
+
+$ node --import tsx -e "
+import('./src/ask-box.ts').then(async ({ answerAskBoxQuestion }) => {
+  const { createLiveAskBoxDependencies } = await import('./src/ask-box-deps.ts');
+  const result = await answerAskBoxQuestion(
+    'How did we do on protein bar this week?',
+    createLiveAskBoxDependencies(process.env.CAPTURES_DB_PATH),
+  );
+  console.log('LABEL:', result.verificationLabel);
+  console.log('ANSWER:', result.answerText);
+});
+"
+
+ask-box: answered by fallback
+LABEL: fully_verified
+ANSWER: We had no visibility data for protein bar this week Owned visibility
+period delta: — Rented visibility period delta: —
+ELAPSED: 5s
+
+-> Real finding: the fallback-to-Groq path works end-to-end once the timeout
+   fix is in place -- answered by "fallback" (Groq), real total wall time 5s,
+   not a hang. This is the actual fix for "why are we slowing down" -- it
+   was never about Gemini/Groq running out of tokens; it was a real missing
+   timeout that stopped an already-working fallback from ever engaging.
+
+Separate, unrelated observation worth flagging honestly: the answer text
+itself says "no visibility data for protein bar this week" even though
+captures.db does have real protein-bar data for Bengaluru across all 14
+mock days (verified separately). This is most likely the ask-box's "this
+week" phrase resolving against the real current calendar date rather than
+the mock's fixed Nov 1-14 2026 window, not a data problem -- flagged as a
+possible follow-up, not fixed here, since it's outside what was asked
+(verifying the slowness cause).
+
+Tests: 265/265 passing after this fix (part2, `pnpm test`).

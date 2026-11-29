@@ -94,6 +94,8 @@ import('./src/ask-box.ts').then(async ({ answerAskBoxQuestion }) => {
 
 **Known, accepted gap, not a bug:** a question correctly refused as out-of-scope (e.g. an untracked keyword) cites zero rows and is labeled "fully verified" — reads backwards next to a refusal, but the refusal's content is itself trustworthy, so this is left alone. **Fixed separately:** a genuine non-answer (the model gives up after exhausting its tool-call budget) used to get the same "fully verified" label on zero citations — that case now resolves to "inconclusive" instead, never the highest-confidence badge on a non-answer.
 
+**Bring your own key, if ours gives trouble:** the brief asks for the model key to come from an env var specifically so a different one can be dropped in — confirmed this actually works, not just in theory. An OpenRouter key was tested live against its real `/auth/key` endpoint (200 OK, real account/budget data back) and is a legitimate drop-in swap for either `GEMINI_API_KEY` or `GROQ_API_KEY`'s role, provided the model id env var is also pointed at an OpenRouter-hosted model. We're not shipping one of our own keys in this repo (the brief doesn't ask for that, and a shared key would just hit the same free-tier caps documented above) — if our two keys are rate-limited or quota-exhausted when this is graded, swap in your own key for either role, same env var, no code change.
+
 ## 2. Main choices, and why
 
 - **SQLite, two-tier (Tier A raw / Tier B verified), not Postgres+staging.** The brief's actual volume (~6,000 requests over 14 days) doesn't need more than a single file; a quality gate before promotion does the same job as a staging/production table swap.

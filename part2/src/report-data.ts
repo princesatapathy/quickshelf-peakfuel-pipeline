@@ -138,7 +138,13 @@ export function openReportData(dbPath: string) {
     });
   }
 
-  function getDominanceObservations(city: string, keyword: string, days: string[]): SponsoredDominanceObservation[] {
+  // trackedBrand is excluded from the "who's dominant" brandCounts map --
+  // without this, the tracked brand itself holding most of its own sponsored
+  // slots gets reported as a competitor push against itself (a real Codex
+  // finding). It still counts toward `total` (the denominator), since a
+  // competitor's share-of-slots is still meaningful even when the tracked
+  // brand holds some of the rest.
+  function getDominanceObservations(city: string, keyword: string, days: string[], trackedBrand: string): SponsoredDominanceObservation[] {
     const cityStoreIds = physicalStoreIds.filter((id) => cityByStoreId.get(id) === city);
     return days.map((day) => {
       const brandCounts = new Map<string, number>();
@@ -150,6 +156,7 @@ export function openReportData(dbPath: string) {
         for (const item of items ?? []) {
           if (!item.sponsored) continue;
           total += 1;
+          if (item.brand === trackedBrand) continue;
           brandCounts.set(item.brand, (brandCounts.get(item.brand) ?? 0) + 1);
         }
       }
@@ -162,8 +169,12 @@ export function openReportData(dbPath: string) {
     return detectStockTransitions(getStockObservations(storeId, productId, trackedKeywords, days));
   }
 
-  function getDominanceOnsets(city: string, keyword: string, days: string[]) {
-    return detectSponsoredDominanceOnsets(getDominanceObservations(city, keyword, days), DOMINANCE_MIN_CONSECUTIVE_DAYS, DOMINANCE_MIN_SHARE_OF_SLOTS);
+  function getDominanceOnsets(city: string, keyword: string, days: string[], trackedBrand: string) {
+    return detectSponsoredDominanceOnsets(
+      getDominanceObservations(city, keyword, days, trackedBrand),
+      DOMINANCE_MIN_CONSECUTIVE_DAYS,
+      DOMINANCE_MIN_SHARE_OF_SLOTS,
+    );
   }
 
   function buildDailyVisibilityReport(trackedBrand: string, days: string[]) {
@@ -229,7 +240,11 @@ export function openReportData(dbPath: string) {
     const dominantCityKeywordKeys = new Set<string>();
     for (const city of cities) {
       for (const keyword of keywords) {
-        const result = detectSustainedSponsoredDominance(getDominanceObservations(city, keyword, days), DOMINANCE_MIN_CONSECUTIVE_DAYS, DOMINANCE_MIN_SHARE_OF_SLOTS);
+        const result = detectSustainedSponsoredDominance(
+          getDominanceObservations(city, keyword, days, trackedBrand),
+          DOMINANCE_MIN_CONSECUTIVE_DAYS,
+          DOMINANCE_MIN_SHARE_OF_SLOTS,
+        );
         if (result.currentlyFlagged && result.dominantBrand) {
           dominanceAlerts.push({ city, keyword, brand: result.dominantBrand, consecutiveDominantDays: result.consecutiveDominantDays });
           dominantCityKeywordKeys.add(`${city}|${keyword}`);
@@ -261,11 +276,30 @@ export function openReportData(dbPath: string) {
         .sort((a, b) => (b.weightedImpact ?? 0) - (a.weightedImpact ?? 0)),
     );
 
+    // The headline's own trend delta (above) compares latestDay against the
+    // nearest PRIOR MEASURED day, one pair of days -- but topGroundLost was
+    // being fed from groundLostRaw, which compares a 3-day vs 7-day smoothed
+    // window instead. Same headline, two different baselines for "what
+    // changed" -- a real Codex finding. ownedDrops/rentedDrops (the
+    // dashboard panels, not the headline) are an intentional separate design
+    // and keep using the smoothed groundLostRaw; only the headline's own
+    // ground-lost input is re-derived here to match its own trend delta's
+    // single-day-pair baseline.
+    let priorMeasuredDay: string | null = null;
+    for (let i = dailyRollups.length - 2; i >= 0; i--) {
+      if (dailyRollups[i].organicShare !== null && dailyRollups[i].sponsoredShare !== null) {
+        priorMeasuredDay = dailyRollups[i].day;
+        break;
+      }
+    }
+    const headlineGroundLost =
+      priorMeasuredDay !== null ? computeGroundLost(pointsForDay(latestDay, trackedBrand), pointsForDay(priorMeasuredDay, trackedBrand)) : [];
+
     const headline = computeHeadline({
       organicTrendDelta: trend[trend.length - 1]?.organicDeltaFromPriorMeasuredDay ?? null,
       sponsoredTrendDelta: trend[trend.length - 1]?.sponsoredDeltaFromPriorMeasuredDay ?? null,
       measuredWeightFraction: dailyRollups[dailyRollups.length - 1]?.measuredWeightFraction ?? 0,
-      topGroundLost: groundLostRaw.filter((e) => e.organicShareDelta !== null && e.organicShareDelta < 0),
+      topGroundLost: headlineGroundLost.filter((e) => e.organicShareDelta !== null && e.organicShareDelta < 0),
       sustainedStockouts: stockoutAlerts.map((a) => ({ cellKey: `${a.storeId}|${a.productId}` })),
       sustainedSponsoredDominance: dominanceAlerts.map((a) => ({ cellKey: `${a.city}|${a.keyword}`, brand: a.brand })),
     });

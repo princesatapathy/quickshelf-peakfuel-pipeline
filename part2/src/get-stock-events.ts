@@ -116,7 +116,7 @@ export function getAnomalyEvents(dbPath: string, params: GetAnomalyEventsParams,
   const cities = params.city ? [params.city] : [...new Set(dataset.stores.map((s) => s.city))];
   for (const city of cities) {
     for (const keyword of params.keyword ? [params.keyword] : dataset.keywords.map((k) => k.keyword)) {
-      const onsets = reportData.getDominanceOnsets(city, keyword, params.days);
+      const onsets = reportData.getDominanceOnsets(city, keyword, params.days, params.trackedBrand);
       rows.push(...mintSponsoredPushRows(onsets, { city, keyword }, registry));
     }
   }

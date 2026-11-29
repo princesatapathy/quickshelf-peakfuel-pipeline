@@ -19,6 +19,15 @@ test("429 surfaces retryAfterSeconds from the Retry-After header", async () => {
   assert.deepEqual(result, { ok: false, status: 429, retryAfterSeconds: 7 });
 });
 
+test("a stalled fetch (never resolves) times out instead of hanging forever", async () => {
+  const fakeFetch = () => new Promise<never>(() => {}); // never settles, like a dead connection
+
+  await assert.rejects(
+    () => fetchSearchPage(fakeFetch as any, "http://127.0.0.1:8765", { storeId: "S01", keyword: "oats", day: "2026-11-05", page: 1 }, 20),
+    /timed out after 20ms/,
+  );
+});
+
 test("non-200/429 status surfaces status only, body never read", async () => {
   let jsonCalled = false;
   const fakeFetch = async (_url: string) => ({
