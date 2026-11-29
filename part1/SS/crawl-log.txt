@@ -1,0 +1,44 @@
+[chrome] Starting Chrome (C:\Program Files\Google\Chrome\Application\chrome.exe) with profile D:\chrome-mf-session
+[chrome] CDP Chrome ready at http://127.0.0.1:9222
+navigator.webdriver: false (must be false to look real)
+
+=== address: Koramangala 5th Block, 560095 ===
+resolved zone (header): 10 minutes / Koramangala - Koramangala, Bangalore, Karnataka
+  [protein bar] 30 rows (15 sponsored)
+  [peanut butter] 30 rows (16 sponsored)
+  [greek yogurt] 30 rows (15 sponsored)
+  [cold coffee] 30 rows (15 sponsored)
+  [energy drink] 30 rows (15 sponsored)
+  [dark chocolate] 29 rows (15 sponsored)
+  [muesli] 30 rows (15 sponsored)
+  [ice cream] 30 rows (16 sponsored)
+  [chips] 30 rows (15 sponsored)
+  [paneer] 29 rows (4 sponsored)
+
+=== address: Whitefield (ITPL Main Road), 560066 ===
+resolved zone (header): 6 minutes / Garudachar Playa - 1, ITPL Main Road, Garudachar Playa, Bangalore, Karnataka
+  [protein bar] 30 rows (15 sponsored)
+  [peanut butter] 30 rows (16 sponsored)
+  [greek yogurt] 30 rows (15 sponsored)
+  [cold coffee] 30 rows (15 sponsored)
+  [energy drink] 30 rows (15 sponsored)
+  [dark chocolate] 29 rows (15 sponsored)
+  [muesli] 30 rows (15 sponsored)
+  [ice cream] 30 rows (16 sponsored)
+  [chips] 30 rows (15 sponsored)
+  [paneer] 30 rows (4 sponsored)
+
+=== address: Yelahanka New Town, 560064 ===
+resolved zone (header): 7 minutes / Yelahanka Satellite Town - Yelahanka Satellite Town, Bangalore, Karnataka
+  [protein bar] 30 rows (15 sponsored)
+  [peanut butter] 30 rows (16 sponsored)
+  [greek yogurt] 29 rows (10 sponsored)
+  [cold coffee] no search API response within 20s -- skipping (endpoint moved, or blocked)
+  [energy drink] 30 rows (15 sponsored)
+  [dark chocolate] 29 rows (15 sponsored)
+  [muesli] 30 rows (15 sponsored)
+  [ice cream] 30 rows (16 sponsored)
+  [chips] 30 rows (15 sponsored)
+  [paneer] 29 rows (6 sponsored)
+
+864 total rows written to /D:/Work/Assignment/part1/out/zepto-results.csv
