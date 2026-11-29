@@ -1,0 +1,313 @@
+S01|dark chocolate|2026-11-01|1
+S01|dark chocolate|2026-11-02|1
+S01|dark chocolate|2026-11-03|1
+S01|dark chocolate|2026-11-04|1
+S01|dark chocolate|2026-11-05|1
+S01|dark chocolate|2026-11-06|1
+S01|dark chocolate|2026-11-07|1
+S01|dark chocolate|2026-11-08|1
+S01|dark chocolate|2026-11-09|1
+S01|dark chocolate|2026-11-10|1
+S01|dark chocolate|2026-11-11|1
+S01|dark chocolate|2026-11-12|1
+S01|dark chocolate|2026-11-13|1
+S01|dark chocolate|2026-11-14|1
+S01|energy bar|2026-11-01|1
+S01|energy bar|2026-11-02|1
+S01|energy bar|2026-11-03|1
+S01|energy bar|2026-11-04|1
+S01|energy bar|2026-11-05|1
+S01|energy bar|2026-11-06|1
+S01|energy bar|2026-11-07|1
+S01|energy bar|2026-11-08|1
+S01|energy bar|2026-11-09|1
+S01|energy bar|2026-11-10|1
+S01|energy bar|2026-11-13|1
+S01|energy bar|2026-11-14|1
+S01|granola|2026-11-01|1
+S01|granola|2026-11-02|1
+S01|granola|2026-11-03|1
+S01|granola|2026-11-04|1
+S01|granola|2026-11-05|1
+S01|granola|2026-11-06|1
+S01|granola|2026-11-07|1
+S01|granola|2026-11-08|1
+S01|granola|2026-11-09|1
+S01|granola|2026-11-10|1
+S01|granola|2026-11-11|1
+S01|granola|2026-11-12|1
+S01|granola|2026-11-13|1
+S01|granola|2026-11-14|1
+S01|matcha powder|2026-11-01|1
+S01|matcha powder|2026-11-02|1
+S01|matcha powder|2026-11-03|1
+S01|matcha powder|2026-11-04|1
+S01|matcha powder|2026-11-05|1
+S01|matcha powder|2026-11-06|1
+S01|matcha powder|2026-11-07|1
+S01|matcha powder|2026-11-08|1
+S01|matcha powder|2026-11-09|1
+S01|matcha powder|2026-11-10|1
+S01|matcha powder|2026-11-11|1
+S01|matcha powder|2026-11-12|1
+S01|matcha powder|2026-11-13|1
+S01|matcha powder|2026-11-14|1
+S01|muesli|2026-11-01|1
+S01|muesli|2026-11-02|1
+S01|muesli|2026-11-03|1
+S01|muesli|2026-11-04|1
+S01|muesli|2026-11-05|1
+S01|muesli|2026-11-06|1
+S01|muesli|2026-11-08|1
+S01|muesli|2026-11-09|1
+S01|muesli|2026-11-10|1
+S01|muesli|2026-11-11|1
+S01|muesli|2026-11-12|1
+S01|muesli|2026-11-13|1
+S01|muesli|2026-11-14|1
+S01|oats|2026-11-01|1
+S01|oats|2026-11-02|1
+S01|oats|2026-11-03|1
+S01|oats|2026-11-04|1
+S01|oats|2026-11-05|1
+S01|oats|2026-11-06|1
+S01|oats|2026-11-07|1
+S01|oats|2026-11-08|1
+S01|oats|2026-11-09|1
+S01|oats|2026-11-10|1
+S01|oats|2026-11-11|1
+S01|oats|2026-11-12|1
+S01|oats|2026-11-13|1
+S01|oats|2026-11-14|1
+S01|peanut butter|2026-11-01|1
+S01|peanut butter|2026-11-02|1
+S01|peanut butter|2026-11-03|1
+S01|peanut butter|2026-11-04|1
+S01|peanut butter|2026-11-05|1
+S01|peanut butter|2026-11-06|1
+S01|peanut butter|2026-11-07|1
+S01|peanut butter|2026-11-08|1
+S01|peanut butter|2026-11-09|1
+S01|peanut butter|2026-11-11|1
+S01|peanut butter|2026-11-12|1
+S01|peanut butter|2026-11-13|1
+S01|peanut butter|2026-11-14|1
+S01|protein bar|2026-11-01|1
+S01|protein bar|2026-11-01|2
+S01|protein bar|2026-11-01|3
+S01|protein bar|2026-11-02|1
+S01|protein bar|2026-11-02|2
+S01|protein bar|2026-11-02|3
+S01|protein bar|2026-11-03|1
+S01|protein bar|2026-11-03|2
+S01|protein bar|2026-11-03|3
+S01|protein bar|2026-11-04|1
+S01|protein bar|2026-11-04|2
+S01|protein bar|2026-11-04|3
+S01|protein bar|2026-11-05|1
+S01|protein bar|2026-11-05|2
+S01|protein bar|2026-11-05|3
+S01|protein bar|2026-11-06|1
+S01|protein bar|2026-11-06|2
+S01|protein bar|2026-11-06|3
+S01|protein bar|2026-11-07|1
+S01|protein bar|2026-11-07|2
+S01|protein bar|2026-11-08|1
+S01|protein bar|2026-11-08|2
+S01|protein bar|2026-11-08|3
+S01|protein bar|2026-11-09|1
+S01|protein bar|2026-11-09|2
+S01|protein bar|2026-11-09|3
+S01|protein bar|2026-11-10|1
+S01|protein bar|2026-11-10|2
+S01|protein bar|2026-11-10|3
+S01|protein bar|2026-11-11|1
+S01|protein bar|2026-11-11|2
+S01|protein bar|2026-11-11|3
+S01|protein bar|2026-11-12|1
+S01|protein bar|2026-11-12|2
+S01|protein bar|2026-11-12|3
+S01|protein bar|2026-11-13|1
+S01|protein bar|2026-11-13|2
+S01|protein bar|2026-11-13|3
+S01|protein bar|2026-11-14|1
+S01|protein cookies|2026-11-01|1
+S01|protein cookies|2026-11-02|1
+S01|protein cookies|2026-11-05|1
+S01|protein cookies|2026-11-06|1
+S01|protein cookies|2026-11-07|1
+S01|protein cookies|2026-11-08|1
+S01|protein cookies|2026-11-09|1
+S01|protein cookies|2026-11-10|1
+S01|protein cookies|2026-11-11|1
+S01|protein cookies|2026-11-12|1
+S01|protein cookies|2026-11-13|1
+S01|protein cookies|2026-11-14|1
+S01|protein shake|2026-11-02|1
+S01|protein shake|2026-11-03|1
+S01|protein shake|2026-11-04|1
+S01|protein shake|2026-11-05|1
+S01|protein shake|2026-11-06|1
+S01|protein shake|2026-11-07|1
+S01|protein shake|2026-11-08|1
+S01|protein shake|2026-11-09|1
+S01|protein shake|2026-11-10|1
+S01|protein shake|2026-11-11|1
+S01|protein shake|2026-11-12|1
+S01|protein shake|2026-11-13|1
+S01|protein shake|2026-11-14|1
+S01|trail mix|2026-11-01|1
+S01|trail mix|2026-11-03|1
+S01|trail mix|2026-11-05|1
+S01|trail mix|2026-11-07|1
+S01|trail mix|2026-11-09|1
+S01|trail mix|2026-11-11|1
+S01|trail mix|2026-11-12|1
+S01|trail mix|2026-11-13|1
+S01|trail mix|2026-11-14|1
+S01|whey protein|2026-11-02|1
+S01|whey protein|2026-11-03|1
+S01|whey protein|2026-11-04|1
+S01|whey protein|2026-11-06|1
+S01|whey protein|2026-11-07|1
+S01|whey protein|2026-11-08|1
+S01|whey protein|2026-11-10|1
+S01|whey protein|2026-11-11|1
+S01|whey protein|2026-11-14|1
+S02|dark chocolate|2026-11-01|1
+S02|dark chocolate|2026-11-02|1
+S02|dark chocolate|2026-11-03|1
+S02|dark chocolate|2026-11-05|1
+S02|dark chocolate|2026-11-06|1
+S02|dark chocolate|2026-11-07|1
+S02|dark chocolate|2026-11-08|1
+S02|dark chocolate|2026-11-09|1
+S02|dark chocolate|2026-11-10|1
+S02|dark chocolate|2026-11-11|1
+S02|dark chocolate|2026-11-12|1
+S02|dark chocolate|2026-11-13|1
+S02|dark chocolate|2026-11-14|1
+S02|energy bar|2026-11-01|1
+S02|energy bar|2026-11-02|1
+S02|energy bar|2026-11-03|1
+S02|energy bar|2026-11-04|1
+S02|energy bar|2026-11-05|1
+S02|energy bar|2026-11-06|1
+S02|energy bar|2026-11-07|1
+S02|energy bar|2026-11-08|1
+S02|energy bar|2026-11-09|1
+S02|energy bar|2026-11-10|1
+S02|energy bar|2026-11-11|1
+S02|energy bar|2026-11-12|1
+S02|energy bar|2026-11-13|1
+S02|energy bar|2026-11-14|1
+S02|granola|2026-11-01|1
+S02|granola|2026-11-02|1
+S02|granola|2026-11-03|1
+S02|granola|2026-11-04|1
+S02|granola|2026-11-05|1
+S02|granola|2026-11-06|1
+S02|granola|2026-11-08|1
+S02|granola|2026-11-09|1
+S02|granola|2026-11-10|1
+S02|granola|2026-11-11|1
+S02|granola|2026-11-12|1
+S02|granola|2026-11-13|1
+S02|granola|2026-11-14|1
+S02|muesli|2026-11-01|1
+S02|muesli|2026-11-02|1
+S02|muesli|2026-11-03|1
+S02|muesli|2026-11-04|1
+S02|muesli|2026-11-05|1
+S02|muesli|2026-11-07|1
+S02|muesli|2026-11-08|1
+S02|muesli|2026-11-09|1
+S02|muesli|2026-11-10|1
+S02|muesli|2026-11-11|1
+S02|muesli|2026-11-12|1
+S02|muesli|2026-11-13|1
+S02|muesli|2026-11-14|1
+S02|oats|2026-11-01|1
+S02|oats|2026-11-02|1
+S02|oats|2026-11-03|1
+S02|oats|2026-11-04|1
+S02|oats|2026-11-05|1
+S02|oats|2026-11-06|1
+S02|oats|2026-11-07|1
+S02|oats|2026-11-08|1
+S02|oats|2026-11-09|1
+S02|oats|2026-11-10|1
+S02|oats|2026-11-11|1
+S02|oats|2026-11-12|1
+S02|oats|2026-11-13|1
+S02|oats|2026-11-14|1
+S02|peanut butter|2026-11-01|1
+S02|peanut butter|2026-11-02|1
+S02|peanut butter|2026-11-03|1
+S02|peanut butter|2026-11-04|1
+S02|peanut butter|2026-11-05|1
+S02|peanut butter|2026-11-06|1
+S02|peanut butter|2026-11-07|1
+S02|peanut butter|2026-11-08|1
+S02|peanut butter|2026-11-09|1
+S02|peanut butter|2026-11-10|1
+S02|peanut butter|2026-11-11|1
+S02|peanut butter|2026-11-12|1
+S02|peanut butter|2026-11-13|1
+S02|peanut butter|2026-11-14|1
+S02|protein bar|2026-11-01|1
+S02|protein bar|2026-11-02|1
+S02|protein bar|2026-11-03|1
+S02|protein bar|2026-11-04|1
+S02|protein bar|2026-11-06|1
+S02|protein bar|2026-11-07|1
+S02|protein bar|2026-11-08|1
+S02|protein bar|2026-11-10|1
+S02|protein bar|2026-11-11|1
+S02|protein bar|2026-11-12|1
+S02|protein bar|2026-11-13|1
+S02|protein bar|2026-11-14|1
+S02|protein cookies|2026-11-01|1
+S02|protein cookies|2026-11-03|1
+S02|protein cookies|2026-11-04|1
+S02|protein cookies|2026-11-05|1
+S02|protein cookies|2026-11-06|1
+S02|protein cookies|2026-11-07|1
+S02|protein cookies|2026-11-08|1
+S02|protein cookies|2026-11-09|1
+S02|protein cookies|2026-11-10|1
+S02|protein cookies|2026-11-11|1
+S02|protein cookies|2026-11-12|1
+S02|protein cookies|2026-11-13|1
+S02|protein cookies|2026-11-14|1
+S02|protein shake|2026-11-01|1
+S02|protein shake|2026-11-02|1
+S02|protein shake|2026-11-03|1
+S02|protein shake|2026-11-04|1
+S02|trail mix|2026-11-01|1
+S02|trail mix|2026-11-02|1
+S02|trail mix|2026-11-03|1
+S02|trail mix|2026-11-04|1
+S02|trail mix|2026-11-05|1
+S02|trail mix|2026-11-06|1
+S02|trail mix|2026-11-07|1
+S02|trail mix|2026-11-08|1
+S02|trail mix|2026-11-09|1
+S02|trail mix|2026-11-10|1
+S02|trail mix|2026-11-11|1
+S02|trail mix|2026-11-12|1
+S02|trail mix|2026-11-13|1
+S02|trail mix|2026-11-14|1
+S02|whey protein|2026-11-01|1
+S02|whey protein|2026-11-02|1
+S02|whey protein|2026-11-03|1
+S02|whey protein|2026-11-04|1
+S02|whey protein|2026-11-05|1
+S02|whey protein|2026-11-06|1
+S02|whey protein|2026-11-07|1
+S02|whey protein|2026-11-08|1
+S02|whey protein|2026-11-09|1
+S02|whey protein|2026-11-11|1
+S02|whey protein|2026-11-12|1
+S02|whey protein|2026-11-13|1
+S02|whey protein|2026-11-14|1

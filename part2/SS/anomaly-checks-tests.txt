@@ -1,0 +1,23 @@
+✔ an ordinary day with a small fraction of items shifted is not corrupted (0.9328ms)
+✔ mass zero-pricing across an implausibly large share of the batch is corrupted (0.2294ms)
+✔ a real correlated business event (Brawn push: sponsored flip + organic reorder) is not flagged (0.1219ms)
+✔ sponsored/position changed for 100% of items with everything else constant is not flagged (structural exclusion) (0.1351ms)
+✔ sponsored-slot share matching its own rolling baseline is not anomalous (1.4223ms)
+✔ one brand's share jumping sharply above its own baseline is anomalous, naming the brand (0.2669ms)
+✔ normal day-to-day fluctuation within the baseline's own noise is not flagged (0.1873ms)
+✔ Peakfuel's real ~8% baseline is not flagged, even though it is far from a naive 16.7% equal-split expectation (0.2073ms)
+✔ no prior history at all means nothing to compare against, so it is not anomalous (0.1692ms)
+✔ new price within normal variance of history is not anomalous (0.8934ms)
+✔ new price far outside that variance is anomalous (0.1375ms)
+✔ zero bounce guard: flat history never produces NaN/Infinity, falls back to percentage check (0.0943ms)
+✔ zero bounce + a real change is still flagged via the percentage fallback (0.1468ms)
+✔ no history-poisoning side effect: pure, deterministic, never mutates history (0.7249ms)
+✔ a routine MRP-discount day is not anomalous (0.1434ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 169.5685

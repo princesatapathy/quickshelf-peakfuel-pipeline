@@ -1,0 +1,22 @@
+{
+  "name": "netr-part2-quickshelf-pipeline",
+  "type": "module",
+  "scripts": {
+    "test": "node --import tsx --test \"**/*.test.ts\"",
+    "test:redis": "node --import tsx --test \"**/*.redis-test.ts\"",
+    "crawl": "node --import tsx src/crawler-main.ts",
+    "promote": "node --import tsx src/run-promotion.ts",
+    "page": "node --import tsx src/serve-page.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "bullmq": "^6.7.10",
+    "groq-sdk": "^0.7.0",
+    "ioredis": "^6.1.0"
+  }
+}

@@ -1,0 +1,18 @@
+✔ fresh row for displayDay is shown Live at confidence 100 (1.2069ms)
+✔ no fresh row, nearest prior successful row is 1 day back, confidence 52 (0.1859ms)
+✔ no fresh row, nearest prior successful row is 2 days back, confidence 4 (0.1144ms)
+✔ no fresh row, nearest prior successful row is 3+ days back, confidence clamps to 0 (hard cutoff) (0.1047ms)
+✔ no fresh row and no prior successful row has ever existed, hard cutoff immediately (0.117ms)
+✔ regression guard: confidence is derived only from day keys, never from any wall-clock field (0.1227ms)
+✔ cell rollup: all pages Live (100 each) -> rollup 100, not mixed (0.138ms)
+✔ cell rollup: all pages equally stale -> rollup at that value, not mixed (0.0824ms)
+✔ cell rollup: one page Live, rest stale -> rollup is the minimum (stale) value, mixed (0.1341ms)
+✔ cell rollup: one page at hard cutoff mixed with pages that have real confidence -> rollup 0, mixed (0.2167ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 129.0067

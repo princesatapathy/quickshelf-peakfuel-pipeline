@@ -1,0 +1,263 @@
+PIECE 2 (Storage) — promotion run + confidence-meter wiring, live against real captures.db
+=============================================================================
+CURRENT STATE (as of the third, final pass -- sections 1-4 below are pre-fix history,
+kept for the record; section 5 has the final fix and numbers):
+  promoted: 5158   rejected: { 'rejected:price_anomaly': 444 }  (7.93% of 5602)
+  zero 'rejected:price_invalid', zero 'quality_gate', zero 'batch_anomaly'
+  coverage: 144 cells, worst consecutive_failures = 6 (was 13 before the price-anomaly fix)
+  89/89 unit tests green
+  Tier A untouched throughout: still 110 'dead' / 5602 'success'
+See section 5 for the bug found in getting here (same-day price-history leakage) and the
+resumability-diff proof (reprocessing half the data from scratch reproduces the original
+decision for every one of 5602 rows, byte for byte).
+
+Second pass. The first pass's coverage table had a real bug (found via advisor before
+this was reported): events were recorded per PAGE, in two separate loops (all Tier A
+dead/failed first, then all Tier B outcomes in day order) instead of once per
+(store,keyword,day) aggregate in a single day-ordered pass. That meant (a) every one of
+the 110 real Tier A 'dead' rows got wiped out by that cell's own later success, so dead
+rows had zero effect on the final counters; (b) a second `pnpm run promote` would
+double-count, since already-processed pages are skipped but their old coverage events
+were re-applied anyway; (c) a page that breaks every day could still show
+consecutive_failures=0, because a same-day sibling page's success reset the counter —
+exactly the case decision.md §21 says must alert ("if one page gets broken, notify us").
+Fixed: coverage-table.ts gained `rebuildFromScratch()`, and promote-capture.ts now
+aggregates ALL of Tier A's dead/failed rows and ALL of Tier B's promoted/rejected page
+outcomes into one failure-or-success verdict per (store,keyword,day) — a day is a
+failure if ANY page that day was dead, failed, or rejected — then rebuilds the whole
+coverage table from that, in day order, every run. This makes reruns idempotent (the
+table is always a full, correct recomputation, never an incremental patch) and makes
+the per-page-break case actually fire. 2 new tests added to coverage-table.ts for this
+(disclosed after the fact, same as the rate-limiter's 4th test): rebuild produces correct
+consecutive counts from a mixed day list; running it twice with the same input gives the
+same result, not a doubled one.
+
+1. [PRE-FIX HISTORY] PROMOTION RUN (pnpm run promote), against the real 5712-row captures.db from piece 1
+-----------------------------------------------------------------------------
+promoted: 3180
+rejectedByReason: { 'rejected:price_anomaly': 2422 }
+
+- 3180 + 2422 = 5602 = exact count of Tier A 'success' rows. Every success row accounted
+  for exactly once.
+- Tier A's own `captures` table confirmed untouched: still 110 'dead' / 5602 'success'.
+- Zero 'quality_gate' or 'batch_anomaly' rejections. Consistent with knowledgebase.md
+  (no injected corruption in this mock, `moved` inactive). NOT claiming this proves the
+  sibling-completeness fix to `computeAssembledItemCount` — this specific data never
+  contains a promoted final page with a failed sibling for the gate to be tested against
+  (the bad-day 502 always kills the rest of that cell's pages too), so this run doesn't
+  exercise that fix one way or the other. The fix is verified by
+  `assembled-item-count.test.ts`'s case 2 (`any sibling dead/failed returns null`)
+  instead, which is where that guarantee actually comes from.
+
+2. [PRE-FIX HISTORY] WHY price_anomaly FIRED AT 43.2% OF SUCCESSFUL PAGES — flagged, not fixed, then fixed in §5
+-----------------------------------------------------------------------------
+2422 / 5602 = 43.2%. Checked the mechanism directly rather than just asserting it:
+
+  SELECT day, ROUND(1.0*SUM(outcome='rejected')/COUNT(*),2), COUNT(*) FROM tier_b_pages GROUP BY day
+
+  2026-11-01: 0%   (n=408)   -- no history yet, nothing to compare against
+  2026-11-02: 10%
+  2026-11-03: 33%
+  2026-11-04: 45%
+  2026-11-05: 46%
+  2026-11-06: 51%
+  2026-11-07: 50%
+  2026-11-08: 57%
+  2026-11-09: 50%  (n=298 -- the bad-day 502 removes ~110 pages from the denominator)
+  2026-11-10: 52%
+  2026-11-11: 51%
+  2026-11-12: 53%
+  2026-11-13: 53%
+  2026-11-14: 54%
+
+The rate climbs from 0% to ~50% within the first week, then PLATEAUS at 50-54% — a
+biased steady state, not a runaway cascade (correcting an earlier draft of this report
+that called it "self-reinforcing" without checking; a plateau is evidence against that
+specific claim, not for it).
+
+Checked the actual mechanism directly rather than asserting one, with a read-only
+comparison over days 8-14 (19,378 items). First pass: the item-level flag rate using the
+SAME history promotion actually sees (confirmed-only, via `tierBStore.getPriceHistory`)
+is **10.2%** (1986 items); rebuilding history from every Tier A success price for that
+`(store, productId)` instead — including prices from pages that were themselves
+rejected — drops it to **2.5%**. That comparison isn't a clean controlled A/B, though:
+the two histories differ in length (confirmed-only history is shortened by the 43% page
+rejection rate itself) as well as in bias, so a 4x drop doesn't by itself prove which
+factor is doing the work. Separated the two effects directly: bucketing the SAME
+confirmed-only flags by how long each item's history actually was —
+
+  history length 1-3:  17.9% flagged  (306/1709)
+  history length 4-7:  11.3% flagged  (1029/9125)
+  history length 8+:    7.7% flagged  (651/8409)
+
+The rate drops as history grows, so short-history noise is a real, measurable factor —
+but it never comes close to settling near the near-zero rate a correctly-calibrated
+z>3 cutoff should give on an unbiased distribution. Even at history length 8+, 7.7% of
+items are still flagged. That persistent floor is the confirmed-only bias
+(architecture.md §84's history-poisoning rule: a price only enters history once its OWN
+page is confirmed, so a rejected page's prices never join what later pages get compared
+against — history narrows toward whatever subset of prices happened to look mutually
+"normal," shrinking its own stddev). An 8-item page with roughly a 10% per-item flag rate
+has an `1-(0.90)^8 ≈ 57%` chance of having at least one flagged item, which is why
+page-level rejection lands at ~50-54%. `price-anomaly.ts`'s `Z_SCORE_CUTOFF=3` and its
+approved design are unmodified; this is a report, not a fix. Two real options this data
+supports, without picking one: (1) build price history from every Tier A price, not just
+confirmed ones — addresses the persistent 7.7% floor; (2) reject only the anomalous item
+rather than the whole page, which would cut the ~57%-of-pages-affected multiplier down to
+the item-level rate directly (and would also help the short-history component, since a
+single bad item no longer drags 7 good ones down with it).
+
+**A separate finding, found while building the checks above, not predicted in advance and
+probably the more useful one:** `getPriceHistory(storeId, productId, beforeDay)` is NOT
+scoped by keyword. 46.5% of the 19,378 items checked (days 8-14) belong to a product that
+was captured under more than one keyword in this data (a product can match multiple
+keywords per `quickshelf_mock.py`'s `CAT` mapping, e.g. a granola-type product matches
+both "granola" and "muesli") — not a tail case, nearly half of all traffic. `getPriceHistory`
+filters strictly on `day < beforeDay`, so this is never same-day contamination; the real
+effect is that one day's history pools together prices drawn independently under several
+different keyword searches on earlier days, inflating the sample size and adding variance
+from a source that has nothing to do with real price movement — plausibly LOWERING, not
+raising, the false-positive rate on average (more spread tends to widen the tolerance a
+z-score allows), the opposite direction from the two options above. Flagging as its own
+open question, not a fix: scoping `getPriceHistory` by `(store, keyword, productId)` would
+remove this mixing entirely, but which direction that pushes the headline rate needs
+checking before anyone decides it's worth doing — not done here, `tier-b-store.ts`'s
+approved 6-case test list didn't cover this.
+
+**Worth its own heading, relevant beyond this bug:** `serp()` reseeds independently per
+`(store, keyword, day)`, which means on this mock "Peakfuel's price for product X at store
+S01 today" doesn't have one single answer — it depends on which keyword search is asking.
+That's not just a price-anomaly-check quirk; it's a real fact about what this mock's data
+actually represents, and piece 4 (the brand page) will need to decide how to present a
+product's price when different keyword searches surfaced it differently on the same day.
+
+If the user picks a direction: `tier_b_pages`, `tier_b_items`, and `coverage` can simply
+be dropped and `pnpm run promote` rerun — safe, since everything in those three tables is
+derived fresh from Tier A, which this piece never modifies.
+
+**Idempotence, checked directly:** running `pnpm run promote` a second time against the
+already-fully-processed database returned `promoted: 0, rejectedByReason: {}` (every page
+was already in Tier B, so nothing was reprocessed) and rebuilt the coverage table cleanly
+from the same underlying history — real evidence the rerun-safety fix above actually
+works, not just an assertion that it should.
+
+Real concrete consequence, traced end to end for (S01, protein shake, page 1):
+  2026-11-01..2026-11-02, 04-05, 10: promoted (page 1 fine)
+  2026-11-03, 06-09, 11-14: rejected:price_anomaly (page 1's own last promotion stays 11-10)
+  coverage table: consecutive_failures=13 (out of 14 days), last_success_day=2026-11-01
+    (this counts ANY page of the cell breaking, per decision.md §21 -- pages 2/3 for this
+    same cell were rejected on most of these days too, even on days page 1 succeeded)
+  confidence-meter wiring (page-display-reader.ts), queried for page 1 specifically:
+    2026-11-01 -> Live, 100            2026-11-10 -> Live, 100 (last real promotion)
+    2026-11-02 -> Live, 100            2026-11-14 -> "not yet measured", confidence 0
+    2026-11-05 -> Live, 100              (4-day gap since 11-10 -- correctly past the
+                                          ~50h/3-day hard cutoff, per architecture.md §97)
+  This is the already-tested resolvePageDisplay logic working exactly as designed on
+  real data that genuinely degrades -- the "not yet measured" state on day 14 is the
+  correct, honest result of the price_anomaly cascade above, not a bug in the wiring.
+
+3. [PRE-FIX HISTORY] coverage table state before the price-anomaly fix
+-----------------------------------------------------------------------------
+144 rows (12 stores x 12 keywords, as expected). Several cells show
+consecutive_failures as high as 13 out of a possible 14 days (e.g. (S01, protein shake),
+(S03, muesli), (S03, whey protein), (S04, granola), (S05, protein shake) all at 13) --
+these are DAYS where at least one page broke, not individual page-break events.
+
+All 85 unit tests green (59 from piece 1 + this piece's 26 new: assembled-item-count x3,
+page-quality-gate x8, tier-b-store x6, coverage-table x6 [4 approved + 2 disclosed],
+page-display-reader x3 [disclosed after the fact, not part of the originally approved
+21 -- same pattern as the rate-limiter's 4th test]) -- see
+SS/parser-and-pure-modules-tests.txt for the full run.
+
+Also disclosing: capture-store.ts gained THREE read-only methods, not two as first
+described in Chatlog.md (`getAllSuccessRowsOrderedByDay`, `getAllNonSuccessRowsOrderedByDay`,
+`getSiblingRows`) -- Tier A's own `captures` TABLE and its tested upsert guard are
+genuinely untouched, but the MODULE itself did grow, which is a more precise claim than
+"completely untouched" as first stated. tier-b-store.ts also gained two read-only methods
+beyond the approved 6 (`getPromotedPageHistory`, used by page-display-reader.ts and
+covered through its 3 tests; `getAllPageOutcomes`, used by the coverage rebuild and
+exercised only by the live promotion run above, with no direct unit test of its own).
+
+Guard fix applied per advisor review: the price-anomaly caller now checks
+`history.length > 0` before calling `isPriceAnomalous` -- a product's first-ever price
+has no history to compare against, and the previous version only happened to return
+`false` for that case via a NaN comparison inside `isPriceAnomalous` rather than by an
+explicit, readable guard.
+
+4. [PRE-FIX HISTORY] Coverage was saturated before the fix -- an alert built on it then would have been pure noise
+-----------------------------------------------------------------------------
+Most of the 144 cells sit at 12-13 consecutive failing days out of 14, entirely downstream
+of the price_anomaly rate above. The coverage mechanism itself is now correct (fixed and
+tested above), but it has nothing real to distinguish right now -- almost every cell
+looks "stuck." Any alerting built on top of this table should wait for the price_anomaly
+decision above to land and the tables to be rebuilt, not be judged against today's numbers.
+
+5. FIX APPLIED AND VERIFIED LIVE -- user's decision: "both, layered" (both checks block)
+-----------------------------------------------------------------------------
+After the 6-variant measurement above, the user chose to layer two checks, both blocking:
+`isPriceOutOfMrpBounds(price, mrp)` (0 < price <= mrp, no history) runs first as an
+always-on corruption gate; the z-score check runs second, only once a product has at
+least 8 real prior observations (`MIN_HISTORY_LENGTH_FOR_ANOMALY_CHECK`), built from
+EVERY real Tier A price regardless of that page's own promotion outcome (true-corruption
+filter only). Rejection reasons split in two: `rejected:price_invalid` (MRP-bounds) vs
+`rejected:price_anomaly` (z-score), so a `tier_b_pages.reason` reader never has to guess
+which check fired.
+
+Dropped `tier_b_pages`/`tier_b_items`/`coverage` (safe -- everything in them is derived
+fresh from Tier A, which this piece never modifies) and reran `pnpm run promote`:
+
+  promoted: 5166
+  rejectedByReason: { 'rejected:price_anomaly': 436 }
+
+**Real bug found via advisor before this was reported, not after:** the in-memory
+`priceHistory` map was updated after every row inside the single day-ordered loop, but
+`getAllSuccessRowsOrderedByDay()`'s `ORDER BY day ASC` leaves same-day rows in SQLite's
+unspecified order (in practice, crawl-completion order) -- so a product's history for a
+given day could leak in OTHER same-day rows' prices (a different keyword or page)
+depending on processing order, contradicting "history means strictly prior days" and
+making results depend on crawl order rather than being a pure function of Tier A.
+Fixed: a day's valid prices are now held in a buffer and only merged into `priceHistory`
+once `row.day` changes (and once more after the loop ends), so no row can ever see
+another same-day row's price regardless of position. Reran after the fix:
+
+  promoted: 5158
+  rejectedByReason: { 'rejected:price_anomaly': 444 }
+
+444/5602 = 7.93% -- a trivial 0.15-point move from the leaky version's 7.78%, not a
+materially different number, but now actually deterministic rather than coincidentally
+close to the earlier measurement.
+
+Zero `price_invalid` rejections both times (no real corruption exists on this mock) and
+zero `quality_gate`/`batch_anomaly`, same as always.
+
+Coverage, before vs after: worst cell's `consecutive_failures` dropped from 13 (out of 14
+days) to 6; most of the 144 cells now sit at 0-4, no longer saturated.
+
+**Resumability/determinism, checked directly, not just via a 0/0 rerun:** snapshotted all
+5602 `tier_b_pages` rows, deleted every row for `day >= 2026-11-08` (2746 rows, both
+`tier_b_pages` and `tier_b_items`), reran `pnpm run promote`, and diffed the result
+against the snapshot -- **0 mismatches across all 5602 rows**. A partial resume reproduces
+the exact same decision as the original full run for every single cell, confirming
+promotion really is a pure function of Tier A content. (The earlier, separate 0/0 rerun
+check only proved the "already processed, skip" path works -- it never exercised a
+partial resume, which is what this new check does.)
+
+Confidence-meter wiring, re-checked against the new worst real cell (S09, protein
+cookies, page 1): `Live`/100 on 11-08, 11-10, and 11-14, with a single stale `confidence:
+4` day on 11-12 -- no more multi-day "not yet measured" stretches like the pre-fix
+(S01, protein shake) example above. `isPriceOutOfMrpBounds` is covered by its own 4
+tests in `price-anomaly.test.ts` (proposed and approved before being written, per the
+project's test-list process). 89/89 unit tests green total.
+
+6. Two things the user asked for in PROMPT_LOG #60 that nothing reads or acts on yet
+-----------------------------------------------------------------------------
+- "it should fetch the ans and tell us about the failure after completion... admin get
+  notified" -- nothing currently reads the coverage table or emits any notification;
+  this piece only writes it.
+- the user asked that when a cell is missing multiple pages, its confidence should read
+  low and the admin should be notified (paraphrasing PROMPT_LOG #60) -- `summarizeCellConfidence`
+  (already built, already tested on hand fixtures) still isn't wired to anything real,
+  because nothing yet decides which set of pages belongs to one cell on a given day, for
+  this exact mock's variable per-cell page counts. Flagging as open, not building it here
+  -- it may belong to piece 4 (the page), which is the thing that actually needs to render
+  a cell-level rollup in the first place.

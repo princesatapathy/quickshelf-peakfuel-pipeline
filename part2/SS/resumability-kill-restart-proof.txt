@@ -1,0 +1,145 @@
+RESUMABILITY PROOF — kill/restart against the live quickshelf_mock.py server
+=============================================================================
+This is the SECOND pass. The first pass (archived under
+SS/prior-run-before-ratelimiter-fix/) surfaced a real bug via `advisor`:
+rate-limiter.ts's acquire() was not concurrency-safe (fine for the 3 original
+sequential unit tests, broken once crawler-main.ts set WORKER_CONCURRENCY=8 —
+concurrent callers raced for the same token and self-inflicted 429s: 1734/7847
+requests, ~22%). Fixed (synchronous token reservation before any await, see
+Chatlog.md), a 4th regression test added (59/59 unit tests green, proof in
+SS/parser-and-pure-modules-tests.txt), and the whole kill/restart proof below
+is a fresh run against the fix. Full console logs: SS/crawl-run-1-full-log.txt
+(killed mid-grid) and SS/crawl-run-2-full-log.txt (restarted, ran to
+completion). This file excerpts the key evidence and the verification queries
+run directly against captures.db and the run logs — not just a count check.
+
+1. RUN 1 STARTUP (pid logged first, per the Windows-kill requirement)
+-----------------------------------------------------------------------------
+[2026-11-28T05:19:27.260Z] crawler-main starting, pid=13976
+[2026-11-28T05:19:27.300Z] health check passed
+[2026-11-28T05:19:27.307Z] grid dimensions: 12 stores x 12 keywords x 14 days
+[2026-11-28T05:19:27.312Z] getSkipSet(): 0 cells already done (resuming fresh from SQLite, never from Redis)
+[2026-11-28T05:19:27.314Z] work queue: 2016 cells to enqueue (2016 in grid so far, more follow-up pages discovered as page-1 fetches complete)
+[2026-11-28T05:19:27.433Z] obliterated queue (startup state wipe — Redis is disposable dispatch, SQLite is the only source of truth)
+
+2. HARD KILL mid-grid — taskkill /F /T /PID 13976 (outright, not graceful)
+-----------------------------------------------------------------------------
+pre-kill done count (snapshotted while run 1 was mid-flight): 313
+$ taskkill //F //T //PID 13976
+SUCCESS: The process with PID 26288 (child process of PID 13976) has been terminated.
+SUCCESS: The process with PID 13976 (child process of PID 10816) has been terminated.
+$ tasklist //FI "IMAGENAME eq node.exe"
+INFO: No tasks are running which match the specified criteria.
+
+Note: /T found and killed a real child process (PID 26288) under the logged
+pid, same as it did in the first pass — confirms a plain kill on only the
+top-level pid would leave a zombie node child running. This is why pid is
+logged first and /T is used.
+
+post-kill done count (captures.db, after the kill landed): 362
+(higher than the 313 pre-kill snapshot — more cells completed and were
+synchronously written to SQLite between the snapshot and the kill actually
+landing. recordOutcome() happens before a job reports "done" to BullMQ, so
+nothing written before the kill was lost.)
+
+3. RUN 2 STARTUP — resumes from SQLite, never from Redis
+-----------------------------------------------------------------------------
+[2026-11-28T05:20:09.887Z] crawler-main starting, pid=16224
+[2026-11-28T05:20:09.937Z] getSkipSet(): 362 cells already done (resuming fresh from SQLite, never from Redis)
+[2026-11-28T05:20:09.939Z] work queue: 2268 cells to enqueue (2630 in grid so far, more follow-up pages discovered as page-1 fetches complete)
+[2026-11-28T05:20:10.112Z] obliterated queue (startup state wipe — Redis is disposable dispatch, SQLite is the only source of truth)
+
+getSkipSet() on restart reports exactly 362 — matching the post-kill
+captures.db count precisely.
+
+4. DIRECT VERIFICATION — did run 2 ever re-fetch an already-done cell?
+-----------------------------------------------------------------------------
+Method: took the exact (store, keyword, day, page) keys with status in
+('success','dead') from captures.db AT THE MOMENT JUST BEFORE run 2 started
+(SS/post-kill-done-keys.txt, 362 keys), then parsed every fetch-outcome line
+in run 2's own log (SS/crawl-run-2-full-log.txt) to get the full set of cells
+run 2 ever attempted — 5350 distinct cells — and intersected the two sets.
+
+  distinct cells run2 ever attempted to fetch: 5350
+  OVERLAP (run2 re-fetched an already-done cell) -- must be empty: 0 []
+
+Zero overlap: run 2 never issued a single fetch for a cell the first run had
+already finished. This is a direct check on the two sets of keys, not an
+inference from a count or from the PRIMARY KEY constraint (a PK/upsert-guard
+check alone would not catch a wasted re-fetch of an already-successful cell —
+it would just silently no-op the write while the HTTP call still happened).
+
+The arithmetic also closes exactly: 362 cells done before the restart + 5350
+cells attempted in run 2 = 5712 — the final total row count in captures.db.
+The two sets are disjoint and together account for every single row; nothing
+was double-counted and nothing is unaccounted for.
+
+5. RUN 2 COMPLETION — ran to the end of the grid, process exited on its own
+-----------------------------------------------------------------------------
+[2026-11-28T05:29:50.125Z] crawl run complete, closing
+$ tasklist //FI "IMAGENAME eq node.exe"
+INFO: No tasks are running which match the specified criteria.
+(clean exit, no orphaned process)
+
+6. COMPLETENESS CHECK — nothing lost, nothing missing
+-----------------------------------------------------------------------------
+  final total rows in captures.db: 5712
+  by status: [ { status: 'dead', n: 110 }, { status: 'failed', n: 2 }, { status: 'success', n: 5600 } ]
+
+  page-1 rows present: 2016 (expected 2016 = 12 stores x 12 keywords x 14 days)
+  missing follow-up pages (should be empty): 0 []
+  failed page-1 rows (follow-ups correctly never known/enqueued for these): []
+
+Checked directly, not inferred: every one of the 2016 page-1 cells has a row;
+every page-1 row with status='success' has exactly derivePageCountFromTotal
+(its own `total`) follow-up pages present in captures.db (checked page-by-page
+against the live DB, not assumed from a count). The 2 'failed' rows are both
+on pages 2/3, not page 1 — so no cell lost its page-1 data; the 2 failures are
+cells that exhausted the 3-attempt retry cap on repeated transient chaos, and
+remain status='failed' (excluded from getSkipSet() on purpose — a future run
+would retry them rather than giving up on them forever).
+
+7. RATE-LIMITER FIX VERIFIED LIVE — self-inflicted 429s collapsed
+-----------------------------------------------------------------------------
+Mock server /health stats, immediately before run 1 started:
+  {"requests": 7848, "429": 1734, "errors": 275}
+Mock server /health stats, immediately after run 2 finished:
+  {"requests": 13970, "429": 1741, "errors": 562}
+
+Delta across both fixed runs: 6122 requests, only 7 new 429s (~0.11%) — down
+from ~22% self-inflicted 429s in the pre-fix pass archived under
+SS/prior-run-before-ratelimiter-fix/. The remaining handful are expected
+boundary noise (the mock server's own token bucket persists across the two
+separate crawler processes; a few 429s right at a process-start boundary are
+real backpressure, not a race in our limiter).
+
+8. BONUS: a third run (post-review smoke test of the new Redis fail-fast
+   check) resumed and finished the grid to 100% completion
+-----------------------------------------------------------------------------
+After this proof was written, `advisor` flagged that `assertHealthy()`
+checked the mock server but nothing checked Redis, so a missing Docker-Redis
+would hang the crawler silently instead of failing fast. Added
+`assertRedisReachable()` (ioredis ping, 2s timeout, exits with a clear
+`docker run -p 6379:6379 redis` message if unreachable) and smoke-tested it
+against the now-complete captures.db from run 2:
+
+  [2026-11-28T05:38:24.243Z] health check passed
+  [2026-11-28T05:38:24.264Z] redis reachable
+  [2026-11-28T05:38:24.314Z] getSkipSet(): 5710 cells already done (resuming fresh from SQLite, never from Redis)
+  [2026-11-28T05:38:24.318Z] work queue: 2 cells to enqueue (5712 in grid so far, ...)
+  [2026-11-28T05:38:24.378Z] crawl run complete, closing
+
+This third, independently-started process correctly resumed from 5710 done
+cells and finished the last 2 (both had been status='failed' — exhausted
+retries on transient chaos — and both succeeded on this fresh attempt, since
+'failed' rows are deliberately excluded from getSkipSet() so a later run
+retries them). Final captures.db: 5712 total, 110 'dead', 5602 'success', 0
+'failed' — the full 12x12x14 grid, completely resolved.
+
+CONCLUSION: resumability does not depend on Redis/BullMQ state. A run killed
+outright mid-grid, with a confirmed real child process terminated via /T,
+resumed on restart using only SQLite's getSkipSet()/getPageOneTotals(),
+provably never re-fetched an already-done cell (direct key-set intersection,
+not inference), lost no already-written work, and completed the remainder of
+the grid — all 2016 page-1 cells and every derived follow-up page present —
+to a clean exit.
