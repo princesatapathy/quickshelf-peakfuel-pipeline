@@ -1,4 +1,4 @@
-import type { PageViewModel } from "./page-view-model.ts";
+import type { PageViewModel, GroundLostRow } from "./page-view-model.ts";
 
 function escapeHtml(text: string): string {
   return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -37,6 +37,20 @@ function causeLabel(cause: string): string {
   return "cause not clear yet";
 }
 
+// dropMagnitude is a volume-weighted ranking number (big-keyword losses count more, per
+// BACKGROUND.md), not a percentage a non-technical reader should see directly -- rows are
+// already sorted biggest-impact-first by the module itself, so the ranking order IS the
+// "how bad is this" signal; render the fact of the loss and its cause, not the raw number.
+function renderGroundLostRows(rows: GroundLostRow[], dotClass: "dot--amber" | "dot--blue"): string {
+  return rows
+    .slice(0, 5)
+    .map(
+      (row, i) =>
+        `<li class="row"><span class="dot ${dotClass}"></span><span>${i === 0 ? "<strong>Biggest loss:</strong> " : ""}&ldquo;${escapeHtml(row.keyword)}&rdquo; shoppers at your ${escapeHtml(row.storeId)} store (${escapeHtml(row.city)}) &mdash; ${causeLabel(row.cause)}.</span></li>`,
+    )
+    .join("\n");
+}
+
 export function renderPage(viewModel: PageViewModel): string {
   const dayLabel = formatDisplayDay(viewModel.displayDay);
   const latest = viewModel.trend[viewModel.trend.length - 1];
@@ -44,14 +58,8 @@ export function renderPage(viewModel: PageViewModel): string {
   const sponsoredSeries = viewModel.trend.map((p) => p.sponsoredShare);
   const coveragePct = Math.round((viewModel.coverage.measuredCells / viewModel.coverage.totalCells) * 100);
 
-  const groundLostRows = viewModel.groundLost
-    .filter((row) => row.organicShareDelta !== null && row.organicShareDelta < 0)
-    .slice(0, 5)
-    .map(
-      (row) =>
-        `<li class="row"><span class="dot dot--amber"></span><span>&ldquo;${escapeHtml(row.keyword)}&rdquo; shoppers at your ${escapeHtml(row.storeId)} store (${escapeHtml(row.city)}) &mdash; down ${Math.abs(Math.round(row.organicShareDelta! * 100))} points versus your baseline day. ${causeLabel(row.cause)}.</span></li>`,
-    )
-    .join("\n");
+  const ownedDropRows = renderGroundLostRows(viewModel.ownedDrops, "dot--amber");
+  const rentedDropRows = renderGroundLostRows(viewModel.rentedDrops, "dot--blue");
 
   const stockRows = viewModel.stockoutAlerts
     .map(
@@ -186,9 +194,15 @@ export function renderPage(viewModel: PageViewModel): string {
   </div>
 
   <div class="card">
-    <h2 class="section-title"><span class="dot dot--amber" style="width:14px;height:14px;"></span>Where you lost ground</h2>
-    <p class="section-help">Searches where fewer shoppers saw Peakfuel today compared to your baseline day, biggest losses first.</p>
-    ${groundLostRows.length > 0 ? `<ul class="rows">${groundLostRows}</ul>` : `<p class="section-help">No measured losses right now.</p>`}
+    <h2 class="section-title"><span class="dot dot--amber" style="width:14px;height:14px;"></span>Where you lost ground, found for free</h2>
+    <p class="section-help">Searches where fewer shoppers found Peakfuel without an ad, biggest losses first. Kept separate from paid below &mdash; losing free visibility and losing paid visibility mean different things.</p>
+    ${viewModel.ownedDrops.length > 0 ? `<ul class="rows">${ownedDropRows}</ul>` : `<p class="section-help">No measured losses right now.</p>`}
+  </div>
+
+  <div class="card">
+    <h2 class="section-title"><span class="dot dot--blue" style="width:14px;height:14px;"></span>Where you lost ground, found through ads</h2>
+    <p class="section-help">Searches where fewer shoppers found Peakfuel through a sponsored slot, biggest losses first.</p>
+    ${viewModel.rentedDrops.length > 0 ? `<ul class="rows">${rentedDropRows}</ul>` : `<p class="section-help">No measured losses right now.</p>`}
   </div>
 
   <div class="card">
