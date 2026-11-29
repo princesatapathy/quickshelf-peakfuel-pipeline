@@ -23,7 +23,7 @@
    - Gemini only returned 503 after the schema fix, so it has never been seen answering. Check it again.
    - Follow `ruleset.md`: describe the approach in `Chatlog.md` first; the user approves the test list before tests are written.
 3. Verify through the page UI: the brief's example question and the morning questions in `BACKGROUND.md`, each compared with the dashboard. Screenshot each.
-4. Do a clean-clone run using only the README commands. Include a kill-and-restart run **to completion**: the 29 Nov redo verified resumption (0 re-fetches) but did not observe the resumed run finishing and exiting.
+4. Do a clean-clone run using only the README commands. (The 29 Nov kill-and-restart redo passed: resumed with 0 re-fetches, ran to completion, exit code 0.)
 5. Export the full AI chat logs (`PROMPT_LOG.md` is not the full log). **Before sending, scan the export for secrets and personal data.** An OpenRouter key was pasted into chat on 29 Nov: revoke it and redact it. It is in no commit.
 6. The user reviews and sends the email to Jai with the repo link. It was drafted in chat only and has not been sent. Never send it for them.
 
