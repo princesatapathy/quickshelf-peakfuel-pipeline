@@ -1,0 +1,65 @@
+PIECE 5 — real Tier B tool implementations, live against real captures.db (second pass, post-advisor-review)
+=============================================================================
+218/218 unit tests green. All 6 tools now real, param-taking, DB-backed functions.
+
+BLOCKING BUGS FOUND AND FIXED, ALL CAUGHT VIA ADVISOR BEFORE REPORTING:
+
+1. getVisibilityTrend's city/dataset branch had no keyword filter -- getRollup/pointsForDay
+   ignored the keyword param entirely, so a call for "Bengaluru, protein bar" actually
+   returned Bengaluru's ALL-KEYWORD volume-weighted share, mislabeled as protein bar.
+   The entity label was right, the number was wrong -- exactly the error the verification
+   layer can't catch (Check A/B only verify citation integrity, not that the right
+   computation ran). Fixed: getRollup/pointsForDay gained an optional keyword param.
+
+2. mintStockEvents/mintAnomalyEvents/getGroundLostBreakdownFromDrops were not tools --
+   they needed a caller to pre-compute their inputs, which breaks "compute in tools,
+   never in the model." Rebuilt as real functions (getStockEvents, getAnomalyEvents,
+   getGroundLostBreakdown) that take dbPath+params and discover everything themselves:
+   tracked-brand products via a new getTrackedBrandProducts(), S07/S03 dedup on every
+   no-store call, and sponsored_push events now mint the dominant brand as its own
+   citable field (EntityFields has no brand slot) so "name Brawn" is actually answerable.
+
+3. getFilteredRows ignored store aliasing and dedup -- a store:"S07" filter returned
+   S07's literal duplicate rows labeled S07 instead of resolving to S03; a call with no
+   store filter listed Indiranagar twice. Fixed: resolveStore() on an explicit store
+   filter, restricted to physical (deduped) stores otherwise.
+
+4. getAnomalyEvents' stockout events initially surfaced EVERY in_stock_to_out transition,
+   including ordinary single-day 8%-noise flickers across every tracked-brand product --
+   found by running the eval-fixtures acceptance check below, not assumed clean. Fixed:
+   a transition only mints a stockout anomaly if it starts a run sustained for the same
+   3-day threshold detectSustainedStockout uses.
+
+ACCEPTANCE CHECK, run against the real captures.db for all 4 scripted_scenario fixtures
+in eval-fixtures.ts, as advisor specifically asked (read-only, no LLM):
+
+- brawn-push: getAnomalyEvents(Bengaluru, protein bar) -> sponsored_push event on
+  2026-11-13, brand "Brawn" minted as its own citable field. PASS.
+- p001-stockout: after the sustained-only fix, getAnomalyEvents(Bengaluru, protein bar)
+  -> exactly 2 stockout events, both on 2026-11-11, stores S04 and S05 -- the real case,
+  no noise. PASS (noise from other products/stores confirmed gone by rerun).
+- bad-day-page-gt1: getVisibilityTrend(S01, protein bar, [2026-11-09]) -> owned_visibility
+  { kind: "not_measured" }. NOTE, not a tool bug: the eval fixture's ground truth assumes
+  page 1 is measured on the bad day based on the 502 mechanics alone (which only ever hit
+  page>1); this specific cell is independently unpromoted that day for an unrelated reason
+  (the price-anomaly residual from piece 2, ~8% of pages). Flagging this as a possible
+  eval-fixture/real-data mismatch for the piece-5 session to decide on, not resolving it
+  here -- the tool itself is reporting the real, honest state of the data.
+- matcha-pune-empty: getVisibilityTrend(Pune, matcha powder, [2026-11-05]) -> owned_visibility
+  { kind: "number", value: 0 } -- a real measured zero, not null. PASS.
+
+ONE EXTENSION MADE, disclosed: row-citation-registry.ts's EntityFields/MetricKey gained
+an optional productId field -- getStockEvents/getFilteredRows need to identify a specific
+product and neither type had a way to. Purely additive.
+
+NOT DONE / DISCLOSED RATHER THAN BUILT: period-summary confidence (min + mixed via
+summarizeCellConfidence) from the frozen contract and the approved proposal is not
+implemented -- getVisibilityTrend's period summary currently has deltas and
+contributingStores/notMeasuredStores but no confidence/mixed fields. Flagging plainly
+per advisor's instruction rather than silently dropping it from the proof.
+
+detectSponsoredDominanceOnsets dates an onset on the day the streak crosses the
+threshold (2026-11-13 for the real Brawn push), not the day the push actually started
+(2026-11-11, per knowledgebase.md and BACKGROUND.md's "since when?" question). Flagged
+to the orchestrator as a decision, not resolved here -- proposing an additive
+streak-start-day field on the onset output.
