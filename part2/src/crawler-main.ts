@@ -40,15 +40,35 @@ async function assertRedisReachable(): Promise<void> {
   }
 }
 
+// A 429 right at startup (e.g. a kill+restart landing while the token bucket
+// is still cooling down) must not crash with "Cannot read properties of
+// undefined (reading 'map')" from parsing a rate-limit body as the real
+// payload -- check status, retry on 429, fail fast with a clear error on
+// anything else.
+async function fetchJsonWithRetry<T>(url: string): Promise<T> {
+  for (;;) {
+    const response = await fetch(url);
+    if (response.ok) return (await response.json()) as T;
+    if (response.status === 429) {
+      const retryAfterRaw = response.headers.get("Retry-After");
+      const retryAfterSeconds = retryAfterRaw !== null && !Number.isNaN(Number(retryAfterRaw)) ? Number(retryAfterRaw) : 1;
+      log(`startup fetch ${url} rate_limited, sleeping ${retryAfterSeconds}s`);
+      await sleepMs(retryAfterSeconds * 1000);
+      continue;
+    }
+    throw new Error(`startup fetch ${url} failed: HTTP ${response.status}`);
+  }
+}
+
 async function fetchStores(): Promise<{ storeId: string; name: string; city: string; lat: number; lng: number }[]> {
-  const response = await fetch(`${BASE_URL}/v1/stores`);
-  const body = (await response.json()) as { stores: { store_id: string; name: string; city: string; lat: number; lng: number }[] };
+  const body = await fetchJsonWithRetry<{ stores: { store_id: string; name: string; city: string; lat: number; lng: number }[] }>(
+    `${BASE_URL}/v1/stores`,
+  );
   return body.stores.map((s) => ({ storeId: s.store_id, name: s.name, city: s.city, lat: s.lat, lng: s.lng }));
 }
 
 async function fetchKeywordsWithVolume(): Promise<{ keyword: string; monthlySearches: number }[]> {
-  const response = await fetch(`${BASE_URL}/v1/keywords`);
-  const body = (await response.json()) as { keywords: { keyword: string; monthly_searches: number }[] };
+  const body = await fetchJsonWithRetry<{ keywords: { keyword: string; monthly_searches: number }[] }>(`${BASE_URL}/v1/keywords`);
   return body.keywords.map((k) => ({ keyword: k.keyword, monthlySearches: k.monthly_searches }));
 }
 
@@ -114,11 +134,27 @@ async function main(): Promise<void> {
   async function processCell(cell: WorkCell, attemptsMade: number): Promise<{ outcome: "done" | "retry" }> {
     for (;;) {
       await rateLimiter.acquire();
-      const response = await fetchSearchPage(fetch, BASE_URL, cell);
 
-      if (response.ok) {
-        const parsed = parseQuickshelfSearchResponse(response.body);
+      // A network error (connection reset, DNS blip) or a parser exception on
+      // a malformed body used to propagate straight out of this function --
+      // BullMQ still counted the job settled (its retry wraps `processCell`
+      // itself, not individual awaits inside it), so the cell silently never
+      // got an SQLite outcome row at all and getSkipSet() would re-fetch it
+      // forever on every resume. Catch here and record a real "failed" row
+      // so it goes through the same retry/dead classification as any other
+      // failure.
+      let response: Awaited<ReturnType<typeof fetchSearchPage>>;
+      let parsed: ReturnType<typeof parseQuickshelfSearchResponse> | undefined;
+      try {
+        response = await fetchSearchPage(fetch, BASE_URL, cell);
+        if (response.ok) parsed = parseQuickshelfSearchResponse(response.body);
+      } catch (error) {
+        store.recordOutcome({ ...cell, status: "failed", httpStatus: null, failureReason: "exception", hasNext: null, total: null, rawResponse: null });
+        log(`${cell.storeId}|${cell.keyword}|${cell.day}|p${cell.page} exception attemptsMade=${attemptsMade} ${String(error)}`);
+        return shouldRetry("retry", attemptsMade) ? { outcome: "retry" } : { outcome: "done" };
+      }
 
+      if (response.ok && parsed !== undefined) {
         if (!parsed.isSoftFailure) {
           store.recordOutcome({
             ...cell,
