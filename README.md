@@ -2,7 +2,7 @@
 
 A crawler → storage → checks → dashboard → ask-box pipeline for tracking Peakfuel's visibility on QuickShelf (Part 2), plus a standalone Zepto crawler (Part 1).
 
-**Current branch state:** `part1-zepto-crawler` (PR #4) and `part2-crawler` (PR #1) are the main lines of work. `claude/part2-askbox-1b3251` (PR #2, ask-box) and `claude/part2-page-a268bb` (PR #3, dashboard) are feature branches cut from `part2-crawler`, all three Part 2 PRs are green/mergeable but **not yet merged** as of this writing — merge order should be #2 and #3 into `part2-crawler`, then `part2-crawler` into `main` (PR #1). The commands below assume all four have landed on `main`.
+**Current branch state:** everything below is merged into `main` — clone and checkout `main`, not a feature branch.
 
 ## 1. How to run it
 
@@ -27,15 +27,25 @@ Output: `part1/out/zepto-results.csv`. Raw responses saved to `part1/fixtures/ra
 Needs: Node 20+, `pnpm`, Python 3.10+ (for the mock platform), Docker (for Redis).
 
 ```powershell
-# 1. Start the mock platform (separate terminal, stays running)
+# 1. Start the mock platform (separate terminal, stays running). Default port
+#    is 8765 (quickshelf_mock.py --port <n> to change it); the crawler reads
+#    this back via QUICKSHELF_BASE_URL (optional, defaults to
+#    http://127.0.0.1:8765 — only set it if you changed the mock's port).
 python quickshelf_mock.py
 
-# 2. Start Redis (separate terminal, stays running)
+# 2. Start Redis (separate terminal, stays running). If you already have a
+#    container on 6379 from earlier work, stop/rename it first or this fails
+#    with "port is already allocated".
 docker run -p 6379:6379 redis
 
 # 3. Install and test
 cd part2
 pnpm install
+# On a genuinely fresh machine this may exit 1 with ERR_PNPM_IGNORED_BUILDS
+# (a native-build approval prompt pnpm skips non-interactively) — node_modules
+# still gets fully populated despite the nonzero exit. Run this once if it
+# happens, then re-run `pnpm install`:
+pnpm approve-builds
 pnpm test                    # unit tests, no Docker/mock needed
 pnpm test:redis              # needs Redis running
 
@@ -60,7 +70,27 @@ $env:GEMINI_API_KEY = "<your key>"
 $env:GROQ_API_KEY = "<your key>"
 ```
 
-The ask-box answers questions from Tier B data via 6 read-only tools, with a server-side citation check (zero tolerance for fabrication) and a second, independent model (Groq) re-deriving figures blind to the first model's work as a cross-check. See `decision.md` §23-25 for the full design. **Honesty note:** the tool implementations, citation/verification mechanics, and answer cache are built and unit-tested against synthetic fixtures and real Tier B data directly; the actual live Gemini/Groq turn-handler wiring was still being finished as of this writing — check `part2/Chatlog.md`'s most recent entries for its actual state before relying on it.
+```powershell
+cd part2
+node --import tsx -e "
+import('./src/ask-box.ts').then(async ({ answerAskBoxQuestion }) => {
+  const { createGeminiModelClient } = await import('./src/gemini-client.ts');
+  const { createGroqModelClient } = await import('./src/groq-client.ts');
+  const result = await answerAskBoxQuestion('How did we do on protein bar this week?', {
+    dbPath: process.env.CAPTURES_DB_PATH,
+    createAnswerClient: createGeminiModelClient,
+    createJudgeClient: createGroqModelClient,
+  });
+  console.log(result.label, result.answerText);
+});
+"
+```
+
+The ask-box answers questions from Tier B data via 6 read-only tools, with a server-side citation check (zero tolerance for fabrication) and a second, independent model (Groq) re-deriving figures blind to the first model's work as a cross-check. See `decision.md` §23-25 for the full design.
+
+**Real, important limitation found during testing, not a hypothetical:** Gemini's free tier caps at **20 requests/day total** for the model this project defaults to. That cap was hit and exhausted during this project's own live testing. If the grading call ("we ask your ask-box our own questions") sends more than a handful of questions on a free-tier key, it will start failing with a quota error, not a graceful one — the code's fallback handles a transient outage (503) correctly, but a daily quota exhaustion (429) looks the same to the caller and isn't distinguished from "temporarily unavailable" today. Use a paid tier or a higher-quota model for anything beyond light testing.
+
+**Known, accepted gap, not a bug:** a question that gets correctly refused (out-of-scope, e.g. an untracked keyword) cites zero rows, so the verification check passes vacuously and the answer is labeled "fully verified" — which reads backwards next to a refusal. Deliberately left unbuilt (user's explicit call): the pinned test documenting this exact behavior is in `verification-label.ts`'s test suite, not fixed with new logic.
 
 ## 2. Main choices, and why
 
