@@ -24,11 +24,35 @@ function withTimeout<T>(promise: Promise<T>, label: string): Promise<T> {
 // shortcut: typed loosely against groq-sdk's own message shape rather than
 // importing its exact generated types -- upgrade if a type-level mismatch with
 // the real SDK ever surfaces once a key is available to test against.
-type ChatMessage = { role: string; content?: string | null; tool_calls?: Array<{ id: string; function: { name: string; arguments: string } }>; tool_call_id?: string };
+export type ChatMessage = { role: string; content?: string | null; tool_calls?: Array<{ id: string; function: { name: string; arguments: string } }>; tool_call_id?: string };
 
-export function createGroqModelClient(): ModelClient {
+const COMPACTED_PREFIX = "[earlier tool result omitted -- ";
+
+// A live call hit a real 413: 26,845 tokens requested against Groq's 8,000
+// TPM free-tier limit, after enough tool-calling rounds. Every raw tool
+// result from an earlier round gets replaced with a short placeholder
+// (keeping role/tool_call_id so the API's message-sequencing stays valid) --
+// only the most recent `keepFullCount` tool results are sent in full.
+export function compactOlderToolMessages(messages: ChatMessage[], keepFullCount = 1): ChatMessage[] {
+  const toolMessageIndices: number[] = [];
+  messages.forEach((message, index) => {
+    if (message.role === "tool") toolMessageIndices.push(index);
+  });
+  const indicesToCompact = new Set(toolMessageIndices.slice(0, Math.max(0, toolMessageIndices.length - keepFullCount)));
+
+  return messages.map((message, index) => {
+    if (!indicesToCompact.has(index)) return message;
+    if (message.content?.startsWith(COMPACTED_PREFIX) === true) return message; // idempotent
+    const originalLength = message.content?.length ?? 0;
+    return { ...message, content: `${COMPACTED_PREFIX}${originalLength} chars omitted to save tokens]` };
+  });
+}
+
+// modelId lets two roles (answerer, judge) share this one factory with two
+// different models -- falls back to GROQ_MODEL_ID, then the hardcoded
+// default, so existing standalone usage is unaffected.
+export function createGroqModelClient(modelId: string = process.env.GROQ_MODEL_ID ?? DEFAULT_MODEL_ID): ModelClient {
   const apiKey = requireEnv("GROQ_API_KEY");
-  const modelId = process.env.GROQ_MODEL_ID ?? DEFAULT_MODEL_ID;
   const client = new Groq({ apiKey });
 
   let messages: ChatMessage[] = [];
@@ -45,6 +69,7 @@ export function createGroqModelClient(): ModelClient {
   }
 
   async function runCompletion(): Promise<ChatMessage> {
+    messages = compactOlderToolMessages(messages);
     const completion = await withTimeout(
       client.chat.completions.create({
         model: modelId,
