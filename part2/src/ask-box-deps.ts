@@ -1,15 +1,17 @@
-// Production wiring for answerAskBoxQuestion -- both roles on Groq (not
-// Gemini: its free tier caps at 20 req/day, already exhausted during live
-// testing; Groq's is ~1000/day). Two distinct models so the judge is a
-// genuinely different model's blind spots, not a second instance of the
-// answerer. Checked against Groq's current docs/changelog, not guessed:
-// openai/gpt-oss-120b (this project's original judge model, confirmed
-// production-tier, tool-use yes) and openai/gpt-oss-20b (same family,
-// different size -- the model Groq's own migration guidance currently
-// points newly-deprecating traffic toward, so it's a live, supported model,
-// not a guess). gemini-client.ts stays in the codebase, unused here, since
-// it's already correct and could matter again once a paid tier exists.
+// Production wiring for answerAskBoxQuestion. Gemini stays the primary
+// answerer (per the user's revised decision); any Gemini failure falls back
+// to Groq's answerer model for that turn, via fallback-answer-client.ts. The
+// judge is always Groq's second model, independent regardless of which model
+// answered. Two distinct Groq models so the judge is a genuinely different
+// model's blind spots, not a second instance of the answerer -- checked
+// against Groq's current docs/changelog, not guessed: openai/gpt-oss-120b
+// (this project's original judge model, confirmed production-tier,
+// tool-use yes) and openai/gpt-oss-20b (same family, different size -- the
+// model Groq's own migration guidance currently points newly-deprecating
+// traffic toward, so it's a live, supported model, not a guess).
+import { createGeminiModelClient } from "./gemini-client.ts";
 import { createGroqModelClient } from "./groq-client.ts";
+import { createFallbackAnswerClient } from "./fallback-answer-client.ts";
 import type { AskBoxDependencies } from "./ask-box.ts";
 
 export const DEFAULT_ANSWERER_MODEL_ID = "openai/gpt-oss-20b";
@@ -31,7 +33,7 @@ export function createLiveAskBoxDependencies(dbPath: string): AskBoxDependencies
 
   return {
     dbPath,
-    createAnswerClient: () => createGroqModelClient(answererModelId),
+    createAnswerClient: () => createFallbackAnswerClient(createGeminiModelClient, () => createGroqModelClient(answererModelId)),
     createJudgeClient: () => createGroqModelClient(judgeModelId),
   };
 }

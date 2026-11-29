@@ -17,7 +17,38 @@ import { requireEnv } from "./model-client.ts";
 
 const DEFAULT_MODEL_ID = "gemini-3.8-flash";
 
-type GeminiContent = { role: "user" | "model"; parts: Array<Record<string, unknown>> };
+export type GeminiContent = { role: "user" | "model"; parts: Array<Record<string, unknown>> };
+
+const COMPACTED_PLACEHOLDER = "[earlier tool result omitted to save tokens]";
+
+function isFunctionResponseContent(content: GeminiContent): boolean {
+  return content.role === "user" && content.parts.some((part) => "functionResponse" in part);
+}
+
+// Same reasoning as groq-client.ts's compactOlderToolMessages: every function
+// response from an earlier round gets replaced with a short placeholder, only
+// the most recent `keepFullCount` are sent in full -- a conversation's raw
+// tool payloads would otherwise keep accumulating on every subsequent call.
+export function compactOlderFunctionResponses(history: GeminiContent[], keepFullCount = 1): GeminiContent[] {
+  const functionResponseIndices: number[] = [];
+  history.forEach((content, index) => {
+    if (isFunctionResponseContent(content)) functionResponseIndices.push(index);
+  });
+  const indicesToCompact = new Set(functionResponseIndices.slice(0, Math.max(0, functionResponseIndices.length - keepFullCount)));
+
+  return history.map((content, index) => {
+    if (!indicesToCompact.has(index)) return content;
+    return {
+      ...content,
+      parts: content.parts.map((part) => {
+        if (!("functionResponse" in part)) return part;
+        const functionResponse = part.functionResponse as { name: string; response: { result: unknown } };
+        if (functionResponse.response.result === COMPACTED_PLACEHOLDER) return part; // idempotent
+        return { functionResponse: { name: functionResponse.name, response: { result: COMPACTED_PLACEHOLDER } } };
+      }),
+    };
+  });
+}
 
 export function createGeminiModelClient(): ModelClient {
   const apiKey = requireEnv("GEMINI_API_KEY");
@@ -43,6 +74,7 @@ export function createGeminiModelClient(): ModelClient {
       throw new Error("send called before startConversation");
     }
     history.push(newContent);
+    history = compactOlderFunctionResponses(history);
     const result = await model.generateContent({ contents: history });
     const candidateParts = result.response.candidates?.[0]?.content?.parts ?? [];
     history.push({ role: "model", parts: candidateParts as Array<Record<string, unknown>> });

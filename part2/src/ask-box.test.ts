@@ -152,8 +152,9 @@ test("case 3: the answering model's tool call executes a real tool against the s
       createJudgeClient: throwingClient,
     });
 
-    assert.ok(Array.isArray(capturedToolResult));
-    assert.ok((capturedToolResult as unknown[]).length > 0);
+    const { rows: capturedRows } = capturedToolResult as { rows: unknown[] };
+    assert.ok(Array.isArray(capturedRows));
+    assert.ok(capturedRows.length > 0);
     assert.equal(result.answerText, "Looked it up.");
   });
 });
@@ -182,7 +183,7 @@ test("case 5: Check A passes and the judge's figures match within tolerance and 
         return { kind: "tool_call", call: { name: "getFilteredRows", args: { store: "S01" } } };
       },
       async continueWithToolResult(_call: ToolCall, toolResult: unknown): Promise<ModelTurnResult> {
-        const rows = toolResult as Array<{ rowId: string; label: string }>;
+        const { rows } = toolResult as { rows: Array<{ rowId: string; label: string }> };
         const priceRow = rows.find((row) => row.label === "price")!;
         mintedRowId = priceRow.rowId;
         return { kind: "final_text", text: `The price was [[${mintedRowId}]].` };
@@ -223,7 +224,7 @@ test("case 6: Check A passes but the judge's figures disagree beyond tolerance -
         return { kind: "tool_call", call: { name: "getFilteredRows", args: { store: "S01" } } };
       },
       async continueWithToolResult(_call: ToolCall, toolResult: unknown): Promise<ModelTurnResult> {
-        const rows = toolResult as Array<{ rowId: string; label: string }>;
+        const { rows } = toolResult as { rows: Array<{ rowId: string; label: string }> };
         const priceRow = rows.find((row) => row.label === "price")!;
         return { kind: "final_text", text: `The price was [[${priceRow.rowId}]].` };
       },
@@ -309,7 +310,7 @@ test("case 8: the judge call itself throwing resolves to mechanically_verified_o
         return { kind: "tool_call", call: { name: "getFilteredRows", args: { store: "S01" } } };
       },
       async continueWithToolResult(_call: ToolCall, toolResult: unknown): Promise<ModelTurnResult> {
-        const rows = toolResult as Array<{ rowId: string; label: string }>;
+        const { rows } = toolResult as { rows: Array<{ rowId: string; label: string }> };
         const priceRow = rows.find((row) => row.label === "price")!;
         return { kind: "final_text", text: `The price was [[${priceRow.rowId}]].` };
       },

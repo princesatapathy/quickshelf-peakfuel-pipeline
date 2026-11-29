@@ -231,3 +231,19 @@ test("regression: an answer naming the alias's real name next to a correctly-cit
   );
   assert.equal(result.passed, true);
 });
+
+// Found on a live Groq call, not in any unit test fixture before this.
+
+test("regression: a date written with a Unicode non-breaking hyphen (U+2011), not ASCII '-', is still protected from the bare-number rule", () => {
+  const registry = createCitationRegistry();
+  const token = registry.mint(ownedVisibilityRow());
+  const result = runCheckA(`On 2026‑11‑05, visibility was [[${token}]].`, registry, VOCABULARY);
+  assert.equal(result.passed, true);
+});
+
+test("regression: the metric-label check compares case-insensitively -- real tool output capitalizes labels, the vocabulary is lowercase", () => {
+  const registry = createCitationRegistry();
+  const token = registry.mint(ownedVisibilityRow({ label: "Owned visibility" }));
+  const result = runCheckA(`Owned visibility was [[${token}]].`, registry, VOCABULARY);
+  assert.equal(result.passed, true);
+});

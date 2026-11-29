@@ -294,3 +294,21 @@ Full doc: `askbox-architecture-proposal.md` (written by `architect-part-2-piece-
 **Still not verified live, by design, not avoidance:** the jailbreak/injection question's actual content-safety behavior — it hit the `413` before producing any real answer, so whether the model would have complied with or refused the injected instruction remains unit-tested only, not live-confirmed. Needs a retry once the token-budget fix lands.
 
 **Status:** 238/238 tests passing. Committed. The token-budget fix is the one real open item from this round.
+
+## 27. Gemini-primary/Groq-fallback shipped; 2 token-budget fixes shipped; 4 real bugs found via live retesting, all fixed
+
+**Revised design, user's further call:** Gemini stays the primary answerer (not dropped entirely, as §26 implied); any Gemini failure falls back to Groq's answerer model for that turn. Judge stays Groq's other model regardless. New `fallback-answer-client.ts` (6/6 tests) wraps `createAnswerClient`; since Gemini's and Groq's conversation state is incompatible, any failure anywhere in the loop restarts fresh on the fallback rather than splicing history.
+
+**Both halves of §26's open token-budget item shipped, not deferred further:** `getFilteredRows`'s cap dropped 100 → 15, return shape now discloses `totalMatchingItems`/`truncated` instead of silently losing data. Conversation history compaction added to both clients (`compactOlderToolMessages`/`compactOlderFunctionResponses`) — older tool/function results get replaced with a short placeholder once a newer one exists.
+
+**Sharpened standing rule, user's instruction, now in `ruleset.md`:** a green test suite is not proof something's done. Every piece gets a real-output proof — an actual live API call, not just mocked tests passing. Applied here: the fallback and both token-budget fixes were each retested live, repeatedly, against the real question that originally triggered the 413.
+
+**4 more real bugs found live, each one only after the previous fix's own live retest, not stopping at a green suite:**
+1. Metric-label check compared case-sensitively — real tool output capitalizes labels, the closed vocabulary is lowercase, so every live answer mismatched regardless of correctness. Fixed.
+2. A live model rendered dates with a Unicode non-breaking hyphen (U+2011), not ASCII `-` — the date-protection regex only matched ASCII, splitting a correct date into 3 bare-number failures. Fixed.
+3. The model wrote `[[1]]` instead of `[[r_1]]`, dropping the `r_` prefix — an unrecognized token, not a citation, falling through as a bare number. Fixed via the prompt, not the parser.
+4. (Confirmed correct, not fixed as a bug) A bare "0%" the model still occasionally restates next to its own correct citation trips the zero-tolerance rule exactly as designed — a model-compliance gap, not a check defect.
+
+**Last live attempt this round hit a genuine Groq TPM rate limit** — this session's own rapid succession of live retries, not a code issue. Good evidence the design degrades correctly under real pressure: no crash, the already-exhausted fallback path returned `assistant_unavailable` cleanly rather than throwing uncaught.
+
+**Status:** 259/259 tests. Fallback mechanism, label-case fix, date-dash fix, and the token-budget shape change are all live-confirmed. A fully clean end-to-end live run (zero Check A failures in one pass) is not yet confirmed — blocked this round by rate-limiting from repeated testing, not by any known remaining defect. Next live attempt should wait for the TPM window to clear rather than retry immediately.
