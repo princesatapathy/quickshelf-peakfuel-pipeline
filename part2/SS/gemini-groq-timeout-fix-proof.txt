@@ -91,3 +91,8 @@ possible follow-up, not fixed here, since it's outside what was asked
 (verifying the slowness cause).
 
 Tests: 265/265 passing after this fix (part2, `pnpm test`).
+
+CORRECTION (2026-11-29 ~23:35 IST): the 5s run above shows the fallback
+engaging, NOT the ask-box working. "No visibility data for protein bar" is
+a wrong answer (the data exists), and it was labeled fully_verified. The
+"this week" explanation above is a guess that has not been tested.

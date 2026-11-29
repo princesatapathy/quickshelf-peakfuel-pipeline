@@ -1,3 +1,10 @@
+*** INVALID, DO NOT RELY ON THE TEXT BELOW ***
+Neither process was killed: Git Bash `kill -9` did not reach the Windows node
+process, and both were still running 34 minutes later. That is why the restart
+reported 397 done cells after only 288 rows had been counted at the "kill".
+The "0 duplicate rows" check cannot fail (primary key + upsert). The 429 retry
+log lines are real output; nothing here shows that kill-and-resume works.
+
 Real kill-and-restart test, run on a fresh DB, exactly the brief's own grading
 scenario: "We run your code, kill and restart your crawler." Captured
 2026-11-29, ~23:00 IST, against the real running mock server + Redis.

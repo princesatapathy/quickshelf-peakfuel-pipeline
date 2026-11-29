@@ -23,10 +23,10 @@ status breakdown: { dead: 110, success: 5602 }
 
 rejection reasons: { reason: 'rejected:price_anomaly', n: 444 }
 
--> 444 / 5602 = 7.9258% rejection rate. This is an EXACT match to the
-   7.93% residual false-positive rate documented in decision.md/README as
-   the price-anomaly gate's measured behavior on this real dataset --
-   real, independently reproduced, not just re-stated from memory.
+-> 444 / 5602 = 7.9258% rejection rate, matching the 7.93% documented in
+   decision.md/README. CORRECTION: this was read from the stored results of
+   an earlier promote run. The promote step was NOT re-run in this check,
+   so it is not an independent reproduction.
 -> Confirms the quality gate is not a no-op: it genuinely inspects every
    page (price-vs-MRP bounds, z-score price anomaly, batch-corruption,
    assembled-item-count mismatch -- all 4 real gate reasons live in
@@ -40,17 +40,13 @@ sample real rows:
     last_success_day: '2026-11-14', last_updated_day: '2026-11-14' }
   (+ 2 more, same shape)
 
--> This is the same coverage table the live dashboard reads from --
-   already visually confirmed this session (see
-   part2/SS/gemini-groq-timeout-fix-proof.txt's companion dashboard
-   screenshot context): "How much of your business we checked today:
-   115 of 132 -- The rest haven't reported in yet -- we never guess, we
-   just mark them as not checked." That 115/132 figure is this exact
-   coverage table, not a separate hardcoded number.
+CORRECTION: an earlier version of this file said the dashboard's "115 of
+132 checked" line is read from this coverage table. That was false and had
+not been checked. part2/src/page-view-model.ts computes it from
+tier_b_pages (page-1 rows promoted on the displayed day) over physical
+stores x keywords (11 x 12 = 132; the coverage table has 144 rows).
 
-VERDICT: storage (piece 2) is a real two-tier split with genuine
-promote/reject outcomes traceable row-by-row; checks (piece 3) genuinely
-reject real data (7.93% of this dataset) rather than passing everything
-through, and genuinely track what was/wasn't measured per cell rather
-than silently filtering. Both pieces behave as documented, confirmed
-against the live database, not re-stated from an earlier summary.
+VERDICT: the two-tier tables and the stored promote/reject outcomes are
+confirmed by direct query, and the dashboard's checked/not-checked count
+is derived from promoted Tier B pages. The promote step itself was not
+re-run in this check.

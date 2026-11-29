@@ -265,3 +265,19 @@ Standing rules unchanged: test lists shown and approved before test code; descri
 
 2. (reply after a usage-limit retry, confirming the plan was received and the 2-track split is not a duplication) "Retrying after the usage-limit error. Resume exactly where you left off — no need to re-read everything from scratch if you were already partway through. Confirmed with the other piece-4 session: no duplication, you two are a deliberate 2-track split (you own UI/rendering, they own the shared metric module). Report back when you have something."
 3. (relayed new instruction, received mid-build) "New instruction from the user: before building the page's UI, design it in Figma first using a personal tool at D:\Personal\design-tool (outside this project, read its CLAUDE.md for usage — it's a Playwright CLI, not an MCP unless .mcp.json registers it for you; run with pnpm only). Key commands: `pnpm figma-login` ... `pnpm bridge` ... `pnpm run-figma \"<js>\"` ... `pnpm figma \"<url>\"` ... `pnpm shot <url|html-file>` ... Practical read: use this to lay out the page's structure/hierarchy ... as an actual Figma design before writing render-page.ts's HTML, then screenshot it as your visual reference. Given BACKGROUND.md's '30 seconds' constraint, this should be a quick layout pass, not an elaborate visual design exercise — don't let this balloon the timeline given the deadline pressure already in play. Check first whether Figma desktop + the bridge plugin are already open and login already done ... Report back on whether this is usable before investing much time in it." — checked, found the bridge not running and a docs discrepancy (web vs desktop workflow); reported back and proceeded with the already-approved plain-HTML plan instead, per the instruction's own caution against investing further time.
+
+## Continuation: orchestrator session, 2026-11-29 evening (own numbering)
+
+Short merge approvals are left out, per the earlier instruction. The one API key is redacted because this repository is public.
+
+1. "No do a check again and ss prove and verify it we know gemini and groq tokens are out right that's why we are slowing down in response right?"
+2. "We can push the mine self imposed one to 11:30 that's all I can go"
+3. "[OpenRouter API key redacted] try this key does this work check it's a throwaway key not in need"
+4. "Write that it works but bring your own key"
+5. "So it's completed huh"
+6. "Fix it try it"
+7. "Haven't re-run the full piece-by-piece spec check (Part 1, storage, checks) this session either — only crawler, dashboard, ask-box got real re-verification today. Do itt!!!!
+Take ss for prove"
+8. "Merge it
+Haven't re-run the full piece-by-piece spec check (Part 1, storage, checks) this session either — only crawler, dashboard, ask-box got real re-verification today. Do itt!!!! Did you????"
+9. "The pc will turn off at 11:45pm gn"

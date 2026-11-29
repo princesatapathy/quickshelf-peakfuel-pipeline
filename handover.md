@@ -1,5 +1,38 @@
 # Handover — Netr Founding Engineer take-home
 
+## START HERE — state at 2026-11-29, ~23:45 IST (supersedes everything below; older sections are history and partly outdated)
+
+**Deadline:** Monday 30 Nov, 11:59 pm IST. The PC was shut down at 23:45 on 29 Nov.
+
+**State:** PRs #12 and #13 are merged into `main`. A later PR from `part2-crawler` corrects false claims that are on `main` now. It needs the user's approval to merge, and it must be merged before submitting. Tests were 269/269 at the last code change.
+
+**Claims made on the evening of 29 Nov that were wrong (do not repeat them):**
+- "An OpenRouter key drops in with no code change": false. Both SDKs call only their own provider.
+- The first kill-and-restart proof: invalid. Neither process was killed, and the "no duplicate rows" check cannot fail because of the primary key. The replacement result is in `part2/SS/kill-restart-proof.txt`.
+- "The ask-box is verified": no live run gave a correct, substantive answer.
+- "115 of 132 comes from the coverage table" (it comes from `tier_b_pages`) and "7.93% independently reproduced" (it was read from stored results).
+- "Part 1 matches Goal.md exactly": the "call the endpoints directly" method requirement is not met (disclosed in `part1/HALF_PAGE.md`).
+
+**Do next, in this order:**
+1. Ask the user to merge the correction PR.
+2. Fix the ask-box, the biggest grading risk ("we ask your ask-box our own questions"). Failures are listed in README section 1. Leads, none confirmed:
+   - `part2/src/ask-box.ts:37` (`ANSWER_SYSTEM_PROMPT`) gives the model no dataset date range and no meaning for "this week" or "yesterday".
+   - Log the tool calls on the competitor and out-of-stock questions to see why they hit the 8-lookup cap.
+   - Find out why a "no data" answer citing empty ("—") values passes as `fully_verified`.
+   - **Before retesting, clear `ask_box_answer_cache` in `part2/captures.db`.** It is keyed on question + data version, not code, so it still serves the wrong answers.
+   - Gemini only returned 503 after the schema fix, so it has never been seen answering. Check it again.
+   - Follow `ruleset.md`: describe the approach in `Chatlog.md` first; the user approves the test list before tests are written.
+3. Verify through the page UI: the brief's example question and the morning questions in `BACKGROUND.md`, each compared with the dashboard. Screenshot each.
+4. Do a clean-clone run using only the README commands.
+5. Export the full AI chat logs (`PROMPT_LOG.md` is not the full log). **Before sending, scan the export for secrets and personal data.** An OpenRouter key was pasted into chat on 29 Nov: revoke it and redact it. It is in no commit.
+6. The user reviews and sends the email to Jai with the repo link. It was drafted in chat only and has not been sent. Never send it for them.
+
+**The end:** correction PR merged; ask-box answers correct, or its limits stated honestly in the README; clean-clone run passes; logs exported and scanned; email sent by the user. Open items the user chose to leave are in `BACKLOG.md`.
+
+**Windows trap:** `kill -9` from Git Bash does not kill the native `node` process. Use `Stop-Process -Id <pid> -Force` and confirm it is gone. Run only one crawler at a time: they share one Redis queue.
+
+---
+
 Written because this session's context is large and the project has multiple parallel sessions in flight. If you're a new agent picking this up, read this first, then `decision.md` (full numbered decision log, read top to bottom) and `BACKLOG.md` (what's done vs. not). Don't re-derive context that's already written down — this project has been unusually well-documented specifically so a cold handover works.
 
 ## Deadline
