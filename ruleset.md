@@ -2,6 +2,10 @@
 
 Rules established during this session, on top of the global `~/.claude/CLAUDE.md` standards (YAGNI, DRY after 2nd duplication, Fail Fast, Simple First, delete aggressively, semantic naming). Project-specific; follow these for the rest of this take-home.
 
+## Delegation
+
+- **Standing instruction from 2026-11-29: all build/architect sessions report to the orchestrating session only, not to the user directly.** The user does not want to move between sessions. Use your own judgment on anything that isn't a genuine architecture/behavior change (per the existing describe-first rule) rather than escalating routine calls — escalate real decisions to the orchestrator, who relays to the user and brings the answer back. Still fine for the user to message a session directly if they choose to; this rule is about where a session's own reports/questions go by default.
+
 ## Communication
 
 - **"Make me understand" / an explicit teaching or "why" question → drop compression, write full normal prose for that one reply.** Everything else (status updates, routine reporting) stays in the session's configured compressed (caveman) style. This has been triggered several times already (e.g. explaining `crawler.ts`, explaining the soft-failure design intent, explaining request reverse-engineering) — keep honoring it exactly on the same trigger going forward.
@@ -46,3 +50,4 @@ Rules established during this session, on top of the global `~/.claude/CLAUDE.md
 
 - **No AI attribution lines in this project's commits or PRs** — no `Co-Authored-By: Claude ...`, no "Generated with Claude Code" footer. Explicit user instruction, 2026-11-27, overriding the harness's default attribution behavior for this repo specifically. Commits are authored as the user only (git identity already configured on this machine: `prince-0975` / `prince@anvitra.ai`). The full AI chat logs satisfy the brief's "send us your AI chat logs" requirement separately — commit authorship doesn't need to carry that too.
 - `GITHUB_GUIDELINES.md` (project root) has the fuller branching/attribution guidelines — it's gitignored and must never be committed or pushed itself.
+- look into the GITHUB_GUIDELINES.md about new info never reveal that in code or mention it and that should be followed as hardcore rule.
