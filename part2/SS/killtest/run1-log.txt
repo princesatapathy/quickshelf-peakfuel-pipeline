@@ -1,0 +1,127 @@
+[2026-11-29T18:00:22.683Z] crawler-main starting, pid=33644
+[2026-11-29T18:00:22.720Z] health check passed
+[2026-11-29T18:00:22.737Z] redis reachable
+[2026-11-29T18:00:22.747Z] grid dimensions: 12 stores x 12 keywords x 14 days
+[2026-11-29T18:00:22.828Z] reference data (store city/lat/lng, keyword monthly_searches) saved
+[2026-11-29T18:00:22.836Z] getSkipSet(): 0 cells already done (resuming fresh from SQLite, never from Redis)
+[2026-11-29T18:00:22.840Z] work queue: 2016 cells to enqueue (2016 in grid so far, more follow-up pages discovered as page-1 fetches complete)
+[2026-11-29T18:00:22.861Z] obliterated queue (startup state wipe — Redis is disposable dispatch, SQLite is the only source of truth)
+[2026-11-29T18:00:22.900Z] S01|protein bar|2026-11-01|p1 success total=20
+[2026-11-29T18:00:22.905Z] S01|protein bar|2026-11-03|p1 success total=20
+[2026-11-29T18:00:22.910Z] S01|protein bar|2026-11-04|p1 success total=20
+[2026-11-29T18:00:22.914Z] S01|protein bar|2026-11-05|p1 success total=20
+[2026-11-29T18:00:22.918Z] S01|protein bar|2026-11-02|p1 success total=20
+[2026-11-29T18:00:22.923Z] S01|protein bar|2026-11-06|p1 success total=20
+[2026-11-29T18:00:22.927Z] S01|protein bar|2026-11-07|p1 success total=20
+[2026-11-29T18:00:22.932Z] S01|protein bar|2026-11-08|p1 success total=20
+[2026-11-29T18:00:22.949Z] S01|protein bar|2026-11-10|p1 success total=20
+[2026-11-29T18:00:22.953Z] S01|protein bar|2026-11-11|p1 success total=20
+[2026-11-29T18:00:22.957Z] S01|protein bar|2026-11-09|p1 success total=20
+[2026-11-29T18:00:22.961Z] S01|protein bar|2026-11-12|p1 success total=20
+[2026-11-29T18:00:22.974Z] S01|protein bar|2026-11-13|p1 rate_limited sleeping 1s (not counted as an attempt)
+[2026-11-29T18:00:23.063Z] S01|protein bar|2026-11-14|p1 success total=20
+[2026-11-29T18:00:23.148Z] S01|peanut butter|2026-11-01|p1 success total=20
+[2026-11-29T18:00:23.230Z] S01|protein bar|2026-11-01|p2 soft_failure attemptsMade=0
+[2026-11-29T18:00:23.314Z] S01|protein bar|2026-11-03|p2 success total=20
+[2026-11-29T18:00:23.400Z] S01|peanut butter|2026-11-02|p1 success total=20
+[2026-11-29T18:00:23.479Z] S01|protein bar|2026-11-01|p3 success total=20
+[2026-11-29T18:00:23.563Z] S01|protein bar|2026-11-04|p2 success total=20
+[2026-11-29T18:00:23.649Z] S01|protein bar|2026-11-05|p2 success total=20
+[2026-11-29T18:00:23.729Z] S01|protein bar|2026-11-02|p2 success total=20
+[2026-11-29T18:00:23.812Z] S01|protein bar|2026-11-06|p2 success total=20
+[2026-11-29T18:00:23.897Z] S01|protein bar|2026-11-07|p2 success total=20
+[2026-11-29T18:00:23.978Z] S01|protein bar|2026-11-08|p2 success total=20
+[2026-11-29T18:00:24.062Z] S01|protein bar|2026-11-03|p3 success total=20
+[2026-11-29T18:00:24.148Z] S01|peanut butter|2026-11-03|p1 success total=20
+[2026-11-29T18:00:24.230Z] S01|protein bar|2026-11-04|p3 success total=20
+[2026-11-29T18:00:24.313Z] S01|protein bar|2026-11-05|p3 success total=20
+[2026-11-29T18:00:24.395Z] S01|protein bar|2026-11-02|p3 success total=20
+[2026-11-29T18:00:24.477Z] S01|protein bar|2026-11-06|p3 success total=20
+[2026-11-29T18:00:24.566Z] S01|protein bar|2026-11-13|p1 success total=20
+[2026-11-29T18:00:24.644Z] S01|protein bar|2026-11-07|p3 success total=20
+[2026-11-29T18:00:24.732Z] S01|protein bar|2026-11-08|p3 success total=20
+[2026-11-29T18:00:24.816Z] S01|peanut butter|2026-11-04|p1 success total=20
+[2026-11-29T18:00:24.899Z] S01|peanut butter|2026-11-05|p1 success total=20
+[2026-11-29T18:00:24.982Z] S01|peanut butter|2026-11-06|p1 success total=20
+[2026-11-29T18:00:25.061Z] S01|peanut butter|2026-11-07|p1 success total=20
+[2026-11-29T18:00:25.147Z] S01|protein bar|2026-11-10|p2 success total=20
+[2026-11-29T18:00:25.229Z] S01|protein bar|2026-11-11|p2 success total=20
+[2026-11-29T18:00:25.310Z] S01|protein bar|2026-11-09|p2 dead http=502
+[2026-11-29T18:00:25.397Z] S01|protein bar|2026-11-12|p2 success total=20
+[2026-11-29T18:00:25.479Z] S01|peanut butter|2026-11-08|p1 success total=20
+[2026-11-29T18:00:25.561Z] S01|protein bar|2026-11-10|p3 success total=20
+[2026-11-29T18:00:25.651Z] S01|protein bar|2026-11-11|p3 success total=20
+[2026-11-29T18:00:25.727Z] S01|protein bar|2026-11-09|p3 dead http=502
+[2026-11-29T18:00:25.811Z] S01|protein bar|2026-11-12|p3 success total=20
+[2026-11-29T18:00:25.899Z] S01|peanut butter|2026-11-09|p1 success total=20
+[2026-11-29T18:00:25.980Z] S01|peanut butter|2026-11-10|p1 soft_failure attemptsMade=0
+[2026-11-29T18:00:26.061Z] S01|peanut butter|2026-11-11|p1 success total=20
+[2026-11-29T18:00:26.146Z] S01|peanut butter|2026-11-12|p1 success total=20
+[2026-11-29T18:00:26.228Z] S01|peanut butter|2026-11-13|p1 success total=20
+[2026-11-29T18:00:26.312Z] S01|peanut butter|2026-11-14|p1 success total=20
+[2026-11-29T18:00:26.399Z] S01|oats|2026-11-01|p1 success total=20
+[2026-11-29T18:00:26.478Z] S01|oats|2026-11-02|p1 success total=20
+[2026-11-29T18:00:26.562Z] S01|oats|2026-11-03|p1 success total=20
+[2026-11-29T18:00:26.646Z] S01|oats|2026-11-04|p1 success total=20
+[2026-11-29T18:00:26.734Z] S01|oats|2026-11-05|p1 success total=20
+[2026-11-29T18:00:26.816Z] S01|oats|2026-11-06|p1 success total=20
+[2026-11-29T18:00:26.901Z] S01|oats|2026-11-07|p1 success total=20
+[2026-11-29T18:00:26.979Z] S01|oats|2026-11-08|p1 success total=20
+[2026-11-29T18:00:27.068Z] S01|oats|2026-11-09|p1 soft_failure attemptsMade=0
+[2026-11-29T18:00:27.151Z] S01|oats|2026-11-10|p1 success total=20
+[2026-11-29T18:00:27.198Z] enqueued 2016 initial cells (follow-up pages are enqueued dynamically as page-1 totals are discovered)
+[2026-11-29T18:00:27.246Z] S01|oats|2026-11-11|p1 success total=20
+[2026-11-29T18:00:27.320Z] S01|oats|2026-11-12|p1 success total=20
+[2026-11-29T18:00:27.398Z] S01|oats|2026-11-13|p1 success total=20
+[2026-11-29T18:00:27.491Z] S01|oats|2026-11-14|p1 success total=20
+[2026-11-29T18:00:27.572Z] S01|muesli|2026-11-01|p1 success total=24
+[2026-11-29T18:00:27.662Z] S01|muesli|2026-11-02|p1 success total=24
+[2026-11-29T18:00:27.740Z] S01|muesli|2026-11-03|p1 success total=24
+[2026-11-29T18:00:27.817Z] S01|muesli|2026-11-04|p1 soft_failure attemptsMade=0
+[2026-11-29T18:00:27.913Z] S01|muesli|2026-11-05|p1 success total=24
+[2026-11-29T18:00:27.988Z] S01|muesli|2026-11-06|p1 success total=24
+[2026-11-29T18:00:28.068Z] S01|muesli|2026-11-07|p1 success total=24
+[2026-11-29T18:00:28.160Z] S01|muesli|2026-11-08|p1 success total=24
+[2026-11-29T18:00:28.236Z] S01|muesli|2026-11-09|p1 success total=24
+[2026-11-29T18:00:28.317Z] S01|muesli|2026-11-10|p1 success total=24
+[2026-11-29T18:00:28.409Z] S01|muesli|2026-11-11|p1 success total=24
+[2026-11-29T18:00:28.486Z] S01|muesli|2026-11-12|p1 success total=24
+[2026-11-29T18:00:28.565Z] S01|muesli|2026-11-13|p1 success total=24
+[2026-11-29T18:00:28.656Z] S01|muesli|2026-11-14|p1 success total=24
+[2026-11-29T18:00:28.737Z] S01|whey protein|2026-11-01|p1 success total=20
+[2026-11-29T18:00:28.830Z] S01|whey protein|2026-11-02|p1 success total=20
+[2026-11-29T18:00:28.907Z] S01|whey protein|2026-11-03|p1 success total=20
+[2026-11-29T18:00:28.982Z] S01|whey protein|2026-11-04|p1 success total=20
+[2026-11-29T18:00:29.076Z] S01|whey protein|2026-11-05|p1 soft_failure attemptsMade=0
+[2026-11-29T18:00:29.157Z] S01|whey protein|2026-11-06|p1 success total=20
+[2026-11-29T18:00:29.234Z] S01|whey protein|2026-11-07|p1 success total=20
+[2026-11-29T18:00:29.327Z] S01|whey protein|2026-11-08|p1 success total=20
+[2026-11-29T18:00:29.406Z] S01|whey protein|2026-11-09|p1 success total=20
+[2026-11-29T18:00:29.484Z] S01|whey protein|2026-11-10|p1 success total=20
+[2026-11-29T18:00:29.579Z] S01|whey protein|2026-11-11|p1 success total=20
+[2026-11-29T18:00:29.651Z] S01|whey protein|2026-11-12|p1 soft_failure attemptsMade=0
+[2026-11-29T18:00:29.734Z] S01|whey protein|2026-11-13|p1 success total=20
+[2026-11-29T18:00:29.826Z] S01|whey protein|2026-11-14|p1 success total=20
+[2026-11-29T18:00:29.903Z] S01|dark chocolate|2026-11-01|p1 success total=20
+[2026-11-29T18:00:29.982Z] S01|dark chocolate|2026-11-02|p1 retry http=500 attemptsMade=0
+[2026-11-29T18:00:30.075Z] S01|dark chocolate|2026-11-03|p1 success total=20
+[2026-11-29T18:00:30.156Z] S01|dark chocolate|2026-11-04|p1 success total=20
+[2026-11-29T18:00:30.235Z] S01|dark chocolate|2026-11-05|p1 success total=20
+[2026-11-29T18:00:30.326Z] S01|dark chocolate|2026-11-06|p1 success total=20
+[2026-11-29T18:00:30.407Z] S01|dark chocolate|2026-11-07|p1 success total=20
+[2026-11-29T18:00:30.479Z] S01|dark chocolate|2026-11-08|p1 success total=20
+[2026-11-29T18:00:30.573Z] S01|dark chocolate|2026-11-09|p1 success total=20
+[2026-11-29T18:00:30.653Z] S01|dark chocolate|2026-11-10|p1 success total=20
+[2026-11-29T18:00:30.748Z] S01|dark chocolate|2026-11-11|p1 success total=20
+[2026-11-29T18:00:30.823Z] S01|dark chocolate|2026-11-12|p1 success total=20
+[2026-11-29T18:00:30.900Z] S01|dark chocolate|2026-11-13|p1 success total=20
+[2026-11-29T18:00:30.994Z] S01|dark chocolate|2026-11-14|p1 success total=20
+[2026-11-29T18:00:31.071Z] S01|granola|2026-11-01|p1 success total=24
+[2026-11-29T18:00:31.150Z] S01|granola|2026-11-02|p1 success total=24
+[2026-11-29T18:00:31.246Z] S01|granola|2026-11-03|p1 success total=24
+[2026-11-29T18:00:31.325Z] S01|granola|2026-11-04|p1 success total=24
+[2026-11-29T18:00:31.413Z] S01|granola|2026-11-05|p1 success total=24
+[2026-11-29T18:00:31.492Z] S01|granola|2026-11-06|p1 success total=24
+[2026-11-29T18:00:31.572Z] S01|granola|2026-11-07|p1 success total=24
+[2026-11-29T18:00:31.649Z] S01|granola|2026-11-08|p1 retry http=500 attemptsMade=0
+[2026-11-29T18:00:31.745Z] S01|granola|2026-11-09|p1 success total=24
