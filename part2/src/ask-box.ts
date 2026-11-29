@@ -186,13 +186,25 @@ export async function answerAskBoxQuestion(questionText: string, deps: AskBoxDep
   const registry = createCitationRegistry();
   const vocabulary = describeDataset(deps.dbPath);
 
-  const answerText = await runToolCallingLoop(
-    deps.createAnswerClient(),
-    ANSWER_SYSTEM_PROMPT,
-    questionText,
-    deps.dbPath,
-    registry,
-  );
+  let answerText: string;
+  try {
+    answerText = await runToolCallingLoop(
+      deps.createAnswerClient(),
+      ANSWER_SYSTEM_PROMPT,
+      questionText,
+      deps.dbPath,
+      registry,
+    );
+  } catch {
+    // The answerer itself being down/rate-limited is a service-availability
+    // case, not a degraded-verification case -- per the design, there is no
+    // answer to label at all, so this is never cached (a transient outage
+    // must not get remembered as "the" answer for this question) and never
+    // forced into the 3-state verificationLabel, which only describes a real
+    // answer's traceability, not the absence of one.
+    cache.close();
+    return { answerText: "The assistant is temporarily unavailable, please try again.", citedRowIds: [], verificationLabel: "assistant_unavailable" };
+  }
 
   const checkAResult = runCheckA(answerText, registry, vocabulary);
 

@@ -277,6 +277,29 @@ test("case 7: a model that never stops calling tools is capped, not looped forev
   });
 });
 
+test("regression: the answerer itself throwing (found on the first live call -- a transient 503) returns a plain unavailable message, never cached, never forced into a verification label", async () => {
+  await withTempDir(async (dir) => {
+    const dbPath = createSeededTestDb(dir);
+
+    const result = await answerAskBoxQuestion("anything", {
+      dbPath,
+      createAnswerClient: () => {
+        throw new Error("503: model overloaded");
+      },
+      createJudgeClient: throwingClient,
+    });
+
+    assert.equal(result.answerText, "The assistant is temporarily unavailable, please try again.");
+    assert.equal(result.verificationLabel, "assistant_unavailable");
+
+    const { openAskBoxCache } = await import("./ask-box-cache.ts");
+    const cache = openAskBoxCache(dbPath);
+    const cached = cache.get("anything", cache.computeDataVersion());
+    cache.close();
+    assert.equal(cached, null);
+  });
+});
+
 test("case 8: the judge call itself throwing resolves to mechanically_verified_only, not a crash", async () => {
   await withTempDir(async (dir) => {
     const dbPath = createSeededTestDb(dir);

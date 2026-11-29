@@ -1,21 +1,33 @@
 // Real wiring against @google/generative-ai -- GEMINI_API_KEY and the model id
 // are both read from env vars (fail-fast if the key is missing), per the brief's
-// own requirement. Cannot be exercised live in this environment (no key set);
-// built correctly against the documented function-calling API, not faked.
+// own requirement.
+//
+// Does NOT use model.startChat()/chatSession.sendMessage() for the tool-result
+// turn: that wrapper auto-assigns role "function" to a bare functionResponse
+// part, which the current v1beta REST API rejects outright ("Role 'function'
+// is not supported. Please use a valid role: user, model") -- a real bug found
+// on the first actual live call, not a theoretical one. The current API's own
+// contract is only 2 roles ever: "user" and "model". A function/tool result is
+// sent as a "user"-role content containing a functionResponse part, not a
+// third role. Fixed by managing the content history manually via
+// model.generateContent() instead of the chat-session wrapper.
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import type { ModelClient, ModelTurnResult, ToolCall, ToolDefinition } from "./model-client.ts";
 import { requireEnv } from "./model-client.ts";
 
 const DEFAULT_MODEL_ID = "gemini-3.8-flash";
 
+type GeminiContent = { role: "user" | "model"; parts: Array<Record<string, unknown>> };
+
 export function createGeminiModelClient(): ModelClient {
   const apiKey = requireEnv("GEMINI_API_KEY");
   const modelId = process.env.GEMINI_MODEL_ID ?? DEFAULT_MODEL_ID;
   const client = new GoogleGenerativeAI(apiKey);
 
-  // shortcut: single in-flight chat session per client instance, reset on every
-  // startConversation. Fine here since ask-box.ts creates a fresh client per turn.
-  let chatSession: ReturnType<ReturnType<GoogleGenerativeAI["getGenerativeModel"]>["startChat"]> | undefined;
+  // Reset on every startConversation -- fine since ask-box.ts creates a fresh
+  // client per turn.
+  let history: GeminiContent[] = [];
+  let model: ReturnType<GoogleGenerativeAI["getGenerativeModel"]> | undefined;
 
   function toModelTurnResult(response: { functionCalls(): Array<{ name: string; args: Record<string, unknown> }> | undefined; text(): string }): ModelTurnResult {
     const calls = response.functionCalls();
@@ -26,26 +38,30 @@ export function createGeminiModelClient(): ModelClient {
     return { kind: "final_text", text: response.text() };
   }
 
+  async function send(newContent: GeminiContent): Promise<ModelTurnResult> {
+    if (model === undefined) {
+      throw new Error("send called before startConversation");
+    }
+    history.push(newContent);
+    const result = await model.generateContent({ contents: history });
+    const candidateParts = result.response.candidates?.[0]?.content?.parts ?? [];
+    history.push({ role: "model", parts: candidateParts as Array<Record<string, unknown>> });
+    return toModelTurnResult(result.response);
+  }
+
   return {
     async startConversation(systemPrompt: string, userMessage: string, tools: ToolDefinition[]): Promise<ModelTurnResult> {
-      const model = client.getGenerativeModel({
+      model = client.getGenerativeModel({
         model: modelId,
         systemInstruction: systemPrompt,
         tools: [{ functionDeclarations: tools.map((tool) => ({ name: tool.name, description: tool.description, parameters: tool.parameters })) }],
       });
-      chatSession = model.startChat();
-      const result = await chatSession.sendMessage(userMessage);
-      return toModelTurnResult(result.response);
+      history = [];
+      return send({ role: "user", parts: [{ text: userMessage }] });
     },
 
     async continueWithToolResult(toolCall: ToolCall, toolResult: unknown): Promise<ModelTurnResult> {
-      if (chatSession === undefined) {
-        throw new Error("continueWithToolResult called before startConversation");
-      }
-      const result = await chatSession.sendMessage([
-        { functionResponse: { name: toolCall.name, response: { result: toolResult } } },
-      ]);
-      return toModelTurnResult(result.response);
+      return send({ role: "user", parts: [{ functionResponse: { name: toolCall.name, response: { result: toolResult } } }] });
     },
   };
 }
