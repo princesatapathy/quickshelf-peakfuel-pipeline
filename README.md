@@ -57,8 +57,9 @@ pnpm run promote
 
 # 6. Serve the dashboard
 $env:CAPTURES_DB_PATH = "<absolute path to part2/captures.db>"
+# PAGE_PORT is optional, defaults to 8787 — only set it if that port is taken
 pnpm run page
-# open http://127.0.0.1:8787/
+# open http://127.0.0.1:8787/ (or your PAGE_PORT)
 ```
 
 ### Ask-box (piece 5)
