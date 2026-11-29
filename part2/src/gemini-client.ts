@@ -26,6 +26,41 @@ const REQUEST_TIMEOUT_MS = 25_000;
 
 export type GeminiContent = { role: "user" | "model"; parts: Array<Record<string, unknown>> };
 
+// Real, live-reproduced bug: this project's tool schemas use the standard
+// JSON-Schema union form for an optional field -- `{ type: ["string",
+// "null"] }` -- which Groq's OpenAI-compatible validator accepts fine. But
+// Gemini's real v1beta REST API backs its schema with a proto `Schema`
+// message whose `type` field is a single enum, not a repeating field, so a
+// JSON array there is rejected outright: "Unknown name 'type' ... Proto
+// field is not repeating, cannot start list." Google's own way to express
+// "nullable" is a separate `nullable: true` boolean alongside one `type`,
+// not a type union -- this recursively rewrites any tool schema into that
+// shape (and drops a bare `null` out of `enum`, which has the same problem)
+// before it's ever sent to Gemini. ToolDefinition.parameters itself is left
+// alone -- Groq still gets the original JSON-Schema-union form.
+export function toGeminiSchema(schema: unknown): unknown {
+  if (Array.isArray(schema)) return schema.map(toGeminiSchema);
+  if (schema === null || typeof schema !== "object") return schema;
+
+  const result: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(schema as Record<string, unknown>)) {
+    if (key === "type" && Array.isArray(value)) {
+      const nonNullTypes = value.filter((t) => t !== "null");
+      result.type = nonNullTypes[0];
+      if (nonNullTypes.length < value.length) result.nullable = true;
+    } else if (key === "enum" && Array.isArray(value)) {
+      result.enum = value.filter((v) => v !== null);
+    } else if (key === "properties" && value !== null && typeof value === "object") {
+      result.properties = Object.fromEntries(Object.entries(value as Record<string, unknown>).map(([k, v]) => [k, toGeminiSchema(v)]));
+    } else if (key === "items") {
+      result.items = toGeminiSchema(value);
+    } else {
+      result[key] = value;
+    }
+  }
+  return result;
+}
+
 const COMPACTED_PLACEHOLDER = "[earlier tool result omitted to save tokens]";
 
 function isFunctionResponseContent(content: GeminiContent): boolean {
@@ -102,7 +137,7 @@ export function createGeminiModelClient(): ModelClient {
       model = client.getGenerativeModel({
         model: modelId,
         systemInstruction: systemPrompt,
-        tools: [{ functionDeclarations: tools.map((tool) => ({ name: tool.name, description: tool.description, parameters: tool.parameters })) }],
+        tools: [{ functionDeclarations: tools.map((tool) => ({ name: tool.name, description: tool.description, parameters: toGeminiSchema(tool.parameters) })) }],
       });
       history = [];
       return send({ role: "user", parts: [{ text: userMessage }] });

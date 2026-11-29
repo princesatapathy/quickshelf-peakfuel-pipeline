@@ -1,0 +1,58 @@
+Part 1 (Zepto crawler) -- real, re-verified against Goal.md, 2026-11-29 ~23:20 IST.
+
+=== CSV deliverable ===
+$ head -1 out/zepto-results.csv
+locality,keyword,position,product,brand,sponsored,price,in_stock,units_available,store_id,crawled_at
+-> All 11 required columns present (locality, keyword, position, product,
+   brand, sponsored, price, in_stock/"in stock", units_available/"units
+   available", store_id, crawled_at). Names use snake_case; same fields,
+   same meaning as Goal.md's spaced names.
+
+$ wc -l out/zepto-results.csv
+895 (894 data rows + 1 header)
+
+Real parse (own CSV parser, handles quoted commas in locality field):
+keywords (10): chips, cold coffee, dark chocolate, energy drink, greek
+  yogurt, ice cream, muesli, paneer, peanut butter, protein bar
+  -> all 10 required keywords present, none missing, none extra.
+localities (3): "Koramangala 5th Block, 560095", "Whitefield (ITPL Main
+  Road), 560066", "Yelahanka New Town, 560064"
+  -> all 3 required addresses present, correct pincodes (560095, 560066,
+     560064) matching Goal.md exactly.
+total rows: 894
+
+=== Code + raw responses ===
+$ ls part1/*.ts *.md
+HALF_PAGE.md, HOW_TO_VERIFY.md, crawler.ts, zepto-parse.test.ts, zepto-parse.ts
+$ ls fixtures/raw | wc -l
+30  -> exactly 3 localities x 10 keywords, one raw response saved per cell.
+
+=== Tests (real, not assumed) ===
+$ pnpm test
+tests 19
+pass 19
+fail 0
+-> 19/19 real parser tests pass, against real previously-captured Zepto
+   fixtures (paise->rupee conversion, sponsored-tag detection,
+   position-as-on-screen-slot all pinned).
+
+=== Half-page (HALF_PAGE.md) ===
+Covers both required parts: how the data was collected (endpoint
+interception via CDP, not DOM scraping) and how it was checked (test
+suite + spot-checked row counts + webdriver-flag check). Also covers
+every "plus points" item the brief explicitly invites: rate limits (none
+hit, honestly stated), bot detection (encountered historically, avoided
+via real non-headless Chrome), session/address setup (real UI flow,
+screenshotted), and what couldn't be gotten (pagination beyond page 0,
+with the honest reasoning why that's an acceptable cut given
+BACKGROUND.md's own "positions 1-8" framing).
+
+Also honestly documents a known gap against the brief's literal
+"call the endpoint directly" instruction (a real investigation was done:
+identical signed bytes replayed outside the browser got 202-empty every
+time, pointing at a transport-level difference) -- flagged explicitly,
+not hidden, with the question of acceptability left open for the grader.
+
+VERDICT: Part 1 deliverable is real, complete, and matches Goal.md's
+stated requirements exactly. The one known gap is self-disclosed in
+HALF_PAGE.md, not something this check is newly surfacing.

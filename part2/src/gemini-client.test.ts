@@ -1,7 +1,43 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { compactOlderFunctionResponses } from "./gemini-client.ts";
+import { compactOlderFunctionResponses, toGeminiSchema } from "./gemini-client.ts";
 import type { GeminiContent } from "./gemini-client.ts";
+
+test("toGeminiSchema: a JSON-Schema type union [X, 'null'] becomes {type: X, nullable: true}", () => {
+  assert.deepEqual(toGeminiSchema({ type: ["string", "null"] }), { type: "string", nullable: true });
+  assert.deepEqual(toGeminiSchema({ type: ["number", "null"] }), { type: "number", nullable: true });
+});
+
+test("toGeminiSchema: a plain (non-union) type is left untouched, no spurious nullable", () => {
+  assert.deepEqual(toGeminiSchema({ type: "string" }), { type: "string" });
+});
+
+test("toGeminiSchema: a null inside enum is dropped, since nullable:true already covers it", () => {
+  assert.deepEqual(toGeminiSchema({ type: ["string", "null"], enum: ["owned", "rented", null] }), {
+    type: "string",
+    nullable: true,
+    enum: ["owned", "rented"],
+  });
+});
+
+test("toGeminiSchema: recurses into properties and items, real tool-shaped schema", () => {
+  const input = {
+    type: "object",
+    properties: {
+      store: { type: ["string", "null"] },
+      days: { type: "array", items: { type: "string" } },
+    },
+    required: ["days"],
+  };
+  assert.deepEqual(toGeminiSchema(input), {
+    type: "object",
+    properties: {
+      store: { type: "string", nullable: true },
+      days: { type: "array", items: { type: "string" } },
+    },
+    required: ["days"],
+  });
+});
 
 function functionResponseContent(result: unknown): GeminiContent {
   return { role: "user", parts: [{ functionResponse: { name: "t", response: { result } } }] };
