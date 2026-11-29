@@ -66,32 +66,33 @@ pnpm run page
 
 Needs two model API keys, both free-tier:
 
+Both keys are required at once in the **same terminal** that runs the command below — a separate terminal (e.g. the one running `pnpm run page`) does not inherit these, and the call fails with an unhelpful error if `CAPTURES_DB_PATH` isn't also set in this same shell:
+
 ```powershell
 $env:GEMINI_API_KEY = "<your key>"
 $env:GROQ_API_KEY = "<your key>"
+$env:CAPTURES_DB_PATH = "<absolute path to part2/captures.db>"
 ```
 
 ```powershell
 cd part2
 node --import tsx -e "
 import('./src/ask-box.ts').then(async ({ answerAskBoxQuestion }) => {
-  const { createGeminiModelClient } = await import('./src/gemini-client.ts');
-  const { createGroqModelClient } = await import('./src/groq-client.ts');
-  const result = await answerAskBoxQuestion('How did we do on protein bar this week?', {
-    dbPath: process.env.CAPTURES_DB_PATH,
-    createAnswerClient: createGeminiModelClient,
-    createJudgeClient: createGroqModelClient,
-  });
-  console.log(result.label, result.answerText);
+  const { createLiveAskBoxDependencies } = await import('./src/ask-box-deps.ts');
+  const result = await answerAskBoxQuestion(
+    'How did we do on protein bar this week?',
+    createLiveAskBoxDependencies(process.env.CAPTURES_DB_PATH),
+  );
+  console.log(result.verificationLabel, result.answerText);
 });
 "
 ```
 
-The ask-box answers questions from Tier B data via 6 read-only tools, with a server-side citation check (zero tolerance for fabrication) and a second, independent model (Groq) re-deriving figures blind to the first model's work as a cross-check. See `decision.md` §23-25 for the full design.
+`createLiveAskBoxDependencies` is the real production wiring (`ask-box-deps.ts`): Gemini is the primary answerer; any Gemini failure (quota, timeout, outage) automatically falls back to a Groq model for that turn; the judge is always a second, distinct Groq model, independent of which model actually answered. The ask-box answers questions from Tier B data via 6 read-only tools, with a server-side citation check (zero tolerance for fabrication) and the judge re-deriving figures blind to the answerer's work as a cross-check. See `decision.md` §23-26 for the full design, including two real bugs found only through live testing: a hung Gemini call with no timeout (fixed — both clients now timeout and let the fallback take over), and a Groq token-budget limit hit on a real question (fixed — tool output capped with a disclosed count, older tool-call history compacted out of the prompt).
 
-**Real, important limitation found during testing, not a hypothetical — accepted knowingly, not fixed:** Gemini's free tier caps at **20 requests/day total** for the model this project defaults to. That cap was hit and exhausted during this project's own live testing. If the grading call ("we ask your ask-box our own questions") sends more than a handful of questions on a free-tier key, it will start failing with a quota error, not a graceful one — the code's fallback handles a transient outage (503) correctly, but a daily quota exhaustion (429) looks the same to the caller and isn't distinguished from "temporarily unavailable" today. **Decision: submitted as-is on the free tier, with this risk disclosed rather than hidden** — the fix (a paid tier, or a higher-quota model) is a config change (swap `GEMINI_MODEL_ID`/billing on the same key), not a code change, so it's cheap to apply later if it becomes a real problem rather than something that needed solving before submission.
+**Real, important limitation, accepted knowingly, not fixed:** Gemini's free tier caps at **20 requests/day total** for the model this project defaults to — hit and exhausted during this project's own testing. The fallback to Groq handles this automatically now (built after the limitation was found), so a quota-exhausted Gemini no longer means a failed question, just a Groq-answered one. **Decision: submitted as-is on the free tier** — upgrading is a config change (swap `GEMINI_MODEL_ID`/billing on the same key), not a code change.
 
-**Known, accepted gap, not a bug:** a question that gets correctly refused (out-of-scope, e.g. an untracked keyword) cites zero rows, so the verification check passes vacuously and the answer is labeled "fully verified" — which reads backwards next to a refusal. Deliberately left unbuilt (user's explicit call): the pinned test documenting this exact behavior is in `verification-label.ts`'s test suite, not fixed with new logic.
+**Known, accepted gap, not a bug:** a question correctly refused as out-of-scope (e.g. an untracked keyword) cites zero rows and is labeled "fully verified" — reads backwards next to a refusal, but the refusal's content is itself trustworthy, so this is left alone. **Fixed separately:** a genuine non-answer (the model gives up after exhausting its tool-call budget) used to get the same "fully verified" label on zero citations — that case now resolves to "inconclusive" instead, never the highest-confidence badge on a non-answer.
 
 ## 2. Main choices, and why
 
