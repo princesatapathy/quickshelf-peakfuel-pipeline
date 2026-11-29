@@ -243,6 +243,18 @@ Test lists for check-a.ts/check-b.ts/verification-label.ts/eval-fixtures.ts are 
 (entries 110-111 logged late, by the part2-crawler build session, for its own user-role turns that were missed in real time — the user messaged this session directly)
 110. (after seeing the architect-piece-5 session listed as idle) "why are we idle?"
 111. (approving the piece-5 real-tool-implementation 21-case test list) "yes, go ahead"
+112. "Compress the context it at 82"
+113. (asking for a harsh self-assessment of the session's own process, paired with a usage-cap-reset continuation) "What would call this session vibe coding or agentic coding be harsh about it and continue your work" / "I hit my usage limit while you were working, but it has reset now. Please continue from where you left off."
+114. (after the piece-4 session found the fully_verified-on-non-answer bug) "Explain to me"
+115. (deciding to fix the bug after the explanation, endorsing fact-only answers as the right principle) "Yes it should buy give it relevant ans and only stating the facts is good choice here it seems to me"
+116. "Other session completed their tasks??"
+117. (after piece-5 proposed the inconclusive-label design) [implicit approval via the design-review flow — no separate typed prompt, proceeded on the design as presented]
+118. "Next session will be at 10:10 will we able complete it with testing and all what do you think"
+119. "Are we looking into my comments and fixing them??"
+120. "If yes then merge it"
+121. "Merge it"
+122. "Complete them"
+123. "Are we logging prompt too"
 
 ---
 
