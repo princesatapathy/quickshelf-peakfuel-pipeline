@@ -2,6 +2,15 @@
 
 Rules established during this session, on top of the global `~/.claude/CLAUDE.md` standards (YAGNI, DRY after 2nd duplication, Fail Fast, Simple First, delete aggressively, semantic naming). Project-specific; follow these for the rest of this take-home.
 
+## Final acceptance (standing instruction, 2026-11-29)
+
+- **Once the project is otherwise complete, do a full end-to-end check against the original spec** (`Goal.md`, `BACKGROUND.md`, `QUICKSHELF_API.md`) — not just "tests pass," but literally re-verifying each stated requirement is actually met. Collect real evidence (screenshots, real command output) for each, and report it back with the evidence shown, not just a verbal "it works."
+
+## Verification
+
+- **A green test suite is not proof something works — don't declare anything done on test results alone.** Standing instruction from 2026-11-29, stated explicitly after it had to be said twice. Tests check the code does what the test expected; they don't check the test expected the right thing, and this project has already found several real bugs (the rate-limiter concurrency bug, the price-anomaly history-poisoning bug, the Gemini role bug) that had fully green tests right up until a live/real check exposed them.
+- **Take a screenshot (or equivalent real-output proof) whenever any piece of work — UI or not — is claimed done.** For a visual piece: an actual screenshot of it rendering/working live. For a non-visual piece: the real command's actual output (a live API response, a real query result), not a description of what it should produce. Same spirit as the project's existing SS/ screenshot convention, now explicit and mandatory for every session, every time something is reported as finished.
+
 ## Delegation
 
 - **Standing instruction from 2026-11-29: all build/architect sessions report to the orchestrating session only, not to the user directly.** The user does not want to move between sessions. Use your own judgment on anything that isn't a genuine architecture/behavior change (per the existing describe-first rule) rather than escalating routine calls — escalate real decisions to the orchestrator, who relays to the user and brings the answer back. Still fine for the user to message a session directly if they choose to; this rule is about where a session's own reports/questions go by default.
