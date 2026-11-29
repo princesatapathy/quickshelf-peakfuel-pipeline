@@ -138,6 +138,16 @@ export function renderPage(viewModel: PageViewModel): string {
   .dot--amber { background: var(--amber); }
   .dot--blue { background: var(--blue); }
   footer.site { max-width: 992px; margin: 0 auto; padding: 16px 48px 40px; border-top: 1px solid var(--gray-border); font-size: 11px; color: var(--gray-text); }
+  .ask-row { display: flex; gap: 10px; }
+  #ask-input { flex: 1; padding: 10px 14px; border: 1px solid var(--gray-border); border-radius: 6px; font-size: 14px; font-family: inherit; }
+  #ask-input:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+  #ask-submit { padding: 10px 20px; border: none; border-radius: 6px; background: var(--blue); color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; }
+  #ask-submit:disabled { opacity: 0.6; cursor: wait; }
+  .ask-response { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--gray-border); display: flex; flex-direction: column; gap: 10px; }
+  #ask-answer-text { margin: 0; font-size: 14px; line-height: 1.5; }
+  .badge.verif--full { color: var(--green); background: #e6f4ea; }
+  .badge.verif--partial { color: var(--amber); background: var(--amber-soft); }
+  .badge.verif--none { color: #a4282f; background: #fbe9ea; }
 </style>
 </head>
 <body>
@@ -216,7 +226,80 @@ export function renderPage(viewModel: PageViewModel): string {
     <p class="section-help">Your own products that have been out of stock for 3+ days running, so this isn't a one-off glitch.</p>
     ${stockRows.length > 0 ? `<ul class="rows">${stockRows}</ul>` : `<p class="section-help">Nothing persistently out of stock.</p>`}
   </div>
+
+  <div class="card">
+    <h2 class="section-title"><span class="dot dot--blue" style="width:14px;height:14px;"></span>Ask a question</h2>
+    <p class="section-help">Plain-English questions about this data, e.g. "how did we do on protein bar this week?" Every answer is checked before it's shown -- the label below it says how.</p>
+    <form id="ask-form">
+      <div class="ask-row">
+        <input id="ask-input" type="text" placeholder="Ask about stores, keywords, stock, or competitors&hellip;" autocomplete="off" required>
+        <button type="submit" id="ask-submit">Ask</button>
+      </div>
+    </form>
+    <div id="ask-response" class="ask-response" hidden>
+      <p id="ask-answer-text"></p>
+      <span id="ask-verification-badge" class="badge"></span>
+    </div>
+  </div>
 </main>
+
+<script>
+(function () {
+  var VERIFICATION_LABELS = {
+    fully_verified: { text: "Fully verified", className: "verif--full" },
+    mechanically_verified_only: { text: "Checked, not independently confirmed", className: "verif--partial" },
+    unverified: { text: "Not verified -- treat with caution", className: "verif--none" },
+    assistant_unavailable: { text: "Assistant unavailable", className: "verif--none" }
+  };
+
+  var form = document.getElementById("ask-form");
+  var input = document.getElementById("ask-input");
+  var submitButton = document.getElementById("ask-submit");
+  var responseBox = document.getElementById("ask-response");
+  var answerTextEl = document.getElementById("ask-answer-text");
+  var badgeEl = document.getElementById("ask-verification-badge");
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var question = input.value.trim();
+    if (!question) return;
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Asking…";
+    responseBox.hidden = true;
+
+    fetch("/ask", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ question: question })
+    })
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        if (data.error) {
+          answerTextEl.textContent = "Something went wrong: " + data.error;
+          badgeEl.textContent = "";
+          badgeEl.className = "badge";
+        } else {
+          answerTextEl.textContent = data.answerText;
+          var label = VERIFICATION_LABELS[data.verificationLabel] || { text: data.verificationLabel, className: "verif--none" };
+          badgeEl.textContent = label.text;
+          badgeEl.className = "badge " + label.className;
+        }
+        responseBox.hidden = false;
+      })
+      .catch(function (err) {
+        answerTextEl.textContent = "Something went wrong: " + err;
+        badgeEl.textContent = "";
+        badgeEl.className = "badge";
+        responseBox.hidden = false;
+      })
+      .finally(function () {
+        submitButton.disabled = false;
+        submitButton.textContent = "Ask";
+      });
+  });
+})();
+</script>
 
 <footer class="site">
   Built from the QuickShelf crawl + verification pipeline. Numbers you don't see here were not measured, not assumed.
