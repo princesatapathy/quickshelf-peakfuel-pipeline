@@ -32,6 +32,16 @@ UPDATE (30 Nov, a separate session, on a copy of this captures.db): Tier B
 was cleared and promote-all-pending-captures re-run from scratch. Result:
 5158 promoted, 444 rejected:price_anomaly -- the exact same numbers,
 genuinely independently reproduced this time, not re-read from storage.
+
+UPDATE 2 (30 Nov, same session, now a FULLY fresh independent run -- new
+worktree, own mock server, own Redis container, brand-new empty database,
+not a copy of anything): full crawl to completion, exit 0: 5599 success +
+3 failed + 110 dead. A rerun of the same crawl command correctly skipped
+the 5709 already-done cells and fetched only the 3 failed ones -> 5602
+success. Promote: 5158 promoted + 444 rejected -- the SAME split, a third
+independent reproduction. tier_b_items 36206 (matches). Dashboard page
+returned 200. `pnpm test:redis` 4/4 (needs real Redis, now confirmed
+passing against a real container). No commits made.
 -> Confirms the quality gate is not a no-op: it genuinely inspects every
    page (price-vs-MRP bounds, z-score price anomaly, batch-corruption,
    assembled-item-count mismatch -- all 4 real gate reasons live in
@@ -52,6 +62,7 @@ tier_b_pages (page-1 rows promoted on the displayed day) over physical
 stores x keywords (11 x 12 = 132; the coverage table has 144 rows).
 
 VERDICT: the two-tier tables and the stored promote/reject outcomes are
-confirmed by direct query, and the dashboard's checked/not-checked count
-is derived from promoted Tier B pages. The promote step itself was not
-re-run in this check.
+confirmed by direct query, the dashboard's checked/not-checked count is
+derived from promoted Tier B pages, and a fully fresh crawl+promote run
+(new worktree, new mock, new Redis, new DB) independently reproduced the
+exact same promote split three times over. This is real, not re-stated.
