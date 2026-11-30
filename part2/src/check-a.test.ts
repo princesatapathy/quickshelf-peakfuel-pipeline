@@ -16,6 +16,7 @@ const VOCABULARY: EntityVocabulary = {
     { storeId: "S21", name: "Market Street Extension", city: "Bengaluru", aliases: [] },
   ],
   keywords: [{ keyword: "protein bar" }, { keyword: "matcha powder" }],
+  days: ["2026-11-01", "2026-11-14"],
 };
 
 function ownedVisibilityRow(overrides: Partial<CitedRow> = {}): CitedRow {
