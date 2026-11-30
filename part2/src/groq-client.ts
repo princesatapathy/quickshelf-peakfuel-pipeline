@@ -8,10 +8,26 @@ import { requireEnv } from "./model-client.ts";
 
 const DEFAULT_MODEL_ID = "openai/gpt-oss-120b";
 
-// Same reasoning as gemini-client.ts's REQUEST_TIMEOUT_MS: Groq is both the
-// fallback answerer AND the always-used judge, so a stalled call here has no
-// further fallback -- it must fail fast on its own.
-const REQUEST_TIMEOUT_MS = 25_000;
+// Real, live-reproduced bug: this used to be a 25s timeout applied fresh to
+// EVERY individual runCompletion() call, with no cap across a loop's rounds.
+// runToolCallingLoop allows up to MAX_TOOL_CALLS=8 tool-call rounds (9 model
+// calls: 1 start + 8 continues), and Groq backs up to two independent loops
+// per question -- the fallback answerer (after Gemini fails) AND the
+// always-used judge. 9 calls x 25s x 2 loops = up to 450s worst case, which
+// is what actually produced an observed ~8 minute "assistant unavailable" on
+// one live question, not the 200s a single loop's math suggests. groq-sdk
+// itself adds nothing on top of that number (its own internal 429/5xx
+// retries run inside the single `create()` promise this file's 25s
+// Promise.race already preempts), but the lack of a budget THAT SPANS ALL
+// ROUNDS of one client instance does.
+//
+// Fix: this is now a total wall-clock budget for one createGroqModelClient
+// instance's entire lifetime (every round of the one loop that owns it),
+// not a per-call allowance. Each loop (fallback answerer, judge) gets its
+// own fresh instance and its own fresh budget, so one question's worst case
+// is bounded by (Gemini's own attempt) + (this budget, once per Groq-backed
+// loop actually used) instead of growing with the round count.
+const GROQ_CLIENT_BUDGET_MS = 20_000;
 
 // shortcut: typed loosely against groq-sdk's own message shape rather than
 // importing its exact generated types -- upgrade if a type-level mismatch with
@@ -46,6 +62,7 @@ export function compactOlderToolMessages(messages: ChatMessage[], keepFullCount 
 export function createGroqModelClient(modelId: string = process.env.GROQ_MODEL_ID ?? DEFAULT_MODEL_ID): ModelClient {
   const apiKey = requireEnv("GROQ_API_KEY");
   const client = new Groq({ apiKey });
+  const deadlineAt = Date.now() + GROQ_CLIENT_BUDGET_MS;
 
   let messages: ChatMessage[] = [];
   let tools: Array<{ type: "function"; function: { name: string; description: string; parameters: Record<string, unknown> } }> = [];
@@ -62,9 +79,13 @@ export function createGroqModelClient(modelId: string = process.env.GROQ_MODEL_I
 
   async function runCompletion(): Promise<ChatMessage> {
     messages = compactOlderToolMessages(messages);
+    const remainingMs = deadlineAt - Date.now();
+    if (remainingMs <= 0) {
+      throw new Error(`Groq chat completion budget of ${GROQ_CLIENT_BUDGET_MS}ms exhausted for this conversation`);
+    }
     let timeoutHandle: ReturnType<typeof setTimeout>;
     const timeout = new Promise<never>((_, reject) => {
-      timeoutHandle = setTimeout(() => reject(new Error(`Groq chat completion timed out after ${REQUEST_TIMEOUT_MS}ms`)), REQUEST_TIMEOUT_MS);
+      timeoutHandle = setTimeout(() => reject(new Error(`Groq chat completion timed out after ${remainingMs}ms (remaining budget)`)), remainingMs);
     });
     let completion: Awaited<ReturnType<typeof client.chat.completions.create>>;
     try {
