@@ -4,7 +4,7 @@ import { resolveVerificationLabel } from "./verification-label.ts";
 import { createCitationRegistry } from "./row-citation-registry.ts";
 import { runCheckA } from "./check-a.ts";
 
-const EMPTY_VOCABULARY = { stores: [], keywords: [] };
+const EMPTY_VOCABULARY = { stores: [], keywords: [], days: [] };
 
 test("case 1: Check A passes, Check B ran and both B1/B2 pass -> fully_verified", () => {
   const label = resolveVerificationLabel(true, { status: "ran", b1Passed: true, b2Passed: true });

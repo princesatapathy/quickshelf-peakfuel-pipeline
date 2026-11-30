@@ -45,6 +45,7 @@ export interface StoreAlias {
 export interface EntityVocabulary {
   stores: { storeId: string; name: string; city: string; aliases: StoreAlias[] }[];
   keywords: { keyword: string }[];
+  days: string[]; // YYYY-MM-DD, ascending; the dataset's actual promoted day range
 }
 
 export interface CitationRegistry {

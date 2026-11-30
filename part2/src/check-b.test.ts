@@ -10,6 +10,7 @@ const VOCABULARY: EntityVocabulary = {
     { storeId: "S10", name: "Baner", city: "Pune", aliases: [] },
   ],
   keywords: [{ keyword: "matcha powder" }],
+  days: ["2026-11-01", "2026-11-14"],
 };
 
 function numericRow(overrides: Partial<CitedRow> = {}): CitedRow {

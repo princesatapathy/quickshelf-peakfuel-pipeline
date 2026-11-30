@@ -14,6 +14,7 @@ const VOCABULARY: EntityVocabulary = {
     { storeId: "S04", name: "Whitefield", city: "Bengaluru", aliases: [] },
   ],
   keywords: [{ keyword: "protein bar" }, { keyword: "energy bar" }],
+  days: ["2026-11-01", "2026-11-14"],
 };
 
 test("every fixture has a non-empty question, category and ground truth", () => {
@@ -95,6 +96,7 @@ test("s07-s03-alias fixture: a comparative answer runs end-to-end through Check 
   const vocabulary: EntityVocabulary = {
     stores: [{ storeId: "S03", name: "Indiranagar", city: "Bengaluru", aliases: [{ id: "S07", name: "Indiranagar 100ft Rd" }] }],
     keywords: [{ keyword: "protein bar" }],
+    days: ["2026-11-01", "2026-11-14"],
   };
   const registry = createCitationRegistry();
   const row: CitedRow = {
