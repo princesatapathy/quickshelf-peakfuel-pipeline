@@ -1,48 +1,37 @@
-Real kill-and-restart test, run on a fresh DB, exactly the brief's own grading
-scenario: "We run your code, kill and restart your crawler." Captured
-2026-11-29, ~23:00 IST, against the real running mock server + Redis.
+Kill-and-restart test, 29 Nov 2026 (redo). Fresh database, real mock server
+and Redis. Evidence files: part2/SS/killtest/.
 
-=== Run 1: start crawl, let it run ~12s, SIGKILL it ===
-$ CAPTURES_DB_PATH=captures-killtest.db pnpm run crawl &
-$ sleep 12 && kill -9 $PID
+THE FIRST ATTEMPT THAT EVENING WAS INVALID (its text is in git history).
+Git Bash `kill -9` never reached the Windows node process: both crawlers were
+still running 34 minutes later. Its "0 duplicate rows" check could not fail
+(primary key + upsert).
 
-Log tail (real output, e.g.):
-[2026-11-29T17:25:11.095Z] S01|energy bar|2026-11-07|p1 success total=24
+=== Run 1: start, then hard-kill the real node process (Stop-Process -Force) ===
+run 1 pid=33644 still running just before kill: True
+run 1 process exists after hard kill: False
+any crawler-main process left: 0
+rows=117 done(success+dead)=109 {"success":107,"failed":8,"dead":2}
+same query 5 seconds later:
+rows=117 done(success+dead)=109 {"success":107,"failed":8,"dead":2}
+run 1 reached 'crawl run complete': False
 
-Row count after the kill (node:sqlite, real query):
-rows after kill: 288
-status breakdown: { dead: 2, failed: 23, success: 263 }
+=== Run 2: same command, same database, left to finish (exit code 0) ===
+resume line from run 2: [2026-11-29T18:00:50.503Z] getSkipSet(): 109 cells already done (resuming fresh from SQLite, never from Redis)
+done cells at the moment of the kill: 109
+per-cell fetch log lines in run 2: 6080
+already-done cells fetched again in run 2: 0
+run 2 logged 'crawl run complete': true
+page-1 cells present: 2016 of 2016
+follow-up pages (2-3) missing: 0
+final rows=5712 {"success":5601,"dead":110,"failed":1}
+last log line: [2026-11-29T18:11:01.412Z] crawl run complete, closing
 
-=== Run 2: restart the SAME crawl command, same DB, no manual cleanup ===
-$ CAPTURES_DB_PATH=captures-killtest.db pnpm run crawl &
-$ sleep 10 && kill -9 $PID
+VERIFIED: after a real hard kill, the restart skipped exactly the 109 cells
+that were done, re-fetched none of them (read from run 2's own fetch log),
+finished every page-1 cell and follow-up page, and exited cleanly. One cell
+ended as 'failed'. It is recorded rather than dropped, it is not in the skip
+set, and so a later run fetches it again.
 
-Real startup log (unedited):
-[2026-11-29T17:25:32.421Z] crawler-main starting, pid=32000
-[2026-11-29T17:25:32.462Z] health check passed
-[2026-11-29T17:25:32.478Z] redis reachable
-[2026-11-29T17:25:32.489Z] startup fetch http://127.0.0.1:8765/v1/keywords rate_limited, sleeping 3s
-[2026-11-29T17:25:35.503Z] startup fetch http://127.0.0.1:8765/v1/keywords rate_limited, sleeping 1s
-[2026-11-29T17:25:36.523Z] grid dimensions: 12 stores x 12 keywords x 14 days
-[2026-11-29T17:25:36.527Z] reference data (store city/lat/lng, keyword monthly_searches) saved
-[2026-11-29T17:25:36.532Z] getSkipSet(): 397 cells already done (resuming fresh from SQLite, never from Redis)
-[2026-11-29T17:25:36.537Z] work queue: 2301 cells to enqueue (2698 in grid so far, more follow-up pages discovered as page-1 fetches complete)
-
--> This restart genuinely hit a real 429 on GET /v1/keywords at startup (the
-   mock server really was rate-limited at that moment, not simulated). This
-   is the exact fix just landed (fetchJsonWithRetry in crawler-main.ts):
-   instead of crashing with "Cannot read properties of undefined (reading
-   'map')" like the pre-fix code would have, it logged the rate limit,
-   slept the real Retry-After duration twice, and continued startup cleanly.
-
-=== Verify resumability: no duplicate work, net-new rows only ===
-$ node -e "... GROUP BY store_id,keyword,day,page HAVING COUNT(*)>1 ..."
-duplicate (store,keyword,day,page) rows: 0
-total rows after restart+2nd kill: 495
-
--> 288 rows before the kill, 495 after the restart ran ~10 more seconds --
-   net new work, zero duplicates, and the crawler's own log says it recognized
-   397 cells as already done via getSkipSet() before resuming. This is the
-   brief's own stated grading check, reproduced for real: killed mid-run,
-   restarted, picked up from where it left off, did not restart from scratch,
-   did not silently skip remaining work.
+To check again: node --import tsx SS/killtest/killcheck.mjs
+(run from part2; usage is at the top of the script). The test database is not
+in the repo (*.db is ignored); make a new one with CAPTURES_DB_PATH.

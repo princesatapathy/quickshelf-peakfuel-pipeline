@@ -53,6 +53,11 @@ identical signed bytes replayed outside the browser got 202-empty every
 time, pointing at a transport-level difference) -- flagged explicitly,
 not hidden, with the question of acceptability left open for the grader.
 
-VERDICT: Part 1 deliverable is real, complete, and matches Goal.md's
-stated requirements exactly. The one known gap is self-disclosed in
-HALF_PAGE.md, not something this check is newly surfacing.
+VERDICT (corrected 2026-11-29 ~23:35 IST): the CSV columns, keywords,
+addresses, raw responses, parser tests and half-page check out. An earlier
+version of this file said Part 1 matched Goal.md's requirements exactly.
+That was wrong. The brief's method requirement -- call the platform's
+endpoints directly, don't just drive a browser -- is NOT met: crawler.ts
+drives a real Chrome and intercepts the search response. HALF_PAGE.md
+discloses this and why direct replay failed. Also: only the parser tests
+were re-run; the live Zepto crawl was not.
