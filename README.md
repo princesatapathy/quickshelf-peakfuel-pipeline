@@ -44,7 +44,11 @@ pnpm install
 # On a genuinely fresh machine this may exit 1 with ERR_PNPM_IGNORED_BUILDS
 # (a native-build approval prompt pnpm skips non-interactively) — node_modules
 # still gets fully populated despite the nonzero exit. Run this once if it
-# happens, then re-run `pnpm install`:
+# happens, then re-run `pnpm install`. Confirmed live on a second fresh
+# worktree on 30 Nov: `pnpm approve-builds` needs a real interactive
+# terminal (a TTY) -- it fails if run non-interactively (piped, scripted,
+# or from an automation tool with no TTY attached). Run it from an actual
+# terminal prompt, not from a script:
 pnpm approve-builds
 pnpm test                    # unit tests, no Docker/mock needed
 pnpm test:redis              # needs Redis running
