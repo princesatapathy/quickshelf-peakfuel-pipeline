@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { compactOlderFunctionResponses, toGeminiSchema } from "./gemini-client.ts";
+import { compactOlderFunctionResponses, toGeminiFunctionDeclarations, toGeminiSchema } from "./gemini-client.ts";
 import type { GeminiContent } from "./gemini-client.ts";
+import type { ToolDefinition } from "./model-client.ts";
 
 test("toGeminiSchema: a JSON-Schema type union [X, 'null'] becomes {type: X, nullable: true}", () => {
   assert.deepEqual(toGeminiSchema({ type: ["string", "null"] }), { type: "string", nullable: true });
@@ -37,6 +38,35 @@ test("toGeminiSchema: recurses into properties and items, real tool-shaped schem
     },
     required: ["days"],
   });
+});
+
+function sampleTools(): ToolDefinition[] {
+  return [
+    { name: "getThing", description: "gets a thing", parameters: { type: "object", properties: { store: { type: ["string", "null"] } } } },
+  ];
+}
+
+test("toGeminiFunctionDeclarations: converts each tool's schema through toGeminiSchema", () => {
+  const result = toGeminiFunctionDeclarations(sampleTools());
+  assert.deepEqual(result, [
+    { name: "getThing", description: "gets a thing", parameters: { type: "object", properties: { store: { type: "string", nullable: true } } } },
+  ]);
+});
+
+test("toGeminiFunctionDeclarations: the same tools array reference gets memoized, not reconverted -- identical array returned", () => {
+  const tools = sampleTools();
+  const first = toGeminiFunctionDeclarations(tools);
+  const second = toGeminiFunctionDeclarations(tools);
+  assert.equal(first, second); // same array instance, proving the second call was a cache hit
+});
+
+test("toGeminiFunctionDeclarations: a different tools array is converted independently, no cross-contamination", () => {
+  const toolsA = sampleTools();
+  const toolsB: ToolDefinition[] = [{ name: "getOther", description: "gets another", parameters: { type: "object", properties: {} } }];
+  const resultA = toGeminiFunctionDeclarations(toolsA);
+  const resultB = toGeminiFunctionDeclarations(toolsB);
+  assert.equal(resultA[0].name, "getThing");
+  assert.equal(resultB[0].name, "getOther");
 });
 
 function functionResponseContent(result: unknown): GeminiContent {

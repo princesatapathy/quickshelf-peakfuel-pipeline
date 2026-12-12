@@ -14,6 +14,7 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import type { ModelClient, ModelTurnResult, ToolCall, ToolDefinition } from "./model-client.ts";
 import { requireEnv } from "./model-client.ts";
+import { withTimeoutBudget } from "./timeout-budget.ts";
 
 const DEFAULT_MODEL_ID = "gemini-3.8-flash";
 
@@ -59,6 +60,30 @@ export function toGeminiSchema(schema: unknown): unknown {
     }
   }
   return result;
+}
+
+// Real, previously-live issue (not a crash, just wasted work): TOOL_DEFINITIONS
+// is one module-level constant in ask-box.ts, reused unchanged for every
+// question -- but startConversation() ran every tool's schema through
+// toGeminiSchema() again on every single question. Cached by the tools
+// array's own identity so the conversion happens once per distinct array,
+// not once per question.
+//
+// shortcut: this cache goes stale if a caller mutates a tools array in
+// place (or a nested schema object inside it) after it's first been
+// converted -- safe only because ask-box.ts's TOOL_DEFINITIONS is a true
+// module-level const, built once and never mutated, so its identity and
+// contents always change together (never apart). If a caller ever needs to
+// vary tool schemas at runtime for the same array reference, key this on
+// the array's content (e.g. JSON.stringify(tools)) instead of its identity.
+const functionDeclarationsCache = new WeakMap<ToolDefinition[], Array<{ name: string; description: string; parameters: unknown }>>();
+
+export function toGeminiFunctionDeclarations(tools: ToolDefinition[]): Array<{ name: string; description: string; parameters: unknown }> {
+  const cached = functionDeclarationsCache.get(tools);
+  if (cached !== undefined) return cached;
+  const declarations = tools.map((tool) => ({ name: tool.name, description: tool.description, parameters: toGeminiSchema(tool.parameters) }));
+  functionDeclarationsCache.set(tools, declarations);
+  return declarations;
 }
 
 const COMPACTED_PLACEHOLDER = "[earlier tool result omitted to save tokens]";
@@ -117,16 +142,11 @@ export function createGeminiModelClient(): ModelClient {
     }
     history.push(newContent);
     history = compactOlderFunctionResponses(history);
-    let timeoutHandle: ReturnType<typeof setTimeout>;
-    const timeout = new Promise<never>((_, reject) => {
-      timeoutHandle = setTimeout(() => reject(new Error(`Gemini generateContent timed out after ${REQUEST_TIMEOUT_MS}ms`)), REQUEST_TIMEOUT_MS);
-    });
-    let result: Awaited<ReturnType<typeof model.generateContent>>;
-    try {
-      result = await Promise.race([model.generateContent({ contents: history }), timeout]);
-    } finally {
-      clearTimeout(timeoutHandle!);
-    }
+    const result = await withTimeoutBudget(
+      model.generateContent({ contents: history }),
+      REQUEST_TIMEOUT_MS,
+      `Gemini generateContent timed out after ${REQUEST_TIMEOUT_MS}ms`,
+    );
     const candidateParts = result.response.candidates?.[0]?.content?.parts ?? [];
     history.push({ role: "model", parts: candidateParts as Array<Record<string, unknown>> });
     return toModelTurnResult(result.response);
@@ -137,7 +157,7 @@ export function createGeminiModelClient(): ModelClient {
       model = client.getGenerativeModel({
         model: modelId,
         systemInstruction: systemPrompt,
-        tools: [{ functionDeclarations: tools.map((tool) => ({ name: tool.name, description: tool.description, parameters: toGeminiSchema(tool.parameters) })) }],
+        tools: [{ functionDeclarations: toGeminiFunctionDeclarations(tools) }],
       });
       history = [];
       return send({ role: "user", parts: [{ text: userMessage }] });
