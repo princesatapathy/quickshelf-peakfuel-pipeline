@@ -429,3 +429,78 @@ test("case 8: the judge call itself throwing resolves to mechanically_verified_o
     assert.equal(result.verificationLabel, "mechanically_verified_only");
   });
 });
+
+test("structured template case 1: a valid {template, citations} JSON answer resolves to tokens and passes Check A like a hand-written citation would", async () => {
+  await withTempDir(async (dir) => {
+    const dbPath = createSeededTestDb(dir);
+
+    let mintedRowId = "";
+    const answerClient: ModelClient = {
+      async startConversation(): Promise<ModelTurnResult> {
+        return { kind: "tool_call", call: { name: "getFilteredRows", args: { store: "S01" } } };
+      },
+      async continueWithToolResult(_call: ToolCall, toolResult: unknown): Promise<ModelTurnResult> {
+        const { rows } = toolResult as { rows: Array<{ rowId: string; label: string }> };
+        mintedRowId = rows.find((row) => row.label === "price")!.rowId;
+        return {
+          kind: "final_text",
+          text: JSON.stringify({ template: "The price was {0}.", citations: [mintedRowId] }),
+        };
+      },
+    };
+
+    const result = await answerAskBoxQuestion("what is the price at S01", {
+      dbPath,
+      createAnswerClient: () => answerClient,
+      createJudgeClient: throwingClient,
+    });
+
+    assert.equal(result.verificationLabel, "mechanically_verified_only");
+    assert.deepEqual(result.citedRowIds, [mintedRowId]);
+    assert.match(result.answerText, /^The price was price: /);
+  });
+});
+
+test("structured template case 2: a citation index the template never placeholders (template/citations length mismatch) leaves a literal {N} in the text, which Check A's existing bare-number check still catches", async () => {
+  await withTempDir(async (dir) => {
+    const dbPath = createSeededTestDb(dir);
+
+    const answerClient: ModelClient = scriptedClient([
+      { kind: "final_text", text: JSON.stringify({ template: "The price was {0} and also {1}.", citations: ["r_001"] }) },
+    ]);
+
+    const result = await answerAskBoxQuestion("anything", {
+      dbPath,
+      createAnswerClient: () => answerClient,
+      createJudgeClient: throwingClient,
+    });
+
+    assert.equal(result.verificationLabel, "unverified");
+  });
+});
+
+test("structured template case 3 (regression): old-style free prose with inline [[rowId]] tokens, not JSON, still resolves exactly as before via the fallback path", async () => {
+  await withTempDir(async (dir) => {
+    const dbPath = createSeededTestDb(dir);
+
+    const answerClient: ModelClient = {
+      async startConversation(): Promise<ModelTurnResult> {
+        return { kind: "tool_call", call: { name: "getFilteredRows", args: { store: "S01" } } };
+      },
+      async continueWithToolResult(_call: ToolCall, toolResult: unknown): Promise<ModelTurnResult> {
+        const { rows } = toolResult as { rows: Array<{ rowId: string; label: string }> };
+        const priceRow = rows.find((row) => row.label === "price")!;
+        return { kind: "final_text", text: `The price was [[${priceRow.rowId}]].` };
+      },
+    };
+
+    const result = await answerAskBoxQuestion("what is the price at S01", {
+      dbPath,
+      createAnswerClient: () => answerClient,
+      createJudgeClient: throwingClient,
+    });
+
+    assert.equal(result.verificationLabel, "mechanically_verified_only");
+    assert.match(result.answerText, /^The price was price: /);
+  });
+});

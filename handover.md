@@ -44,6 +44,8 @@ Biggest one: `ask-box.ts` decomposition — it was flagged as the least-trusted 
 
 **Windows trap:** `kill -9` from Git Bash does not kill the native `node` process. Use `Stop-Process -Id <pid> -Force` and confirm it is gone. Run only one crawler at a time: they share one Redis queue.
 
+**Note, not a real trap for a normal run (found 2026-12-12):** anyone following the README — `cd part2`, export the keys in that same terminal (or now, a `part2/.env` file), `npm run page` — gets them inherited normally, no issue. The only place this bit was an agent's own dev-preview tool, which spawns the server in a separate process tree that doesn't inherit the calling terminal's env. Fixed generally anyway: `part2/package.json`'s `page` script now runs `node --env-file-if-exists=.env`, so a `part2/.env` file (gitignored) works regardless of which process starts it. Root-level `.env` is NOT read by this script — cwd is `part2/`.
+
 ---
 
 Written because this session's context is large and the project has multiple parallel sessions in flight. If you're a new agent picking this up, read this first, then `decision.md` (full numbered decision log, read top to bottom) and `BACKLOG.md` (what's done vs. not). Don't re-derive context that's already written down — this project has been unusually well-documented specifically so a cold handover works.

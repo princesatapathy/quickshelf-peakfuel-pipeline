@@ -172,6 +172,21 @@ export function renderPage(viewModel: PageViewModel): string {
   </div>
 
   <div class="card">
+    <h2 class="section-title"><span class="dot dot--blue" style="width:14px;height:14px;"></span>Ask a question</h2>
+    <p class="section-help">Plain-English questions about this data, e.g. "how did we do on protein bar this week?" Every answer is checked before it's shown -- the label below it says how.</p>
+    <form id="ask-form">
+      <div class="ask-row">
+        <input id="ask-input" type="text" placeholder="Ask about stores, keywords, stock, or competitors&hellip;" autocomplete="off" required>
+        <button type="submit" id="ask-submit">Ask</button>
+      </div>
+    </form>
+    <div id="ask-response" class="ask-response" hidden>
+      <p id="ask-answer-text"></p>
+      <span id="ask-verification-badge" class="badge"></span>
+    </div>
+  </div>
+
+  <div class="card">
     <p class="eyebrow">How shoppers found you</p>
     <div class="split">
       <div>
@@ -225,21 +240,6 @@ export function renderPage(viewModel: PageViewModel): string {
     <h2 class="section-title"><span class="dot dot--amber" style="width:14px;height:14px;"></span>Out of stock, and it shouldn't be</h2>
     <p class="section-help">Your own products that have been out of stock for 3+ days running, so this isn't a one-off glitch.</p>
     ${stockRows.length > 0 ? `<ul class="rows">${stockRows}</ul>` : `<p class="section-help">Nothing persistently out of stock.</p>`}
-  </div>
-
-  <div class="card">
-    <h2 class="section-title"><span class="dot dot--blue" style="width:14px;height:14px;"></span>Ask a question</h2>
-    <p class="section-help">Plain-English questions about this data, e.g. "how did we do on protein bar this week?" Every answer is checked before it's shown -- the label below it says how.</p>
-    <form id="ask-form">
-      <div class="ask-row">
-        <input id="ask-input" type="text" placeholder="Ask about stores, keywords, stock, or competitors&hellip;" autocomplete="off" required>
-        <button type="submit" id="ask-submit">Ask</button>
-      </div>
-    </form>
-    <div id="ask-response" class="ask-response" hidden>
-      <p id="ask-answer-text"></p>
-      <span id="ask-verification-badge" class="badge"></span>
-    </div>
   </div>
 </main>
 

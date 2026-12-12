@@ -6,7 +6,7 @@
     "test:redis": "node --import tsx --test \"**/*.redis-test.ts\"",
     "crawl": "node --import tsx src/crawler-main.ts",
     "promote": "node --import tsx src/run-promotion.ts",
-    "page": "node --import tsx src/serve-page.ts"
+    "page": "node --env-file-if-exists=.env --import tsx src/serve-page.ts"
   },
   "devDependencies": {
     "@types/node": "^22.20.0",
