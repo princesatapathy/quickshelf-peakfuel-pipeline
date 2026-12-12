@@ -62,6 +62,22 @@ export function toGeminiSchema(schema: unknown): unknown {
   return result;
 }
 
+// Real, previously-live issue (not a crash, just wasted work): TOOL_DEFINITIONS
+// is one module-level constant in ask-box.ts, reused unchanged for every
+// question -- but startConversation() ran every tool's schema through
+// toGeminiSchema() again on every single question. Cached by the tools
+// array's own identity so the conversion happens once per distinct array,
+// not once per question.
+const functionDeclarationsCache = new WeakMap<ToolDefinition[], Array<{ name: string; description: string; parameters: unknown }>>();
+
+export function toGeminiFunctionDeclarations(tools: ToolDefinition[]): Array<{ name: string; description: string; parameters: unknown }> {
+  const cached = functionDeclarationsCache.get(tools);
+  if (cached !== undefined) return cached;
+  const declarations = tools.map((tool) => ({ name: tool.name, description: tool.description, parameters: toGeminiSchema(tool.parameters) }));
+  functionDeclarationsCache.set(tools, declarations);
+  return declarations;
+}
+
 const COMPACTED_PLACEHOLDER = "[earlier tool result omitted to save tokens]";
 
 function isFunctionResponseContent(content: GeminiContent): boolean {
@@ -133,7 +149,7 @@ export function createGeminiModelClient(): ModelClient {
       model = client.getGenerativeModel({
         model: modelId,
         systemInstruction: systemPrompt,
-        tools: [{ functionDeclarations: tools.map((tool) => ({ name: tool.name, description: tool.description, parameters: toGeminiSchema(tool.parameters) })) }],
+        tools: [{ functionDeclarations: toGeminiFunctionDeclarations(tools) }],
       });
       history = [];
       return send({ role: "user", parts: [{ text: userMessage }] });
