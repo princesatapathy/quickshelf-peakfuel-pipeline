@@ -14,6 +14,7 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import type { ModelClient, ModelTurnResult, ToolCall, ToolDefinition } from "./model-client.ts";
 import { requireEnv } from "./model-client.ts";
+import { withTimeoutBudget } from "./timeout-budget.ts";
 
 const DEFAULT_MODEL_ID = "gemini-3.8-flash";
 
@@ -117,16 +118,11 @@ export function createGeminiModelClient(): ModelClient {
     }
     history.push(newContent);
     history = compactOlderFunctionResponses(history);
-    let timeoutHandle: ReturnType<typeof setTimeout>;
-    const timeout = new Promise<never>((_, reject) => {
-      timeoutHandle = setTimeout(() => reject(new Error(`Gemini generateContent timed out after ${REQUEST_TIMEOUT_MS}ms`)), REQUEST_TIMEOUT_MS);
-    });
-    let result: Awaited<ReturnType<typeof model.generateContent>>;
-    try {
-      result = await Promise.race([model.generateContent({ contents: history }), timeout]);
-    } finally {
-      clearTimeout(timeoutHandle!);
-    }
+    const result = await withTimeoutBudget(
+      model.generateContent({ contents: history }),
+      REQUEST_TIMEOUT_MS,
+      `Gemini generateContent timed out after ${REQUEST_TIMEOUT_MS}ms`,
+    );
     const candidateParts = result.response.candidates?.[0]?.content?.parts ?? [];
     history.push({ role: "model", parts: candidateParts as Array<Record<string, unknown>> });
     return toModelTurnResult(result.response);

@@ -5,6 +5,7 @@
 import Groq from "groq-sdk";
 import type { ModelClient, ModelTurnResult, ToolCall, ToolDefinition } from "./model-client.ts";
 import { requireEnv } from "./model-client.ts";
+import { withTimeoutBudget } from "./timeout-budget.ts";
 
 const DEFAULT_MODEL_ID = "openai/gpt-oss-120b";
 
@@ -83,19 +84,11 @@ export function createGroqModelClient(modelId: string = process.env.GROQ_MODEL_I
     if (remainingMs <= 0) {
       throw new Error(`Groq chat completion budget of ${GROQ_CLIENT_BUDGET_MS}ms exhausted for this conversation`);
     }
-    let timeoutHandle: ReturnType<typeof setTimeout>;
-    const timeout = new Promise<never>((_, reject) => {
-      timeoutHandle = setTimeout(() => reject(new Error(`Groq chat completion timed out after ${remainingMs}ms (remaining budget)`)), remainingMs);
-    });
-    let completion: Awaited<ReturnType<typeof client.chat.completions.create>>;
-    try {
-      completion = await Promise.race([
-        client.chat.completions.create({ model: modelId, messages: messages as never, tools: tools as never, tool_choice: "auto" }),
-        timeout,
-      ]);
-    } finally {
-      clearTimeout(timeoutHandle!);
-    }
+    const completion = await withTimeoutBudget(
+      client.chat.completions.create({ model: modelId, messages: messages as never, tools: tools as never, tool_choice: "auto" }),
+      remainingMs,
+      `Groq chat completion timed out after ${remainingMs}ms (remaining budget)`,
+    );
     const message = (completion as { choices: { message: ChatMessage }[] }).choices[0].message;
     messages.push(message);
     return message;
