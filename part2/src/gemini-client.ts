@@ -68,6 +68,14 @@ export function toGeminiSchema(schema: unknown): unknown {
 // toGeminiSchema() again on every single question. Cached by the tools
 // array's own identity so the conversion happens once per distinct array,
 // not once per question.
+//
+// shortcut: this cache goes stale if a caller mutates a tools array in
+// place (or a nested schema object inside it) after it's first been
+// converted -- safe only because ask-box.ts's TOOL_DEFINITIONS is a true
+// module-level const, built once and never mutated, so its identity and
+// contents always change together (never apart). If a caller ever needs to
+// vary tool schemas at runtime for the same array reference, key this on
+// the array's content (e.g. JSON.stringify(tools)) instead of its identity.
 const functionDeclarationsCache = new WeakMap<ToolDefinition[], Array<{ name: string; description: string; parameters: unknown }>>();
 
 export function toGeminiFunctionDeclarations(tools: ToolDefinition[]): Array<{ name: string; description: string; parameters: unknown }> {
