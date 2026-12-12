@@ -1,5 +1,18 @@
 # Handover — Netr Founding Engineer take-home
 
+## AFTER SUBMISSION — refactor ideas, 2026-12-12
+
+Submitted on time, `main` green, key revoked. Notes below are what I'd refactor with more time, kept for future reference / portfolio cleanup.
+
+- **`part2/src/ask-box.ts`** does too much: fallback-answerer loop, judge loop, both system prompts, and caching all in one file. Split into separate modules — one reason to change each.
+- **`gemini-client.ts` / `groq-client.ts`** duplicate the timeout/budget logic (`Promise.race` + deadline tracking). Pull into a shared `withTimeoutBudget()` helper both clients wrap their SDK call with.
+- **`describe-dataset.ts`** mixes raw SQL queries with vocabulary-shape assembly. Separate DB-read functions (`getPromotedDays`, store/keyword queries) from the shape-building logic so each can be tested without a real DB. — **Done**: extracted `buildEntityVocabulary(stores, keywords, days)` as a pure function (no DB, no I/O); `describeDataset(dbPath)` is now a thin orchestrator that fetches rows then calls it. 3 new pure unit tests against plain arrays, the 3 existing DB-backed tests kept as integration checks. 272/272 project-wide.
+- **Tool schema duplication**: `TOOL_DEFINITIONS` use JSON-Schema unions (`NULLABLE_STRING`), rewritten per-call via `toGeminiSchema()`. Better: define schemas once in a provider-neutral shape, generate both Gemini and Groq/OpenAI formats once at startup.
+- **`part2/SS/` proof files** grew into claim→correction→re-correction logs because verification happened live under deadline pressure. With time: verify against the real DB/APIs *before* writing the claim, so the file is just the result.
+- **`ask_box_answer_cache`** is keyed on question+data-version only — no code/prompt version component, so a code fix doesn't invalidate stale cached wrong answers. Add that to the cache key.
+
+Biggest one: `ask-box.ts` decomposition — it was flagged as the least-trusted piece, partly because it's the least separated.
+
 ## START HERE — state at 2026-11-29, ~23:45 IST (supersedes everything below; older sections are history and partly outdated)
 
 **Deadline:** Monday 30 Nov, 11:59 pm IST. The PC was shut down at 23:45 on 29 Nov.

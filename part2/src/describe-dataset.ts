@@ -1,5 +1,5 @@
 import { DatabaseSync } from "node:sqlite";
-import { openReferenceDataStore } from "./reference-data.ts";
+import { openReferenceDataStore, type KeywordReference, type StoreReference } from "./reference-data.ts";
 import { dedupeStoresByLocation } from "./visibility-metrics.ts";
 import type { EntityVocabulary } from "./row-citation-registry.ts";
 
@@ -22,13 +22,9 @@ function getPromotedDays(dbPath: string): string[] {
   }
 }
 
-export function describeDataset(dbPath: string): EntityVocabulary {
-  const referenceStore = openReferenceDataStore(dbPath);
-  const stores = referenceStore.getStores();
-  const keywords = referenceStore.getKeywords();
-  referenceStore.close();
-  const days = getPromotedDays(dbPath);
-
+// Pure shape-building: no DB, no I/O. Takes already-fetched raw rows and assembles the
+// EntityVocabulary (dedupe same-location stores into aliases, pass keywords/days through).
+export function buildEntityVocabulary(stores: StoreReference[], keywords: KeywordReference[], days: string[]): EntityVocabulary {
   const canonicalByStoreId = dedupeStoresByLocation(stores);
   const aliasesByCanonicalId = new Map<string, string[]>();
   for (const store of stores) {
@@ -51,4 +47,14 @@ export function describeDataset(dbPath: string): EntityVocabulary {
     keywords: keywords.map((k) => ({ keyword: k.keyword })),
     days,
   };
+}
+
+export function describeDataset(dbPath: string): EntityVocabulary {
+  const referenceStore = openReferenceDataStore(dbPath);
+  const stores = referenceStore.getStores();
+  const keywords = referenceStore.getKeywords();
+  referenceStore.close();
+  const days = getPromotedDays(dbPath);
+
+  return buildEntityVocabulary(stores, keywords, days);
 }
